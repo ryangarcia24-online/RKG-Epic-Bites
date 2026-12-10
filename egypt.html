@@ -1,267 +1,1370 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Epic Bites: The Realm of Egypt | Gods of the Nile &amp; Duat</title>
+  <meta name="description" content="Explore the ancient mythology of Egypt—the Ennead deities, primordial creation, sacred relics, and legends of the Nile and Duat." />
+  
+   	 		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
 
+  <!-- Google Fonts: Cinzel (Display Serif) & Plus Jakarta Sans (Clean Body Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#07090F',
+              900: '#0B0E17',
+              800: '#121726',
+              700: '#1A2236',
+            },
+            gold: {
+              300: '#F8E39B',
+              400: '#F3CE5A',
+              500: '#D4AF37',
+              600: '#AA8722',
+              700: '#7C6115',
+            },
+            sandstone: {
+              100: '#FAF5EB',
+              200: '#F4E8D1',
+              300: '#E4D1B0',
+              400: '#C5AD85',
+            },
+            scarab: {
+              400: '#2EE5C1',
+              500: '#1ABC9C',
+              600: '#138D75',
+            },
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          backgroundImage: {
+            'radial-gold': 'radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, rgba(11, 14, 23, 0) 70%)',
+            'lapis-gradient': 'linear-gradient(180deg, #0B0E17 0%, #121726 50%, #0B0E17 100%)',
+          },
+          boxShadow: {
+            'gold-glow': '0 0 28px rgba(212, 175, 55, 0.25)',
+            'scarab-glow': '0 0 24px rgba(26, 188, 156, 0.25)',
+          },
+          animation: {
+            'spin-slow': 'spin 48s linear infinite',
+            'spin-reverse-slow': 'spinReverse 60s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65' },
+              '50%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+  <style>
+    /* Subtle Hieroglyphic & Geometric Border Motifs */
+    .egyptian-border-top {
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(212, 175, 55, 0.35) 0px,
+        rgba(212, 175, 55, 0.35) 12px,
+        transparent 12px,
+        transparent 18px,
+        rgba(26, 188, 156, 0.45) 18px,
+        rgba(26, 188, 156, 0.45) 24px,
+        transparent 24px,
+        transparent 30px
+      );
+      background-size: 100% 3px;
+      background-repeat: no-repeat;
+      background-position: top;
+    }
 
+    .hieroglyph-watermark {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
 
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0E17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38301B;
+      border-radius: 9999px;
+      border: 1px solid #D4AF37;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Floating Golden Dust Particles */
+    .dust-particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #F3CE5A 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+      animation: driftUp linear infinite;
+    }
+
+    @keyframes driftUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-140px) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 
+<body class="bg-obsidian-900 text-sandstone-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950 overflow-x-hidden">
 
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR (Home, Egypt, Greece, Norse, About)      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-900/90 backdrop-blur-md border-b border-gold-500/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Project Brand Identity -->
+        <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-obsidian-800 border border-gold-500/50 flex items-center justify-center shadow-gold-glow group-hover:border-gold-400 transition">
+            <!-- Custom Ankh & Sun Disk Emblem SVG -->
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="9.5" r="4.5" stroke="currentColor" stroke-width="2.2" />
+              <path d="M9 16.5H23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M16 14V28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="16" cy="9.5" r="1.5" fill="#1ABC9C" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display text-base sm:text-lg font-bold tracking-wider text-gold-400 group-hover:text-gold-300 transition">
+              RKG Epic Bites
             </span>
+            <span class="block text-[11px] uppercase tracking-[0.22em] text-sandstone-400">
+              Chronicles of Antiquity
+            </span>
+          </div>
         </a>
 
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Realm Navigation" class="hidden md:flex items-center gap-2 lg:gap-4">
+          <button type="button" onclick="openRealmPreview('home')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-sandstone-300 hover:text-gold-400 hover:bg-obsidian-800/70 transition">
+            Home
+          </button>
+
+          <!-- Active Realm Link: Egypt -->
+          <a href="#top" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-obsidian-950 bg-gradient-to-r from-gold-400 to-gold-500 shadow-gold-glow flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-obsidian-950"></span>
+            Egypt
+          </a>
+
+          <button type="button" onclick="openRealmPreview('greece')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-sandstone-300 hover:text-gold-400 hover:bg-obsidian-800/70 transition">
+            Greece
+          </button>
+
+          <button type="button" onclick="openRealmPreview('norse')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-sandstone-300 hover:text-gold-400 hover:bg-obsidian-800/70 transition">
+            Norse
+          </button>
+
+          <button type="button" onclick="openRealmPreview('about')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-sandstone-300 hover:text-gold-400 hover:bg-obsidian-800/70 transition">
+            About
+          </button>
+        </nav>
+
+        <!-- Quick Jump & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <a href="#pantheon" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gold-500/40 bg-obsidian-800/80 text-xs font-semibold uppercase tracking-wider text-gold-300 hover:border-gold-400 hover:bg-obsidian-700 transition">
+            Pantheon
+          </a>
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="md:hidden p-2.5 rounded-xl border border-gold-500/30 bg-obsidian-800 text-gold-400 hover:bg-obsidian-700 focus:outline-none"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-obsidian-800 border-b border-gold-500/25 px-4 pt-3 pb-5 space-y-2">
+      <button type="button" onclick="openRealmPreview('home'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-sandstone-200 hover:bg-obsidian-700 hover:text-gold-400 transition">
+        Home — Archive Portal
+      </button>
+      <a href="#top" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-obsidian-950 bg-gold-400">
+        Egypt — Gods of the Nile &amp; Duat (Active)
+      </a>
+      <button type="button" onclick="openRealmPreview('greece'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-sandstone-200 hover:bg-obsidian-700 hover:text-gold-400 transition">
+        Greece — Olympian Pantheon
+      </button>
+      <button type="button" onclick="openRealmPreview('norse'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-sandstone-200 hover:bg-obsidian-700 hover:text-gold-400 transition">
+        Norse — Realms of Yggdrasil
+      </button>
+      <button type="button" onclick="openRealmPreview('about'); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-sandstone-200 hover:bg-obsidian-700 hover:text-gold-400 transition">
+        About — Project Codex
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO BANNER SECTION                                                -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-radial-gold hieroglyph-watermark pt-12 pb-20 px-4 sm:px-6 lg:px-8">
+    <!-- Floating Golden Dust Container -->
+    <div id="dustContainer" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Ambient Rotating Sacred Astrolabe / Solar Rings Background -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25" aria-hidden="true">
+      <svg class="w-[560px] h-[560px] sm:w-[760px] sm:h-[760px] text-gold-500 animate-spin-slow" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6" />
+        <circle cx="200" cy="200" r="155" stroke="currentColor" stroke-width="1.2" />
+        <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="currentColor" stroke-width="0.7" />
+        <polygon points="200,45 310,90 355,200 310,310 200,355 90,310 45,200 90,90" stroke="#1ABC9C" stroke-width="0.7" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+      <!-- Animated Winged Scarab & Solar Disk Emblem -->
+      <div class="mx-auto mb-8 w-36 h-24 sm:w-44 sm:h-28 flex items-center justify-center animate-float">
+        <svg viewBox="0 0 220 130" class="w-full h-full drop-shadow-[0_0_18px_rgba(212,175,55,0.45)]" fill="none" aria-label="Sacred Winged Scarab Emblem">
+          <!-- Solar Disk -->
+          <circle cx="110" cy="34" r="18" fill="url(#solarGrad)" stroke="#F8E39B" stroke-width="1.5" />
+          <!-- Left Wing -->
+          <path d="M88 64 C60 46, 25 46, 8 56 C24 68, 52 72, 86 76 Z" fill="url(#wingGrad)" stroke="#D4AF37" stroke-width="1.2" />
+          <path d="M86 76 C58 74, 30 78, 16 86 C35 92, 62 90, 88 86 Z" fill="#121726" stroke="#1ABC9C" stroke-width="1.2" />
+          <!-- Right Wing -->
+          <path d="M132 64 C160 46, 195 46, 212 56 C196 68, 168 72, 134 76 Z" fill="url(#wingGrad)" stroke="#D4AF37" stroke-width="1.2" />
+          <path d="M134 76 C162 74, 190 78, 204 86 C185 92, 158 90, 132 86 Z" fill="#121726" stroke="#1ABC9C" stroke-width="1.2" />
+          <!-- Scarab Body -->
+          <ellipse cx="110" cy="76" rx="16" ry="22" fill="#1ABC9C" stroke="#F3CE5A" stroke-width="2" />
+          <path d="M110 62 V98" stroke="#0B0E17" stroke-width="1.8" />
+          <path d="M95 72 H125" stroke="#0B0E17" stroke-width="1.8" />
+          <!-- Scarab Legs -->
+          <path d="M96 62 L84 52 M124 62 L136 52 M94 88 L82 102 M126 88 L138 102" stroke="#F3CE5A" stroke-width="1.8" stroke-linecap="round" />
+          <defs>
+            <radialGradient id="solarGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF3C4" />
+              <stop offset="65%" stop-color="#F3CE5A" />
+              <stop offset="100%" stop-color="#D4AF37" />
+            </radialGradient>
+            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F3CE5A" />
+              <stop offset="100%" stop-color="#8A6914" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Realm Eyebrow Pill -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-800/90 border border-gold-500/40 text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-scarab-500 animate-pulse"></span>
+        <span>Kemet • Land of the Black Earth</span>
+      </div>
+
+      <!-- Hero Main Heading -->
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-wide leading-tight text-transparent bg-clip-text bg-gradient-to-b from-sandstone-100 via-gold-300 to-gold-500 drop-shadow-sm">
+        THE REALM OF EGYPT:<br class="hidden sm:inline" />
+        GODS OF THE NILE &amp; DUAT
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-sandstone-300 leading-relaxed font-light">
+        Journey across three millennia of sacred cosmology—from the primordial waters of Nun and the blazing solar barque of Ra to the shadowed halls of Osiris in the underworld.
+      </p>
+
+      <!-- Hero CTA Buttons -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="#pantheon"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian-950 font-display font-bold text-sm sm:text-base uppercase tracking-widest shadow-gold-glow hover:brightness-110 transition transform hover:-translate-y-0.5"
+        >
+          Explore the Pantheon
+        </a>
+        <a
+          href="#cosmology"
+          class="w-full sm:w-auto px-8 py-4 rounded-xl bg-obsidian-800/90 border border-gold-500/45 text-sandstone-100 font-display font-semibold text-sm sm:text-base uppercase tracking-widest hover:border-scarab-400 hover:text-scarab-400 transition"
+        >
+          Creation &amp; Ma'at
+        </a>
+      </div>
+
+      <!-- Quick Sub-Navigation Anchors -->
+      <div class="mt-14 pt-8 border-t border-gold-500/20 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-xs uppercase tracking-widest text-sandstone-400">
+        <a href="#cosmology" class="p-2.5 rounded-lg hover:bg-obsidian-800/70 hover:text-gold-400 transition">01. Cosmology</a>
+        <a href="#pantheon" class="p-2.5 rounded-lg hover:bg-obsidian-800/70 hover:text-gold-400 transition">02. The Ennead</a>
+        <a href="#legends" class="p-2.5 rounded-lg hover:bg-obsidian-800/70 hover:text-gold-400 transition">03. Sacred Myths</a>
+        <a href="#relics" class="p-2.5 rounded-lg hover:bg-obsidian-800/70 hover:text-gold-400 transition">04. Divine Relics</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTRODUCTION / THE CREATION & COSMOLOGY SECTION                    -->
+  <!-- ===================================================================== -->
+  <section id="cosmology" class="egyptian-border-top py-20 sm:py-28 bg-obsidian-800/60 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Column: Narrative & Cosmic Principles -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-scarab-400">
+            <span>I. Primordial Genesis</span>
+            <span class="w-12 h-px bg-scarab-500/50"></span>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sandstone-100 leading-tight">
+            The Creation &amp; Cosmic Order of <span class="text-gold-400">Ma'at</span>
+          </h2>
+
+          <p class="text-sandstone-300 text-base sm:text-lg leading-relaxed">
+            Before dawn first touched the Nile valley, there existed only <strong class="text-gold-300 font-semibold">Nun</strong>—an infinite, silent ocean of primordial chaos. From these dark waters rose <strong class="text-gold-300 font-semibold">Benben</strong>, the primeval mound of earth, upon which the self-created solar deity <strong class="text-gold-300 font-semibold">Atum-Ra</strong> willed himself into existence and breathed life into the first gods: <em>Shu</em> (air) and <em>Tefnut</em> (moisture).
+          </p>
+
+          <p class="text-sandstone-300 text-base sm:text-lg leading-relaxed">
+            For the ancient Egyptians, creation was not a single finished event, but a fragile, eternal struggle. Every sunrise required the divine defense of cosmic harmony against the encroaching serpent of chaos, <em>Apophis</em>.
+          </p>
+
+          <!-- Dual Pillar Cards: Ma'at vs. Isfet -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4">
+            <div class="p-6 rounded-2xl bg-obsidian-900/90 border border-gold-500/35 shadow-lg">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-lg bg-gold-500/15 border border-gold-400/50 flex items-center justify-center text-gold-400 font-display font-bold">
+                  ✦
+                </span>
+                <h3 class="font-display text-xl font-bold text-gold-400">Ma'at — Cosmic Truth</h3>
+              </div>
+              <p class="text-sm text-sandstone-300 leading-relaxed">
+                Personified by the goddess wearing the ostrich feather of truth, Ma'at embodies universal balance, justice, seasonal flooding of the Nile, and moral order across heaven and earth.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian-900/90 border border-scarab-500/35 shadow-lg">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-lg bg-scarab-500/15 border border-scarab-400/50 flex items-center justify-center text-scarab-400 font-display font-bold">
+                  ❖
+                </span>
+                <h3 class="font-display text-xl font-bold text-scarab-400">Isfet — Primordial Chaos</h3>
+              </div>
+              <p class="text-sm text-sandstone-300 leading-relaxed">
+                The constant shadow of disorder, deceit, drought, and cosmic unmaking. Pharaohs and deities alike performed sacred rites daily to banish Isfet and uphold Ma'at.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Custom Sacred Geometry / Eye of Horus & Ankh Artwork -->
+        <div class="lg:col-span-5">
+          <div class="relative p-6 sm:p-8 rounded-3xl bg-obsidian-900 border border-gold-500/35 shadow-gold-glow overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-scarab-500/10 blur-2xl pointer-events-none"></div>
+
+            <!-- Sacred Cosmology SVG Diagram -->
+            <svg viewBox="0 0 360 380" class="w-full h-auto" fill="none" aria-label="Sacred Egyptian Cosmology Geometry">
+              <!-- Outer Celestial Circle -->
+              <circle cx="180" cy="180" r="158" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="4 6" />
+              <circle cx="180" cy="180" r="138" stroke="#1ABC9C" stroke-width="1" opacity="0.6" />
+
+              <!-- Pyramid of Benben -->
+              <polygon points="180,46 64,268 296,268" fill="url(#pyramidFill)" stroke="#F3CE5A" stroke-width="2" />
+              <line x1="180" y1="46" x2="180" y2="268" stroke="#D4AF37" stroke-width="1" opacity="0.5" />
+              <line x1="122" y1="157" x2="238" y2="157" stroke="#D4AF37" stroke-width="1" opacity="0.4" />
+
+              <!-- Radiant Solar Disk at Apex -->
+              <circle cx="180" cy="46" r="16" fill="#F3CE5A" />
+              <circle cx="180" cy="46" r="24" stroke="#F3CE5A" stroke-width="1.2" stroke-dasharray="3 3" />
+
+              <!-- Stylized Eye of Horus (Wedjat) inside Pyramid -->
+              <path d="M126 196 Q180 158 234 196 Q180 232 126 196 Z" fill="#0B0E17" stroke="#F3CE5A" stroke-width="2.2" />
+              <circle cx="180" cy="196" r="14" fill="#1ABC9C" stroke="#F8E39B" stroke-width="1.8" />
+              <circle cx="180" cy="196" r="5" fill="#0B0E17" />
+              <!-- Wedjat Spiral & Tear Drop -->
+              <path d="M174 214 L174 238" stroke="#F3CE5A" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M188 214 Q205 224 214 242 Q204 252 195 242" stroke="#F3CE5A" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+              <!-- Primordial Waters of Nun at Base -->
+              <path d="M52 292 Q84 282 116 292 T180 292 T244 292 T308 292" stroke="#1ABC9C" stroke-width="2" stroke-linecap="round" />
+              <path d="M68 310 Q96 300 124 310 T180 310 T236 310 T292 310" stroke="#1ABC9C" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+
+              <!-- Caption inside SVG -->
+              <text x="180" y="346" text-anchor="middle" fill="#E4D1B0" font-family="Cinzel, serif" font-size="11" letter-spacing="3">
+                NUN • BENBEN • WEDJAT
+              </text>
+
+              <defs>
+                <linearGradient id="pyramidFill" x1="180" y1="46" x2="180" y2="268" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#0B0E17" stop-opacity="0.92" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="mt-4 pt-4 border-t border-gold-500/20 flex items-center justify-between text-xs text-sandstone-400">
+              <span>Heliopolitan Cosmology</span>
+              <span class="text-gold-400 font-semibold">The Great Ennead</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. THE ENNEAD & MAJOR DEITIES GRID (WITH FILTER TABS & LORE MODAL)    -->
+  <!-- ===================================================================== -->
+  <section id="pantheon" class="egyptian-border-top py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian-900">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.26em] text-gold-400 mb-3">
+          II. Netjeru — The Divine Powers
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sandstone-100">
+          The Ennead &amp; Major Deities
+        </h2>
+        <p class="mt-4 text-sandstone-300 text-base sm:text-lg">
+          Filter the pantheon by cosmic domain and select any deity card to inspect their sacred lineage, iconography, and mythological chronicles.
+        </p>
+      </div>
+
+      <!-- Interactive Domain Filter Tabs -->
+      <div role="tablist" aria-label="Filter Egyptian Deities by Domain" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+        <button
+          type="button"
+          data-filter="all"
+          class="filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold uppercase tracking-wider bg-gold-400 text-obsidian-950 shadow-gold-glow transition"
+        >
+          All Deities (8)
+        </button>
+        <button
+          type="button"
+          data-filter="solar"
+          class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold uppercase tracking-wider bg-obsidian-800 text-sandstone-200 border border-gold-500/30 hover:border-gold-400 transition"
+        >
+          Solar &amp; Sky
+        </button>
+        <button
+          type="button"
+          data-filter="underworld"
+          class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold uppercase tracking-wider bg-obsidian-800 text-sandstone-200 border border-gold-500/30 hover:border-gold-400 transition"
+        >
+          Underworld
+        </button>
+        <button
+          type="button"
+          data-filter="magic"
+          class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold uppercase tracking-wider bg-obsidian-800 text-sandstone-200 border border-gold-500/30 hover:border-gold-400 transition"
+        >
+          Protection &amp; Magic
+        </button>
+      </div>
+
+      <!-- Deity Cards Grid (Populated via JavaScript for rich interactivity & modals) -->
+      <div id="deitiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Deity cards injected cleanly on load -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SACRED MYTHS & LEGENDS (INTERACTIVE TABBED SHOWCASE)               -->
+  <!-- ===================================================================== -->
+  <section id="legends" class="egyptian-border-top py-20 sm:py-28 bg-obsidian-800/70 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.26em] text-scarab-400 mb-3">
+          III. Papyrus Chronicles
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sandstone-100">
+          Sacred Myths &amp; Legends
+        </h2>
+        <p class="mt-4 text-sandstone-300 text-base sm:text-lg">
+          Explore the foundational epics inscribed upon temple walls, sarcophagi, and the <em>Book of the Dead</em>.
+        </p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div role="tablist" aria-label="Sacred Egyptian Myths" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-8">
+        <button
+          type="button"
+          id="tab-weighing"
+          onclick="selectMyth('weighing')"
+          class="myth-tab p-5 rounded-2xl text-left border border-gold-400 bg-obsidian-900 shadow-gold-glow transition"
+        >
+          <span class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Legend I • Hall of Two Truths</span>
+          <span class="font-display text-lg font-bold text-sandstone-100">The Weighing of the Heart</span>
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
-        </div>
+        <button
+          type="button"
+          id="tab-contendings"
+          onclick="selectMyth('contendings')"
+          class="myth-tab p-5 rounded-2xl text-left border border-gold-500/25 bg-obsidian-900/60 hover:border-gold-500/60 transition"
+        >
+          <span class="block text-xs uppercase tracking-widest text-sandstone-400 font-semibold mb-1">Legend II • Throne of Kemet</span>
+          <span class="font-display text-lg font-bold text-sandstone-200">Contendings of Horus &amp; Set</span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-duat"
+          onclick="selectMyth('duat')"
+          class="myth-tab p-5 rounded-2xl text-left border border-gold-500/25 bg-obsidian-900/60 hover:border-gold-500/60 transition"
+        >
+          <span class="block text-xs uppercase tracking-widest text-sandstone-400 font-semibold mb-1">Legend III • Twelve Hours of Night</span>
+          <span class="font-display text-lg font-bold text-sandstone-200">Journey of Ra Through the Duat</span>
+        </button>
+      </div>
+
+      <!-- Active Myth Content Panel -->
+      <div id="mythDisplay" class="rounded-3xl bg-obsidian-900 border border-gold-500/35 p-6 sm:p-10 shadow-2xl">
+        <!-- Populated dynamically by selectMyth() -->
+      </div>
     </div>
-</nav>
-
-
-    <!-- Egyptian Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Egyptian Mythology</h1>
-
-
-                <p class="lead mt-3">Egyptian Mythology: Deities and Core Stories Ancient Egyptian mythology is rich with thousands of deities and numerous compelling stories that formed the foundation of their religious beliefs and culture.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/JQkKIXb1Kp8" style="color: cyan; text-decoration: none;">
-                            <img src="images\weighingoftheheart.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Weighing of the Heart</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/AapypBM8kIQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\journeyofrathroughtheduat.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Journey of Ra Through the Duat</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WNiwZC0-IC8" style="color: cyan; text-decoration: none;">
-                            <img src="images\creation_myths.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Creation Myths</p>
-                    </div></a>
-
-                </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/d_Y9wGKic7E" style="color: cyan; text-decoration: none;">
-                            <img src="images\conflictofhorusandset.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Conflict of Horus and Set</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ODuWXHQ7jFU" style="color: cyan; text-decoration: none;">
-                            <img src="images\mythofosiris.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Myth of Osiris (The Osiris Cycle)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WMvB0Nsu_mQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\thoth.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Thoth</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/r7b4wPI_xnU" style="color: cyan; text-decoration: none;">
-                            <img src="images\hathor.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hathor</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/zbZFZ7PhP5o" style="color: cyan; text-decoration: none;">
-                            <img src="images\anubis.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Anubis</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dbFb5m6I9G8" style="color: cyan; text-decoration: none;">
-                            <img src="images\set.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Set (or Seth)</p>
-                    </div></a>
-
-                </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/kzfERvcsbm0" style="color: cyan; text-decoration: none;">
-                            <img src="images\horus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Horus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/tpfaD1K9xaM" style="color: cyan; text-decoration: none;">
-                            <img src="images\isis.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Isis</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/j9WUzVAbIAA" style="color: cyan; text-decoration: none;">
-                            <img src="images\osiris.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Osiris</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/OOYXmoElMFc" style="color: cyan; text-decoration: none;">
-                            <img src="images\ra.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ra / Re</p>
-                    </div></a>
-
-
-                 </div>   
-
-
-    </section>
-
-   
-
-  <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
-
-
-    <!-- Footer -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
-
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SACRED RELICS & SYMBOLS SHOWCASE                                   -->
+  <!-- ===================================================================== -->
+  <section id="relics" class="egyptian-border-top py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian-900 hieroglyph-watermark">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.26em] text-gold-400 mb-3">
+          IV. Talismans of Eternity
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-sandstone-100">
+          Sacred Relics &amp; Symbols
+        </h2>
+        <p class="mt-4 text-sandstone-300 text-base sm:text-lg">
+          Amulets and royal insignia carried by gods and pharaohs to channel divine protection, resurrection, and sovereign authority.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Relic 1: The Ankh -->
+        <div class="group p-7 rounded-2xl bg-obsidian-800/90 border border-gold-500/30 hover:border-gold-400 hover:shadow-gold-glow transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-obsidian-900 border border-gold-500/40 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+              <svg class="w-9 h-9 text-gold-400" viewBox="0 0 36 36" fill="none">
+                <ellipse cx="18" cy="11" rx="5.5" ry="7" stroke="currentColor" stroke-width="2.4" />
+                <path d="M9 19.5H27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M18 18V32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-scarab-400 font-semibold">Key of the Nile</span>
+            <h3 class="mt-1 font-display text-2xl font-bold text-sandstone-100 group-hover:text-gold-300 transition">
+              The Ankh
+            </h3>
+            <p class="mt-3 text-sm text-sandstone-300 leading-relaxed">
+              The hieroglyphic emblem of eternal life. Deities are depicted holding the Ankh to the lips of kings, bestowing the breath of immortality in the afterlife.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 text-xs text-gold-400/90 font-medium">
+            Associated Deities: Isis, Ra, Hathor
+          </div>
+        </div>
+
+        <!-- Relic 2: Eye of Horus (Wedjat) -->
+        <div class="group p-7 rounded-2xl bg-obsidian-800/90 border border-gold-500/30 hover:border-scarab-400 hover:shadow-scarab-glow transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-obsidian-900 border border-scarab-500/40 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+              <svg class="w-10 h-10 text-scarab-400" viewBox="0 0 40 40" fill="none">
+                <path d="M6 20 Q20 10 34 20 Q20 30 6 20 Z" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="20" cy="20" r="4.5" fill="currentColor" />
+                <path d="M18 25 V33 M22 25 Q28 28 30 34 Q26 36 24 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">The Wedjat</span>
+            <h3 class="mt-1 font-display text-2xl font-bold text-sandstone-100 group-hover:text-scarab-400 transition">
+              Eye of Horus
+            </h3>
+            <p class="mt-3 text-sm text-sandstone-300 leading-relaxed">
+              Restored by Thoth after Horus's battle with Set, the Wedjat represents healing, wholeness, royal protection, and the lunar cycles of renewal.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 text-xs text-scarab-400/90 font-medium">
+            Associated Deities: Horus, Thoth, Wadjet
+          </div>
+        </div>
+
+        <!-- Relic 3: Scarab Beetle (Khepri) -->
+        <div class="group p-7 rounded-2xl bg-obsidian-800/90 border border-gold-500/30 hover:border-gold-400 hover:shadow-gold-glow transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-obsidian-900 border border-gold-500/40 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+              <svg class="w-9 h-9 text-gold-400" viewBox="0 0 36 36" fill="none">
+                <ellipse cx="18" cy="19" rx="7" ry="9.5" stroke="currentColor" stroke-width="2.2" />
+                <path d="M18 13V28.5M11.5 17H24.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 12L8 8M24 12L28 8M11 24L7 29M25 24L29 29" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-scarab-400 font-semibold">Solar Rebirth</span>
+            <h3 class="mt-1 font-display text-2xl font-bold text-sandstone-100 group-hover:text-gold-300 transition">
+              Heart Scarab
+            </h3>
+            <p class="mt-3 text-sm text-sandstone-300 leading-relaxed">
+              Sacred to Khepri, the dawn aspect of Ra who rolls the sun across the sky. Inscribed heart scarabs were placed over mummies to protect the soul during judgment.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 text-xs text-gold-400/90 font-medium">
+            Associated Deities: Khepri, Ra-Atum
+          </div>
+        </div>
+
+        <!-- Relic 4: Crook & Flail -->
+        <div class="group p-7 rounded-2xl bg-obsidian-800/90 border border-gold-500/30 hover:border-scarab-400 hover:shadow-scarab-glow transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-obsidian-900 border border-scarab-500/40 flex items-center justify-center mb-6 group-hover:scale-105 transition">
+              <svg class="w-9 h-9 text-scarab-400" viewBox="0 0 36 36" fill="none">
+                <path d="M12 29L23 11C24.5 8.5 28 9.5 27.5 12.5C27.2 14.2 25.5 15 24 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M24 29L12 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M12 10L8 16M12 10L11 17M12 10L14 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Heka &amp; Nekhakha</span>
+            <h3 class="mt-1 font-display text-2xl font-bold text-sandstone-100 group-hover:text-scarab-400 transition">
+              Crook &amp; Flail
+            </h3>
+            <p class="mt-3 text-sm text-sandstone-300 leading-relaxed">
+              The twin scepters of Osiris and the Pharaohs: the shepherd's crook symbolizes benevolent guidance of the people, while the flail represents sovereign authority and fertility of the land.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 text-xs text-scarab-400/90 font-medium">
+            Associated Deities: Osiris, Horus, Pharaohs
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER (PROJECT ATTRIBUTION & REALM NAVIGATION)                    -->
+  <!-- ===================================================================== -->
+  <footer class="egyptian-border-top bg-obsidian-950 py-14 px-4 sm:px-6 lg:px-8 text-sandstone-400">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold-500/20">
+        <!-- Brand Column -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-obsidian-800 border border-gold-500/40 flex items-center justify-center text-gold-400 font-display font-bold">
+              ☥
+            </span>
+            <span class="font-display text-lg font-bold tracking-wider text-gold-400">
+              RKG Epic Bites ARCHIVES
+            </span>
+          </div>
+          <p class="text-sm text-sandstone-400 leading-relaxed max-w-sm">
+            An educational digital compendium dedicated to the pantheons, creation cosmologies, and sacred legends of ancient world civilizations.
+          </p>
+        </div>
+
+        <!-- Realm Navigation -->
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-widest text-sandstone-100 mb-4">
+            World Realms
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <button type="button" onclick="openRealmPreview('home')" class="hover:text-gold-400 transition">
+                Home — Pantheon Portal
+              </button>
+            </li>
+            <li>
+              <a href="#top" class="text-gold-400 font-semibold">
+                Egypt — Gods of the Nile &amp; Duat
+              </a>
+            </li>
+            <li>
+              <button type="button" onclick="openRealmPreview('greece')" class="hover:text-gold-400 transition">
+                Greece — Mount Olympus &amp; Hades
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openRealmPreview('norse')" class="hover:text-gold-400 transition">
+                Norse — Asgard &amp; the Nine Worlds
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Chapter Sections -->
+        <div>
+          <h3 class="font-display text-sm font-bold uppercase tracking-widest text-sandstone-100 mb-4">
+            Egyptian Codex
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#cosmology" class="hover:text-gold-400 transition">Creation &amp; Ma'at</a></li>
+            <li><a href="#pantheon" class="hover:text-gold-400 transition">The Ennead &amp; Major Deities</a></li>
+            <li><a href="#legends" class="hover:text-gold-400 transition">Sacred Myths &amp; Legends</a></li>
+            <li><a href="#relics" class="hover:text-gold-400 transition">Sacred Relics &amp; Symbols</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sandstone-400">
+        <p>© 2026 RKG Epic Bites Archives • Egyptian Realm Edition. Preserving Ancient Lore.</p>
+        <p class="font-display tracking-widest text-gold-500/80 uppercase">
+          May Ma'at Guide Your Path
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DEITY LORE DETAIL MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div
+    id="deityModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalDeityName"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl rounded-3xl bg-obsidian-800 border border-gold-500/50 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+      <!-- Top Decorative Accent -->
+      <div class="h-2 bg-gradient-to-r from-gold-600 via-gold-400 to-scarab-500"></div>
+
+      <div class="p-6 sm:p-8 max-h-[88vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="modalDeityIcon" class="w-16 h-16 rounded-2xl bg-obsidian-900 border border-gold-500/45 flex items-center justify-center text-gold-400 shrink-0">
+              <!-- SVG Injected -->
+            </div>
+            <div>
+              <span id="modalDeityTitle" class="block text-xs font-bold uppercase tracking-[0.22em] text-scarab-400">
+                Title
+              </span>
+              <h3 id="modalDeityName" class="font-display text-2xl sm:text-3xl font-bold text-sandstone-100 mt-0.5">
+                Deity Name
+              </h3>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="closeDeityModal()"
+            aria-label="Close deity details"
+            class="p-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-sandstone-300 hover:text-gold-400 hover:border-gold-400 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Metadata Pills -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+            <span class="block text-[11px] uppercase tracking-wider text-sandstone-400">Sacred Domain</span>
+            <span id="modalDeityDomain" class="text-sm font-semibold text-gold-300">Sun &amp; Creation</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+            <span class="block text-[11px] uppercase tracking-wider text-sandstone-400">Sacred Form</span>
+            <span id="modalDeityForm" class="text-sm font-semibold text-sandstone-100">Falcon-Headed</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-obsidian-900/90 border border-gold-500/20">
+            <span class="block text-[11px] uppercase tracking-wider text-sandstone-400">Cult Center</span>
+            <span id="modalDeityCenter" class="text-sm font-semibold text-scarab-400">Heliopolis</span>
+          </div>
+        </div>
+
+        <!-- Lore Narrative -->
+        <div class="mt-6 space-y-4">
+          <div>
+            <h4 class="font-display text-sm font-bold uppercase tracking-widest text-gold-400 mb-2">
+              Mythological Chronicle
+            </h4>
+            <p id="modalDeityLore" class="text-sm sm:text-base text-sandstone-200 leading-relaxed">
+              Detailed myth description.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-obsidian-900/75 border-l-4 border-gold-400">
+            <span class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">
+              Sacred Attributes &amp; Relics
+            </span>
+            <p id="modalDeitySymbols" class="text-sm text-sandstone-300">
+              Symbols list.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 flex justify-end">
+          <button
+            type="button"
+            onclick="closeDeityModal()"
+            class="px-6 py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-display font-bold text-xs uppercase tracking-widest hover:bg-gold-400 transition"
+          >
+            Return to Pantheon
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- REALM SWITCHER / PREVIEW MODAL (FOR HOME, GREECE, NORSE, ABOUT LINKS) -->
+  <!-- ===================================================================== -->
+  <div
+    id="realmModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="realmModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-lg rounded-3xl bg-obsidian-800 border border-gold-500/45 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="realmModalBadge" class="text-xs font-bold uppercase tracking-[0.22em] text-scarab-400">
+            Archive Portal
+          </span>
+          <h3 id="realmModalTitle" class="font-display text-2xl font-bold text-gold-300 mt-1">
+            Realm Title
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeRealmPreview()"
+          aria-label="Close realm preview"
+          class="p-2 rounded-xl bg-obsidian-900 border border-gold-500/30 text-sandstone-300 hover:text-gold-400"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="realmModalBody" class="mt-4 text-sm sm:text-base text-sandstone-200 leading-relaxed">
+        Realm description.
+      </p>
+
+      <div id="realmModalHighlights" class="mt-5 p-4 rounded-2xl bg-obsidian-900 border border-gold-500/20 text-xs sm:text-sm text-sandstone-300 space-y-1.5">
+        <!-- Highlights -->
+      </div>
+
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeRealmPreview()"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 font-display font-bold text-xs uppercase tracking-widest hover:brightness-110 transition"
+        >
+          Continue Exploring Egypt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DATA & INTERACTIVITY                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. EGYPTIAN PANTHEON DATA (8 Major Deities, Zero Culinary References)
+    // -----------------------------------------------------------------------
+    const deitiesData = [
+      {
+        id: 'ra',
+        name: 'Ra',
+        title: 'Lord of the Noon Sun',
+        category: 'solar',
+        categoryLabel: 'Solar & Sky',
+        domain: 'Sun, Creation & Kingship',
+        form: 'Falcon-Headed with Solar Disk',
+        center: 'Heliopolis (Iunu)',
+        shortDesc: 'Supreme solar creator who sails across the heavens by day in the Mandjet barque and battles chaos in the Duat by night.',
+        lore: 'Ra is the radiant sovereign of the cosmos who emerged from the primordial waters of Nun. Each morning he is reborn as Khepri at dawn, reaches full majesty at noon as Ra, and descends as Atum at dusk to traverse the twelve perilous hours of the underworld.',
+        symbols: 'Solar Disk encircled by the Uraeus cobra, Phoenix (Bennu), Falcon, and the Obelisk.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="7" fill="#F3CE5A" />
+                <circle cx="18" cy="18" r="11" stroke="#D4AF37" stroke-width="1.6" stroke-dasharray="3 3" />
+                <path d="M18 2V5M18 31V34M2 18H5M31 18H34M6.7 6.7L8.8 8.8M27.2 27.2L29.3 29.3M29.3 6.7L27.2 8.8M8.8 27.2L6.7 29.3" stroke="#F3CE5A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'anubis',
+        name: 'Anubis',
+        title: 'Guardian of the Scales',
+        category: 'underworld',
+        categoryLabel: 'Underworld',
+        domain: 'Embalming, Tombs & Soul Guidance',
+        form: 'Jackal-Headed Deity',
+        center: 'Cynopolis & Abydos',
+        shortDesc: 'Psychopomp of the dead who watches over sacred tombs and calibrates the scales during the Weighing of the Heart.',
+        lore: 'Known as Anpu in ancient Egyptian, Anubis fashioned the first funerary rites to preserve Osiris. He escorts departed souls across the threshold of the Duat and oversees the balance measuring the human heart against the feather of Ma\'at.',
+        symbols: 'Black Jackal, Imiut Fetish, Golden Balance Scales, and the Flail.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M12 7L14 16L18 14L22 16L24 7L20 12H16L12 7Z" stroke="#F3CE5A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M13 16L16 25H20L23 16" stroke="#1ABC9C" stroke-width="1.8"/>
+                <path d="M10 29H26" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'isis',
+        name: 'Isis',
+        title: 'Queen of Throne & Magic',
+        category: 'magic',
+        categoryLabel: 'Protection & Magic',
+        domain: 'Heka (Magic), Motherhood & Rebirth',
+        form: 'Goddess with Throne Headdress',
+        center: 'Philae & Behbeit el-Hagar',
+        shortDesc: 'Mistress of divine incantations who resurrected Osiris and shielded young Horus in the papyrus marshes of Khemmis.',
+        lore: 'Isis (Aset) is the supreme practitioner of Heka—sacred primordial magic. Through unmatched devotion and arcane wisdom, she reassembled the scattered body of Osiris, breathed life back into him, and ensured the rightful succession of her son Horus.',
+        symbols: 'The Tyet (Knot of Isis), Throne Crown, Kite Wings, and the Sistrum.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M12 9C12 14 24 14 24 9" stroke="#F3CE5A" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="11" r="3.5" fill="#1ABC9C" />
+                <path d="M18 16V30M13 21H23" stroke="#F3CE5A" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'osiris',
+        name: 'Osiris',
+        title: 'Sovereign of the Duat',
+        category: 'underworld',
+        categoryLabel: 'Underworld',
+        domain: 'Afterlife, Resurrection & Eternal Rule',
+        form: 'Mummified King with Atef Crown',
+        center: 'Abydos & Busiris',
+        shortDesc: 'First mythical king of Egypt and eternal judge of the underworld who grants resurrection to the righteous dead.',
+        lore: 'Betrayed and slain by his brother Set, Osiris (Wesir) became the first mummy and the immortal lord of the Duat. His triumph over death promised every Egyptian who lived in accordance with Ma\'at eternal renewal in the Field of Reeds (Aaru).',
+        symbols: 'Atef Feather Crown, Crook and Flail, and the Djed Pillar of Stability.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <rect x="14" y="8" width="8" height="20" rx="2" stroke="#F3CE5A" stroke-width="1.8"/>
+                <path d="M11 12H25M11 16H25M11 20H25" stroke="#1ABC9C" stroke-width="2" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'horus',
+        name: 'Horus',
+        title: 'Lord of the Sky & Kingship',
+        category: 'solar',
+        categoryLabel: 'Solar & Sky',
+        domain: 'Sky, War, Protection & Pharaohs',
+        form: 'Falcon with Double Crown (Pschent)',
+        center: 'Edfu & Hierakonpolis',
+        shortDesc: 'Sky falcon whose eyes are the sun and moon; champion who defeated Set to restore lawful order to Upper and Lower Egypt.',
+        lore: 'Raised in secret among the Delta marshes by Isis, Horus (Heru) challenged his usurping uncle Set before the divine tribunal of the Ennead. After eighty years of trials, Horus claimed the throne, uniting the Two Lands under divine kingship.',
+        symbols: 'The Wedjat Eye, Winged Sun Disk, Falcon, and the Pschent Double Crown.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M7 18Q18 9 29 18Q18 27 7 18Z" stroke="#F3CE5A" stroke-width="2"/>
+                <circle cx="18" cy="18" r="3.5" fill="#1ABC9C"/>
+                <path d="M18 22V29M21 22Q26 24 27 29" stroke="#F3CE5A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'thoth',
+        name: 'Thoth',
+        title: 'Scribe of the Gods',
+        category: 'magic',
+        categoryLabel: 'Protection & Magic',
+        domain: 'Wisdom, Hieroglyphs, Moon & Astronomy',
+        form: 'Ibis-Headed with Lunar Crescent',
+        center: 'Hermopolis (Khmun)',
+        shortDesc: 'Inventor of sacred writing and keeper of cosmic records who records the verdict of every soul in the Hall of Two Truths.',
+        lore: 'Born from the divine intellect of Ra, Thoth (Djehuty) authored the sacred books of magic, regulated the lunar calendar, mediated disputes among the gods, and healed the injured Eye of Horus during the great contendings.',
+        symbols: 'Sacred Ibis, Baboon, Lunar Disk and Crescent, and the Scribal Palette.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M22 9A9 9 0 1 0 22 27A7 7 0 1 1 22 9Z" fill="#F3CE5A"/>
+                <circle cx="24" cy="18" r="2.5" fill="#1ABC9C"/>
+              </svg>`
+      },
+      {
+        id: 'bastet',
+        name: 'Bastet',
+        title: 'Eye of Ra & Hearth Guardian',
+        category: 'magic',
+        categoryLabel: 'Protection & Magic',
+        domain: 'Protection, Music, Joy & Sanctuary',
+        form: 'Lioness-Feline Goddess',
+        center: 'Bubastis (Per-Bast)',
+        shortDesc: 'Fierce defender of the solar barque and benevolent guardian of households, temple sanctuaries, and sacred music.',
+        lore: 'Daughter of Ra, Bastet embodies both the protective warmth of the sun and the agile ferocity of the feline warrior. By day she rides alongside Ra to defend him from Apophis; in temples she is celebrated with rhythmic sistrum music and ritual dance.',
+        symbols: 'Sacred Cat, Sistrum Rattle, Aegis Collar, and the Utchat Amulet.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M11 14L13 8L17 12H19L23 8L25 14C26 19 23 26 18 27C13 26 10 19 11 14Z" stroke="#F3CE5A" stroke-width="1.9" stroke-linejoin="round"/>
+                <circle cx="15.5" cy="17.5" r="1.3" fill="#1ABC9C"/>
+                <circle cx="20.5" cy="17.5" r="1.3" fill="#1ABC9C"/>
+              </svg>`
+      },
+      {
+        id: 'set',
+        name: 'Set',
+        title: 'Lord of Storms & Desert',
+        category: 'solar',
+        categoryLabel: 'Solar & Sky',
+        domain: 'Desert Wastes, Tempests & Raw Strength',
+        form: 'Composite Sha-Animal Deity',
+        center: 'Ombos (Nubt) & Avaris',
+        shortDesc: 'God of desert tempests and untamed power—usurper of Osiris yet indispensable defender at the prow of Ra\'s solar ship.',
+        lore: 'Set (Sutekh) represents the formidable forces beyond the fertile Nile valley: howling sandstorms, thunder, and foreign frontiers. Though he battled Horus for supremacy, Set stood at the front of Ra\'s barque every night to spear the chaos serpent Apophis.',
+        symbols: 'The Was Scepter of Dominion, Desert Storms, and Iron Spear.',
+        svg: `<svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+                <path d="M19 6L11 19H18L16 30L25 16H18L19 6Z" stroke="#F3CE5A" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>`
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. SACRED MYTHS & LEGENDS DATA
+    // -----------------------------------------------------------------------
+    const mythsData = {
+      weighing: {
+        eyebrow: 'Book of the Dead • Spell 125',
+        title: 'The Weighing of the Heart in the Hall of Two Truths',
+        summary:
+          'Upon entering the underworld, the deceased soul stands before Osiris and the forty-two Divine Judges. Having recited the Negative Confession—declaring innocence from theft, deceit, and cruelty—the soul\'s heart (Ib), believed to hold every earthly deed, is placed upon golden scales.',
+        keyMoment:
+          'Anubis balances the scales against the white ostrich feather of Ma\'at while Thoth records the outcome. If the heart is lighter than or equal to the feather, Horus leads the justified soul into the eternal paradise of Aaru. If heavy with Isfet, the devourer Ammit awaits.',
+        figures: ['Osiris', 'Anubis', 'Thoth', 'Ma\'at', 'Horus'],
+        moral: 'Harmony in life determines immortality in eternity.'
+      },
+      contendings: {
+        eyebrow: 'Papyrus Chester Beatty I',
+        title: 'The Contendings of Horus and Set',
+        summary:
+          'Following the murder of Osiris, his brother Set claimed the throne of Egypt, plunging the realm into eighty years of divine conflict. Horus, rightful heir of Osiris, challenged Set before the Ennead tribunal presided over by Ra-Horakhty.',
+        keyMoment:
+          'Through trials of endurance, stone-boat races, and fierce combat—during which Horus lost his left eye and Thoth miraculously restored it—the gods consulted Osiris from the Duat. Osiris reminded the council that the Nile valley prospers only through lawful succession, crowning Horus king of united Kemet.',
+        figures: ['Horus', 'Set', 'Isis', 'Thoth', 'Osiris'],
+        moral: 'Wisdom, perseverance, and rightful order triumph over brute force.'
+      },
+      duat: {
+        eyebrow: 'The Amduat • Book of What Is in the Underworld',
+        title: 'The Nightly Journey of Ra Through the Duat',
+        summary:
+          'At sunset, the aging sun god Ra boards the nocturnal barque Mesektet and descends beneath the western horizon into the twelve cavern-hours of the Duat—a perilous realm of fiery lakes, guarded gates, and shadowy spirits.',
+        keyMoment:
+          'In the deepest hour of midnight, Ra merges mystically with the mummified body of Osiris to renew his divine vitality, while Set and Isis unleash magic and lightning to repel the giant chaos serpent Apophis. At the twelfth hour, Ra emerges reborn at dawn as Khepri.',
+        figures: ['Ra', 'Osiris', 'Set', 'Isis', 'Khepri'],
+        moral: 'Out of deepest darkness springs eternal rebirth.'
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. REALM PREVIEW MODAL CONTENT (NO DEAD NAVIGATION LINKS)
+    // -----------------------------------------------------------------------
+    const realmInfo = {
+      home: {
+        badge: 'RKG Epic Bites Archives',
+        title: 'Portal of Ancient Pantheons',
+        body: 'Welcome to the RKG Epic Bites educational archive—a curated exploration of classical world mythologies, sacred cosmologies, and legendary archetypes across Egypt, Greece, and the Norse realms.',
+        highlights: [
+          '• Active Chapter: Ancient Egypt (Gods of the Nile & Duat)',
+          '• Companion Realms: Hellenic Olympus & Norse Yggdrasil',
+          '• Focus: Pure mythological scholarship, sacred iconography, and epic lore'
+        ]
+      },
+      greece: {
+        badge: 'Companion Realm • Hellas',
+        title: 'Greece: Olympians & Titans',
+        body: 'From the primordial emergence of Chaos and Gaia to the twelve Olympians enthroned atop Mount Olympus, Hellenic myth explores fate (Moirai), heroic odysseys, and the subterranean realm of Hades.',
+        highlights: [
+          '• Sovereign Deities: Zeus, Athena, Apollo, Poseidon & Hades',
+          '• Key Myths: The Titanomachy, Labors of Heracles & The Odyssey',
+          '• Status: Currently viewing the Egyptian Realm chapter'
+        ]
+      },
+      norse: {
+        badge: 'Companion Realm • Midgard & Asgard',
+        title: 'Norse: Realms of Yggdrasil',
+        body: 'Bound by the cosmic world-tree Yggdrasil across nine realms—from ice-forged Niflheim to golden Asgard—Norse mythology chronicles Odin\'s quest for wisdom, Thor\'s defense against the Jotnar, and the twilight prophecy of Ragnarök.',
+        highlights: [
+          '• Sovereign Deities: Odin, Thor, Freyja, Loki & Tyr',
+          '• Key Myths: Forging of Mjölnir, Well of Mímir & Ragnarök',
+          '• Status: Currently viewing the Egyptian Realm chapter'
+        ]
+      },
+      about: {
+        badge: 'Project Codex',
+        title: 'About RKG Epic Bites Archives',
+        body: 'Designed as a classic multi-section educational showcase, this edition celebrates the visual majesty and philosophical depth of Ancient Egyptian mythology—highlighting Ma\'at, the Ennead deities, and timeless funerary texts.',
+        highlights: [
+          '• Architecture: Responsive single-page mythological codex',
+          '• Visual Motif: Obsidian night sky, burnished royal gold & turquoise scarab accents',
+          '• Curated Lore: Heliopolitan cosmology & Book of the Dead chronicles'
+        ]
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. RENDER PANTHEON CARDS & FILTER LOGIC
+    // -----------------------------------------------------------------------
+    const deitiesGrid = document.getElementById('deitiesGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderDeities(filter = 'all') {
+      const filtered = filter === 'all'
+        ? deitiesData
+        : deitiesData.filter((d) => d.category === filter);
+
+      deitiesGrid.innerHTML = filtered.map((deity) => `
+        <article
+          onclick="openDeityModal('${deity.id}')"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect lore for ${deity.name}, ${deity.title}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDeityModal('${deity.id}');}"
+          class="group cursor-pointer rounded-2xl bg-obsidian-800/90 border border-gold-500/30 p-6 hover:border-gold-400 hover:-translate-y-1.5 hover:shadow-gold-glow transition duration-300 flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-gold-400"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-obsidian-900 border border-gold-500/40 flex items-center justify-center group-hover:scale-105 transition">
+                ${deity.svg}
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-obsidian-900 text-scarab-400 border border-scarab-500/30">
+                ${deity.categoryLabel}
+              </span>
+            </div>
+
+            <span class="block text-xs uppercase tracking-widest text-gold-400 font-semibold">
+              ${deity.title}
+            </span>
+            <h3 class="mt-1 font-display text-2xl font-bold text-sandstone-100 group-hover:text-gold-300 transition">
+              ${deity.name}
+            </h3>
+            <p class="mt-3 text-sm text-sandstone-300 leading-relaxed">
+              ${deity.shortDesc}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gold-500/15 flex items-center justify-between text-xs font-semibold text-gold-400">
+            <span>Inspect Chronicle</span>
+            <span class="transform group-hover:translate-x-1 transition">→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-gold-400', 'text-obsidian-950', 'shadow-gold-glow', 'font-bold');
+          b.classList.add('bg-obsidian-800', 'text-sandstone-200', 'border', 'border-gold-500/30', 'font-semibold');
+        });
+        btn.classList.add('active', 'bg-gold-400', 'text-obsidian-950', 'shadow-gold-glow', 'font-bold');
+        btn.classList.remove('bg-obsidian-800', 'text-sandstone-200', 'border', 'border-gold-500/30', 'font-semibold');
+        renderDeities(btn.dataset.filter);
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. DEITY LORE MODAL HANDLERS
+    // -----------------------------------------------------------------------
+    const deityModal = document.getElementById('deityModal');
+
+    function openDeityModal(deityId) {
+      const deity = deitiesData.find((d) => d.id === deityId);
+      if (!deity) return;
+
+      document.getElementById('modalDeityIcon').innerHTML = deity.svg;
+      document.getElementById('modalDeityTitle').textContent = deity.title;
+      document.getElementById('modalDeityName').textContent = deity.name;
+      document.getElementById('modalDeityDomain').textContent = deity.domain;
+      document.getElementById('modalDeityForm').textContent = deity.form;
+      document.getElementById('modalDeityCenter').textContent = deity.center;
+      document.getElementById('modalDeityLore').textContent = deity.lore;
+      document.getElementById('modalDeitySymbols').textContent = deity.symbols;
+
+      deityModal.classList.remove('hidden');
+      deityModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeityModal() {
+      deityModal.classList.add('hidden');
+      deityModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    deityModal.addEventListener('click', (e) => {
+      if (e.target === deityModal) closeDeityModal();
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. SACRED MYTHS TAB SWITCHER
+    // -----------------------------------------------------------------------
+    function selectMyth(key) {
+      const myth = mythsData[key];
+      if (!myth) return;
+
+      document.querySelectorAll('.myth-tab').forEach((tab) => {
+        tab.classList.remove('border-gold-400', 'bg-obsidian-900', 'shadow-gold-glow');
+        tab.classList.add('border-gold-500/25', 'bg-obsidian-900/60');
+      });
+
+      const activeTab = document.getElementById(`tab-${key}`);
+      if (activeTab) {
+        activeTab.classList.add('border-gold-400', 'bg-obsidian-900', 'shadow-gold-glow');
+        activeTab.classList.remove('border-gold-500/25', 'bg-obsidian-900/60');
+      }
+
+      const display = document.getElementById('mythDisplay');
+      display.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-gold-400">
+              ${myth.eyebrow}
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-sandstone-100">
+              ${myth.title}
+            </h3>
+            <p class="text-sandstone-200 text-base sm:text-lg leading-relaxed">
+              ${myth.summary}
+            </p>
+            <p class="text-sandstone-300 text-base leading-relaxed">
+              ${myth.keyMoment}
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 p-6 rounded-2xl bg-obsidian-800/90 border border-gold-500/30 space-y-5">
+            <div>
+              <span class="block text-xs uppercase tracking-widest text-scarab-400 font-semibold mb-2">
+                Central Deities
+              </span>
+              <div class="flex flex-wrap gap-2">
+                ${myth.figures.map((fig) => `
+                  <span class="px-3 py-1 rounded-lg bg-obsidian-900 border border-gold-500/30 text-xs font-display font-semibold text-gold-300">
+                    ${fig}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-gold-500/20">
+              <span class="block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1.5">
+                Cosmic Teaching
+              </span>
+              <p class="font-display text-sm italic text-sandstone-100">
+                "${myth.moral}"
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. REALM PREVIEW MODAL & MOBILE MENU
+    // -----------------------------------------------------------------------
+    const realmModal = document.getElementById('realmModal');
+
+    function openRealmPreview(realmKey) {
+      const info = realmInfo[realmKey];
+      if (!info) return;
+
+      document.getElementById('realmModalBadge').textContent = info.badge;
+      document.getElementById('realmModalTitle').textContent = info.title;
+      document.getElementById('realmModalBody').textContent = info.body;
+      document.getElementById('realmModalHighlights').innerHTML = info.highlights
+        .map((line) => `<p>${line}</p>`)
+        .join('');
+
+      realmModal.classList.remove('hidden');
+      realmModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRealmPreview() {
+      realmModal.classList.add('hidden');
+      realmModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    realmModal.addEventListener('click', (e) => {
+      if (e.target === realmModal) closeRealmPreview();
+    });
+
+    // Escape key closes open modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDeityModal();
+        closeRealmPreview();
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // -----------------------------------------------------------------------
+    // 8. AMBIENT GOLDEN DUST PARTICLES GENERATOR
+    // -----------------------------------------------------------------------
+    function spawnGoldenDust() {
+      const container = document.getElementById('dustContainer');
+      if (!container) return;
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dust-particle';
+        const size = Math.random() * 4 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 8 + 6}s`;
+        dot.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // Initialize Page Content
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDeities('all');
+      selectMyth('weighing');
+      spawnGoldenDust();
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
