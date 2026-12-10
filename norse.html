@@ -1,342 +1,1076 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Epic Bites | Chronicles of Yggdrasil &amp; The Nine Realms</title>
+  
+  	 		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080B10',
+            basalt: '#111622',
+            slateNord: '#1A2234',
+            forgedGold: '#D4AF37',
+            amberGlow: '#F3C65F',
+            frostCyan: '#7DD3FC',
+            auroraEmerald: '#34D399',
+            runicStone: '#94A3B8',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            decorative: ['"Cinzel Decorative"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px rgba(212, 175, 55, 0.25)',
+            'frost-glow': '0 0 25px rgba(125, 211, 252, 0.2)',
+            'card-depth': '0 20px 40px -15px rgba(0, 0, 0, 0.75)',
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
+    /* Custom Runic & Nordic Visual Enhancements */
+    body {
+      background-color: #080B10;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+    /* Engraved Nordic Border Pattern */
+    .nordic-border {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.06);
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    .nordic-card {
+      background: linear-gradient(165deg, rgba(26, 34, 52, 0.78) 0%, rgba(13, 18, 28, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
 
+    .nordic-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.85), 0 0 24px rgba(212, 175, 55, 0.18);
+    }
 
+    /* Aurora Borealis Atmospheric Animation */
+    @keyframes auroraShift {
+      0%, 100% {
+        transform: translateX(-4%) skewX(-6deg) scaleY(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateX(4%) skewX(4deg) scaleY(1.12);
+        opacity: 0.75;
+      }
+    }
+
+    .aurora-ribbon {
+      animation: auroraShift 14s ease-in-out infinite;
+      filter: blur(48px);
+    }
+
+    /* Subtle Floating Animation for Runes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #28334A;
+      border-radius: 9999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
 </head>
+<body class="font-sans antialiased selection:bg-forgedGold selection:text-obsidian">
 
-
-<body>
-
-
-
-     <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
+  <!-- ==================== STICKY NORDIC NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-forgedGold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo with Custom Valknut / Elder Futhark Emblem -->
+        <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-basalt border border-forgedGold/40 flex items-center justify-center shadow-gold-glow group-hover:border-amberGlow transition-colors">
+            <svg class="w-7 h-7 text-forgedGold group-hover:text-amberGlow transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6">
+              <!-- Interlocking Valknut Triangles -->
+              <polygon points="32,8 50,40 14,40" />
+              <polygon points="22,18 40,50 4,50" opacity="0.85" />
+              <polygon points="42,18 60,50 24,50" opacity="0.85" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-decorative text-lg sm:text-xl font-bold tracking-wider text-amberGlow leading-none">
+              RKG Epic Bites
             </span>
+            <span class="block text-[10px] sm:text-xs font-cinzel tracking-[0.26em] text-frostCyan/80 uppercase mt-1">
+              Norse Chronicles
+            </span>
+          </div>
         </a>
 
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#home" class="text-sm font-cinzel font-semibold tracking-wider text-slate-200 hover:text-amberGlow transition-colors">Yggdrasil</a>
+          <a href="#pantheon" class="text-sm font-cinzel font-semibold tracking-wider text-slate-200 hover:text-amberGlow transition-colors">Aesir &amp; Vanir</a>
+          <a href="#realms" class="text-sm font-cinzel font-semibold tracking-wider text-slate-200 hover:text-amberGlow transition-colors">Nine Realms</a>
+          <a href="#relics" class="text-sm font-cinzel font-semibold tracking-wider text-slate-200 hover:text-amberGlow transition-colors">Beasts &amp; Relics</a>
+          <a href="#oracle" class="text-sm font-cinzel font-semibold tracking-wider text-slate-200 hover:text-amberGlow transition-colors">Rune Oracle</a>
+        </nav>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+        <!-- Action CTA & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#ragnarok" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forgedGold/15 hover:bg-forgedGold/25 border border-forgedGold/50 text-amberGlow font-cinzel text-xs font-bold tracking-widest uppercase transition-all">
+            <span>ᛟ</span> Ragnarok Lore
+          </a>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-basalt border border-forgedGold/30 text-amberGlow hover:bg-slateNord focus:outline-none">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
+      </div>
     </div>
-</nav>
 
-    <!-- Norse Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Norse Mythology</h1>
-
-
-                <p class="lead mt-3">Norse mythology is rich with powerful gods, terrifying creatures, and epic stories.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/jF5yw39NugM" style="color: cyan; text-decoration: none;">
-                            <img src="images\odin'ssacrificeforrunes.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Odin's Sacrifice for Runes</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/1pJnykT2xnQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\thrymskvida.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Thor's Hammer is Stolen (The Thrymskvida)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/t_LqgWQNiZs" style="color: cyan; text-decoration: none;">
-                            <img src="images\thedeathofbaldr.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Death of Baldr</p>
-                    </div></a>
-
-                </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/x6HKpbpLE8c" style="color: cyan; text-decoration: none;">
-                            <img src="images\bindingoffenrir.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Binding of Fenrir</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dq15xygdiTc" style="color: cyan; text-decoration: none;">
-                            <img src="images\ragnarok.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ragnarok</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/8Ss-4uajGb4" style="color: cyan; text-decoration: none;">
-                            <img src="images\bifrost.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Bifrost</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/VPjKlqTd4yM" style="color: cyan; text-decoration: none;">
-                            <img src="images\valhalla.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Valhalla</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/8iKt_16_bm0" style="color: cyan; text-decoration: none;">
-                            <img src="images\midgard.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Midgard</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/4TSK6rDqJlc" style="color: cyan; text-decoration: none;">
-                            <img src="images\asgard.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Asgard</p>
-                    </div></a>
-
-                </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/4OXiCYLiZdQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\yggdrasil.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Yggdrasil</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/aSvCAaUat9M" style="color: cyan; text-decoration: none;">
-                            <img src="images\jotnar.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Jotnar (Giants)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/u5-MEjqI-Ew" style="color: cyan; text-decoration: none;">
-                            <img src="images\valkyries.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Valkyries</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/1wBmKfyTJ8g" style="color: cyan; text-decoration: none;">
-                            <img src="images\hel.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hel (Goddess/Realm)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/0lb7609etBc" style="color: cyan; text-decoration: none;">
-                            <img src="images\jormungandr.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Jormungandr (The Midgard Serpent)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/iqpqYNmeNlw" style="color: cyan; text-decoration: none;">
-                            <img src="images\baldr.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Baldr</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/R9-Gf-vbwu0" style="color: cyan; text-decoration: none;">
-                            <img src="images\tyr.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tyr</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/AnBwmxKE3gs" style="color: cyan; text-decoration: none;">
-                            <img src="images\heimdall.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Heimdall</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/RE5SlVywRV4" style="color: cyan; text-decoration: none;">
-                            <img src="images\frigg.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Frigg</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/JwejgK6W4fg" style="color: cyan; text-decoration: none;">
-                            <img src="images\freyr.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Freyr</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/2q6nKWseFNY" style="color: cyan; text-decoration: none;">
-                            <img src="images\freyja.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Freyja</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/4DGDEiMG2n8" style="color: cyan; text-decoration: none;">
-                            <img src="images\loki.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Loki</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/OBRHjk6cCtM" style="color: cyan; text-decoration: none;">
-                            <img src="images\thor.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Thor</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/wbRKq2erGac" style="color: cyan; text-decoration: none;">
-                            <img src="images\odin.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Odin</p>
-                    </div></a>
-
-
-                 </div>   
-
-
-    </section>
-
-   
-
-   <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
-
-
-    <!-- Footer -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
-
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-basalt/98 border-b border-forgedGold/25 px-4 pt-3 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-slate-200 hover:bg-slateNord hover:text-amberGlow">Yggdrasil (Home)</a>
+      <a href="#pantheon" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-slate-200 hover:bg-slateNord hover:text-amberGlow">The Aesir &amp; Vanir</a>
+      <a href="#realms" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-slate-200 hover:bg-slateNord hover:text-amberGlow">The Nine Realms</a>
+      <a href="#relics" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-slate-200 hover:bg-slateNord hover:text-amberGlow">Mythic Beasts &amp; Relics</a>
+      <a href="#oracle" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-slate-200 hover:bg-slateNord hover:text-amberGlow">Elder Futhark Oracle</a>
+      <a href="#ragnarok" class="mobile-nav-link block px-4 py-3 rounded-xl font-cinzel text-sm font-semibold text-amberGlow bg-forgedGold/10 border border-forgedGold/30">Ragnarok Prophecy</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (YGGDRASIL & AURORA) ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    <!-- Atmospheric Nordic Sky & Aurora Borealis Layers -->
+    <div class="absolute inset-0 pointer-events-none">
+      <!-- Deep Starry Radial Backdrop -->
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#16243D_0%,#080B10_72%)]"></div>
+
+      <!-- Animated Aurora Borealis Glows -->
+      <div class="aurora-ribbon absolute -top-24 left-1/4 w-[55vw] h-72 rounded-full bg-gradient-to-r from-auroraEmerald/30 via-frostCyan/25 to-indigo-500/20"></div>
+      <div class="aurora-ribbon absolute top-16 right-10 w-[45vw] h-64 rounded-full bg-gradient-to-l from-frostCyan/25 via-emerald-400/20 to-transparent" style="animation-delay: -6s;"></div>
+
+      <!-- Inline SVG Nordic Mountain Range & Cosmic Yggdrasil Silhouette -->
+      <svg class="absolute bottom-0 inset-x-0 w-full h-[55vh] text-basalt/90" viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <!-- Distant Fjord Peaks -->
+        <polygon fill="#0D131F" points="0,420 0,250 180,140 360,260 540,110 740,240 940,95 1160,230 1320,145 1440,220 1440,420" />
+        <!-- Foreground Craggy Ridges -->
+        <polygon fill="#080B10" points="0,420 0,310 220,210 430,330 680,185 910,320 1140,195 1440,305 1440,420" />
+      </svg>
+
+      <!-- Subtle Runic Compass Watermark -->
+      <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] sm:w-[680px] sm:h-[680px] text-forgedGold/[0.045]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="92" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="74" />
+        <circle cx="100" cy="100" r="52" />
+        <line x1="100" y1="4" x2="100" y2="196" />
+        <line x1="4" y1="100" x2="196" y2="100" />
+        <line x1="32" y1="32" x2="168" y2="168" />
+        <line x1="168" y1="32" x2="32" y2="168" />
+      </svg>
+    </div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Runic Crown Pill -->
+      <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-basalt/85 border border-forgedGold/35 shadow-gold-glow mb-7">
+        <span class="text-amberGlow font-cinzel text-sm tracking-widest">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</span>
+        <span class="h-3.5 w-px bg-forgedGold/40"></span>
+        <span class="text-xs sm:text-sm font-cinzel font-semibold uppercase tracking-[0.2em] text-frostCyan">
+          The Eddas &amp; Northern Sagas
+        </span>
+      </div>
+
+      <!-- Main Hero Title -->
+      <h1 class="font-decorative text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-amberGlow via-forgedGold to-amber-600 drop-shadow-sm leading-tight">
+        LEGENDS OF THE NORTH
+      </h1>
+      <p class="font-cinzel text-lg sm:text-2xl lg:text-3xl font-semibold text-slate-100 tracking-[0.14em] uppercase mt-3">
+        The Norse Saga of Yggdrasil
+      </p>
+
+      <!-- Decorative Runic Divider -->
+      <div class="flex items-center justify-center gap-4 my-7">
+        <div class="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-forgedGold/70"></div>
+        <span class="text-forgedGold text-xl">ᛟ</span>
+        <div class="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-forgedGold/70"></div>
+      </div>
+
+      <!-- Lore Introduction -->
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed font-light">
+        Journey across the shimmering Bifröst into the mythic cosmos of Scandinavia. Uncover the ancient wisdom of the Allfather, the thunderous might of Asgard’s champions, the Nine Realms suspended within the World Ash, and the twilight prophecy of Ragnarök.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pantheon" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-forgedGold to-amber-500 text-obsidian font-cinzel font-bold text-sm sm:text-base tracking-widest uppercase shadow-gold-glow hover:brightness-110 transition-all">
+          Explore the Pantheon
+        </a>
+        <a href="#realms" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-basalt/90 hover:bg-slateNord text-frostCyan border border-frostCyan/40 font-cinzel font-bold text-sm sm:text-base tracking-widest uppercase shadow-frost-glow transition-all">
+          Journey the Nine Realms
+        </a>
+      </div>
+
+      <!-- Cosmology Quick Stats Bar -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="p-4 rounded-2xl bg-basalt/75 border border-forgedGold/20 backdrop-blur-sm">
+          <div class="font-decorative text-2xl sm:text-3xl font-bold text-amberGlow">IX</div>
+          <div class="font-cinzel text-xs tracking-widest uppercase text-slate-400 mt-1">Cosmic Realms</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-basalt/75 border border-forgedGold/20 backdrop-blur-sm">
+          <div class="font-decorative text-2xl sm:text-3xl font-bold text-frostCyan">XXIV</div>
+          <div class="font-cinzel text-xs tracking-widest uppercase text-slate-400 mt-1">Elder Futhark Runes</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-basalt/75 border border-forgedGold/20 backdrop-blur-sm">
+          <div class="font-decorative text-2xl sm:text-3xl font-bold text-amberGlow">III</div>
+          <div class="font-cinzel text-xs tracking-widest uppercase text-slate-400 mt-1">Roots of Yggdrasil</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-basalt/75 border border-forgedGold/20 backdrop-blur-sm">
+          <div class="font-decorative text-2xl sm:text-3xl font-bold text-frostCyan">II</div>
+          <div class="font-cinzel text-xs tracking-widest uppercase text-slate-400 mt-1">Divine Clans</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE PANTHEON (AESIR, VANIR & JOTNAR) ==================== -->
+  <section id="pantheon" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-forgedGold/15 bg-gradient-to-b from-obsidian via-basalt/50 to-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.28em] text-frostCyan uppercase">
+          Deities of Asgard &amp; Vanaheim
+        </span>
+        <h2 class="font-decorative text-3xl sm:text-5xl font-bold text-amberGlow mt-2">
+          The Nordic Pantheon
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+          Wielders of cosmic law, storm-forged weapons, and ancient seidr magic. Filter by divine lineage or open any deity’s chronicle to read their mythological saga.
+        </p>
+      </div>
+
+      <!-- Interactive Lineage Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Filter Deities by Lineage">
+        <button data-filter="all" class="pantheon-filter-btn active px-5 py-2.5 rounded-xl font-cinzel text-xs sm:text-sm font-bold tracking-wider uppercase bg-forgedGold text-obsidian shadow-gold-glow transition-all">
+          All Deities
+        </button>
+        <button data-filter="Aesir" class="pantheon-filter-btn px-5 py-2.5 rounded-xl font-cinzel text-xs sm:text-sm font-bold tracking-wider uppercase bg-basalt text-slate-300 border border-forgedGold/25 hover:border-forgedGold/60 transition-all">
+          The Aesir
+        </button>
+        <button data-filter="Vanir" class="pantheon-filter-btn px-5 py-2.5 rounded-xl font-cinzel text-xs sm:text-sm font-bold tracking-wider uppercase bg-basalt text-slate-300 border border-forgedGold/25 hover:border-forgedGold/60 transition-all">
+          The Vanir
+        </button>
+        <button data-filter="Jotnar" class="pantheon-filter-btn px-5 py-2.5 rounded-xl font-cinzel text-xs sm:text-sm font-bold tracking-wider uppercase bg-basalt text-slate-300 border border-forgedGold/25 hover:border-forgedGold/60 transition-all">
+          Jötnar Lineage
+        </button>
+      </div>
+
+      <!-- Gods & Goddesses Grid (Populated via JavaScript) -->
+      <div id="pantheonGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== THE NINE REALMS OF YGGDRASIL ==================== -->
+  <section id="realms" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-forgedGold/15 bg-basalt/40">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.28em] text-amberGlow uppercase">
+          Cosmology of the World Tree
+        </span>
+        <h2 class="font-decorative text-3xl sm:text-5xl font-bold text-slate-100 mt-2">
+          The Nine Realms of Yggdrasil
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-4">
+          Select a realm along the branches and roots of the eternal ash tree to inspect its sovereigns, inhabitants, and cosmic role.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Realm Selector List (Left 5 Columns) -->
+        <div id="realmSelectorList" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5"></div>
+
+        <!-- Active Realm Cosmic Lore Panel (Right 7 Columns) -->
+        <div id="realmDetailPanel" class="lg:col-span-7 nordic-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <!-- Dynamic Realm Content Injected via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MYTHIC BEASTS & SACRED ARTIFACTS ==================== -->
+  <section id="relics" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-forgedGold/15 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.28em] text-frostCyan uppercase">
+          Forged by Dwarves &amp; Born of Prophecy
+        </span>
+        <h2 class="font-decorative text-3xl sm:text-5xl font-bold text-amberGlow mt-2">
+          Mythic Beasts &amp; Relics
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-4">
+          From the subterranean forges of Svartalfheim to the primordial abyss of Ginnungagap, these legendary entities and treasures shape the fate of gods and mortals alike.
+        </p>
+      </div>
+
+      <!-- Beasts & Relics Cards Grid -->
+      <div id="relicsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE ELDER FUTHARK RUNE ORACLE ==================== -->
+  <section id="oracle" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-forgedGold/15 bg-gradient-to-b from-basalt/60 to-obsidian">
+    <div class="max-w-5xl mx-auto">
+      <div class="nordic-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-frostCyan/10 border border-frostCyan/30 text-frostCyan font-cinzel text-xs font-bold tracking-widest uppercase mb-4">
+          <span>ᚹ</span> Wisdom of Mímir’s Well
+        </div>
+        <h2 class="font-decorative text-3xl sm:text-4xl font-bold text-amberGlow">
+          The Elder Futhark Rune Oracle
+        </h2>
+        <p class="max-w-xl mx-auto text-slate-300 text-sm sm:text-base mt-3">
+          Cast a carved stave from the ancient Norse alphabet to reveal a mythological omen, its ruling deity, and its traditional Eddic meaning.
+        </p>
+
+        <!-- Interactive Rune Stone Display -->
+        <div class="mt-9 flex flex-col md:flex-row items-center justify-center gap-8">
+          <!-- Carved Rune Stone SVG -->
+          <div id="runeStoneCard" class="w-44 h-56 rounded-3xl bg-gradient-to-b from-slateNord to-obsidian border-2 border-forgedGold/50 shadow-gold-glow flex flex-col items-center justify-center p-4 float-slow transition-all">
+            <span id="oracleGlyph" class="text-7xl font-serif text-amberGlow drop-shadow-[0_0_15px_rgba(243,198,95,0.5)] select-none">
+              ᚨ
+            </span>
+            <span id="oracleName" class="mt-3 font-cinzel text-sm font-bold tracking-[0.22em] text-frostCyan uppercase">
+              ANSUZ
+            </span>
+          </div>
+
+          <!-- Rune Interpretation Panel -->
+          <div class="flex-1 text-left bg-obsidian/75 border border-forgedGold/20 rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-cinzel uppercase tracking-widest text-slate-400">Epithet &amp; Meaning</span>
+                <h3 id="oracleMeaning" class="font-cinzel text-xl font-bold text-amberGlow">
+                  The Ancestral Breath &amp; Divine Wisdom
+                </h3>
+              </div>
+              <span id="oraclePatron" class="px-3 py-1 rounded-lg bg-forgedGold/15 border border-forgedGold/35 text-xs font-cinzel font-semibold text-amberGlow">
+                Patron: Odin Allfather
+              </span>
+            </div>
+            <p id="oracleLore" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Ansuz is the sacred rune of Odin, representing divine inspiration, poetic speech (the Mead of Poetry), and sovereign insight gained through sacrifice upon Yggdrasil.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button id="castRuneBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-forgedGold to-amber-500 text-obsidian font-cinzel text-xs sm:text-sm font-bold tracking-widest uppercase hover:brightness-110 transition-all shadow-gold-glow">
+                Cast Another Rune
+              </button>
+              <span class="text-xs text-slate-400 font-cinzel tracking-wider">
+                24 Sacred Staves of the Old North
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RAGNARÖK & ETERNAL RENEWAL CHRONICLE ==================== -->
+  <section id="ragnarok" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-forgedGold/15 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.28em] text-amberGlow uppercase">
+          Prophecy of the Völuspá
+        </span>
+        <h2 class="font-decorative text-3xl sm:text-5xl font-bold text-slate-100 mt-2">
+          The Twilight of the Gods
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-4">
+          As foretold by the Völva seeress in the Poetic Edda, Ragnarök is not merely an ending, but the cyclical rebirth of a verdant world from the sea.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="nordic-card rounded-2xl p-7">
+          <div class="text-frostCyan font-cinzel text-xs font-bold tracking-widest uppercase mb-2">Phase I • The Omen</div>
+          <h3 class="font-cinzel text-xl font-bold text-amberGlow mb-3">Fimbulvetr: The Great Winter</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Three consecutive winters without a summer sweep across Midgard. Blizzards howl from every direction, fracturing ancient oaths and heralding the loosening of cosmic bonds.
+          </p>
+        </div>
+
+        <div class="nordic-card rounded-2xl p-7">
+          <div class="text-frostCyan font-cinzel text-xs font-bold tracking-widest uppercase mb-2">Phase II • The Clash</div>
+          <h3 class="font-cinzel text-xl font-bold text-amberGlow mb-3">The Plain of Vígríðr</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Heimdall sounds Gjallarhorn across all Nine Realms. Odin rides Sleipnir against Fenrir, Thor clashes with Jörmungandr, and Surtr’s primordial flame engulfs the Bifröst bridge.
+          </p>
+        </div>
+
+        <div class="nordic-card rounded-2xl p-7">
+          <div class="text-frostCyan font-cinzel text-xs font-bold tracking-widest uppercase mb-2">Phase III • Rebirth</div>
+          <h3 class="font-cinzel text-xl font-bold text-amberGlow mb-3">Gimlé &amp; The New Dawn</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            From the subsided waters rises a green, fertile earth. Baldur and Höðr return from Helheim, joined by Vidar, Vali, Modi, and Magni to uphold a new age of peace.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-basalt border-t border-forgedGold/20 py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-obsidian border border-forgedGold/40 flex items-center justify-center text-forgedGold font-bold">
+          ᛟ
+        </div>
+        <div>
+          <span class="font-decorative text-lg font-bold text-amberGlow block">RKG Epic Bites</span>
+          <span class="text-xs text-slate-400 font-cinzel tracking-wider">Dedicated Exclusively to Northern Mythology &amp; Eddic Lore</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-xs font-cinzel tracking-widest uppercase text-slate-400">
+        <a href="#home" class="hover:text-amberGlow transition-colors">Yggdrasil</a>
+        <a href="#pantheon" class="hover:text-amberGlow transition-colors">Pantheon</a>
+        <a href="#realms" class="hover:text-amberGlow transition-colors">Nine Realms</a>
+        <a href="#relics" class="hover:text-amberGlow transition-colors">Relics</a>
+        <a href="#oracle" class="hover:text-amberGlow transition-colors">Rune Oracle</a>
+      </div>
+
+      <p class="text-xs text-slate-500 font-cinzel tracking-wider text-center md:text-right">
+        ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ • Preserving the Sagas of the Old North
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== DEITY LORE MODAL ==================== -->
+  <div id="deityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-basalt border border-forgedGold/50 shadow-2xl p-6 sm:p-9 max-h-[90vh] overflow-y-auto">
+      <button id="closeModalBtn" aria-label="Close Saga Modal" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-obsidian border border-forgedGold/30 text-slate-300 hover:text-amberGlow hover:border-amberGlow flex items-center justify-center transition-colors">
+        ✕
+      </button>
+
+      <div id="modalContent">
+        <!-- Populated dynamically when a user clicks "Read Saga" -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & MYTHOLOGICAL DATA ==================== -->
+  <script>
+    // 1. NORSE PANTHEON DATA (100% Mythological Lore)
+    const deities = [
+      {
+        id: 'odin',
+        name: 'Odin',
+        epithet: 'The Allfather & Wanderer',
+        clan: 'Aesir',
+        rune: 'ᚨ',
+        domain: 'Wisdom, Runes, War & Prophecy',
+        artifact: 'Gungnir & Sleipnir',
+        summary: 'Sovereign of Asgard who sacrificed his eye at Mímir’s Well and hung nine nights upon Yggdrasil to unlock the secret of the runes.',
+        fullSaga: 'Odin Borson is the chief deity of the Aesir and ruler of Valhalla. Accompanied by his ravens Huginn (Thought) and Muninn (Memory) and his wolves Geri and Freki, Odin endlessly seeks cosmic foresight to prepare the Einherjar for Ragnarök. Wielding the dwarven spear Gungnir, which never misses its mark, he traverses the Nine Realms cloaked as a grey-bearded traveler.',
+        symbols: ['Valknut', 'Ravens Huginn & Muninn', 'Spear Gungnir']
+      },
+      {
+        id: 'thor',
+        name: 'Thor',
+        epithet: 'God of Thunder & Protector of Midgard',
+        clan: 'Aesir',
+        rune: 'ᚦ',
+        domain: 'Storms, Lightning, Strength & Consecration',
+        artifact: 'Mjölnir & Megingjörð',
+        summary: 'Son of Odin and Jörð, champion of Asgard who defends both gods and mortals against the chaotic frost and mountain giants.',
+        fullSaga: 'Riding across the heavens in a chariot drawn by the goats Tanngrisnir and Tanngnjóstr, Thor commands the thunder and lightning. With his belt of strength Megingjörð, iron gauntlets Járngreipr, and the dwarven hammer Mjölnir, he stands as the fiercest defender of cosmic order and mortal humanity.',
+        symbols: ['Hammer Mjölnir', 'Chariot Goats', 'Oak Tree']
+      },
+      {
+        id: 'freya',
+        name: 'Freya',
+        epithet: 'Lady of Fólkvangr & Seidr',
+        clan: 'Vanir',
+        rune: 'ᚠ',
+        domain: 'Seidr Magic, Love, War & Sovereignty',
+        artifact: 'Brísingamen & Falcon Cloak',
+        summary: 'Noble Vanir goddess who taught seidr sorcery to the Aesir and claims half of those slain valiantly in battle for her meadow Fólkvangr.',
+        fullSaga: 'Daughter of Njörðr and sister of Freyr, Freya came to Asgard following the Aesir-Vanir War. Adorned with the radiant necklace Brísingamen and riding a chariot pulled by two great cats, she commands the ancient prophetic magic of seidr and chooses half of the fallen warriors before Odin claims the rest.',
+        symbols: ['Necklace Brísingamen', 'Falcon Plume Cloak', 'Boar Hildisvíni']
+      },
+      {
+        id: 'loki',
+        name: 'Loki',
+        epithet: 'The Trickster & Shapeshifter',
+        clan: 'Jotnar',
+        rune: 'ᚲ',
+        domain: 'Trickery, Transformation, Fire & Chaos',
+        artifact: 'Sky-Walking Shoes',
+        summary: 'Blood-brother to Odin born of Jötunn lineage, whose cunning both rescues Asgard from peril and sets the catalyst for Ragnarök.',
+        fullSaga: 'Son of Fárbauti and Laufey, Loki possesses unmatched wit and the power to shift into any creature—salmon, mare, falcon, or fly. While his schemes secured Mjölnir, Gungnir, and the walls of Asgard, his orchestration of Baldur’s tragic death bound him beneath a venomous serpent until the breaking of chains at Ragnarök.',
+        symbols: ['Intertwined Serpents', 'Misteltoe', 'Mask of Many Forms']
+      },
+      {
+        id: 'tyr',
+        name: 'Týr',
+        epithet: 'One-Handed God of Justice & Oaths',
+        clan: 'Aesir',
+        rune: 'ᛏ',
+        domain: 'Law, Honor, Courage & Single Combat',
+        artifact: 'Gleipnir Oath',
+        summary: 'The boldest of the Aesir who placed his right hand in the jaws of Fenrir as a pledge of good faith so the gods could bind the great wolf.',
+        fullSaga: 'Týr embodies sacred law, sworn oaths, and selfless courage. When the monstrous wolf Fenrir suspected treachery from the dwarven ribbon Gleipnir, only Týr dared place his hand between the beast’s fangs—sacrificing his limb so the Nine Realms might know peace until the final battle.',
+        symbols: ['Upward Arrow Rune (Tiwaz)', 'Scales of Law', 'Sword']
+      },
+      {
+        id: 'heimdall',
+        name: 'Heimdall',
+        epithet: 'The White God & Watchman of Bifröst',
+        clan: 'Aesir',
+        rune: 'ᚺ',
+        domain: 'Vigilance, Light & Foresight',
+        artifact: 'Gjallarhorn & Hofund',
+        summary: 'Guardian stationed at Himinbjörg at the edge of the rainbow bridge, capable of hearing grass grow and seeing a hundred leagues by night or day.',
+        fullSaga: 'Born of nine mothers at the edge of the world, Heimdall requires less sleep than a bird. Standing eternal vigil at the threshold of Asgard, he guards the Bifröst against intruders and holds Gjallarhorn, whose resonant blast will awaken the cosmos when Ragnarök begins.',
+        symbols: ['Gjallarhorn', 'Rainbow Bridge Bifröst', 'Golden Teeth']
+      },
+      {
+        id: 'baldur',
+        name: 'Baldur',
+        epithet: 'The Shining & Beloved of Asgard',
+        clan: 'Aesir',
+        rune: 'ᛊ',
+        domain: 'Light, Purity, Peace & Rebirth',
+        artifact: 'Ring Draupnir & Ship Hringhorni',
+        summary: 'Radiant son of Odin and Frigg whose death by mistletoe fulfilled the first dark omen of Ragnarök and promised a reborn world.',
+        fullSaga: 'So luminous was Baldur that light shone directly from him. Though Frigg extracted oaths from every element and creature not to harm him, she overlooked the humble mistletoe. Slain through Loki’s deception, Baldur dwells in Helheim until rising again to rule the renewed earth.',
+        symbols: ['Solar Halo', 'Mistletoe', 'Draupnir']
+      },
+      {
+        id: 'hel',
+        name: 'Hel',
+        epithet: 'Sovereign of Helheim & Niflheim',
+        clan: 'Jotnar',
+        rune: 'ᚻ',
+        domain: 'The Underworld, Ancestral Shade & Cold',
+        artifact: 'Hall Éljúðnir',
+        summary: 'Daughter of Loki appointed by Odin to govern the nine misty worlds of the underworld, receiving those who pass from age or sickness.',
+        fullSaga: 'Half-living and half-spectral in countenance, Hel presides over the vast subterranean realm of Helheim behind the roaring river Gjöll. Neither cruel nor chaotic, she maintains the strict boundary between the living realms and the quiet halls of the departed.',
+        symbols: ['Half-Shadow Visage', 'Gjallarbrú Bridge', 'Hound Garmr']
+      }
+    ];
+
+    // 2. THE NINE REALMS DATA
+    const nineRealms = [
+      {
+        id: 'asgard',
+        name: 'Asgard',
+        rune: 'ᚨ',
+        tier: 'Upper Canopy of Yggdrasil',
+        ruler: 'Odin & The Aesir Council',
+        inhabitants: 'The Aesir Gods, Valkyries & Einherjar',
+        landmark: 'Valhalla, Gladsheim & Bifröst',
+        description: 'High atop the celestial branches of Yggdrasil stands Asgard, the fortified golden citadel of the Aesir gods. Connected to Midgard by the burning rainbow bridge Bifröst, it houses Odin’s great hall Valhalla, where warriors chosen by the Valkyries train for Ragnarök.',
+        accent: 'text-amberGlow'
+      },
+      {
+        id: 'midgard',
+        name: 'Midgard',
+        rune: 'ᛗ',
+        tier: 'Middle Trunk of Yggdrasil',
+        ruler: 'Mortal Kings under Thor’s Protection',
+        inhabitants: 'Humankind',
+        landmark: 'Wall of Ymir’s Eyebrows',
+        description: 'Situated at the center of the cosmos, Midgard is the realm of mortals, forged by Odin, Vili, and Vé from the body of the primordial giant Ymir. Encircled by a vast ocean where the world serpent Jörmungandr coils, Midgard is shielded by the eyebrows of Ymir.',
+        accent: 'text-frostCyan'
+      },
+      {
+        id: 'vanaheim',
+        name: 'Vanaheim',
+        rune: 'ᚹ',
+        tier: 'Upper Branches of Yggdrasil',
+        ruler: 'Njörðr & The Vanir',
+        inhabitants: 'The Vanir Deities',
+        landmark: 'Nóatún & Fertile Emerald Valleys',
+        description: 'Lush, sunlit, and steeped in ancient nature magic, Vanaheim is the ancestral homeland of the Vanir—masters of seidr sorcery, fertility, coastal winds, and prophetic sight who forged an eternal truce with the Aesir.',
+        accent: 'text-auroraEmerald'
+      },
+      {
+        id: 'alfheim',
+        name: 'Álfheim',
+        rune: 'ᛇ',
+        tier: 'Upper Branches of Yggdrasil',
+        ruler: 'Freyr (Lord of the Vanir)',
+        inhabitants: 'Ljósálfar (Light Elves)',
+        landmark: 'Halls of Radiance',
+        description: 'Gifted to the god Freyr as a tooth-gift in his youth, Álfheim is bathed in ethereal starlight and silver mist. Its luminous inhabitants, the Light Elves, are fairer than the sun and inspire mortal poets and musicians.',
+        accent: 'text-amberGlow'
+      },
+      {
+        id: 'jotunheim',
+        name: 'Jötunheim',
+        rune: 'ᛃ',
+        tier: 'Middle Outer Reaches',
+        ruler: 'King Útgarða-Loki & Thrym',
+        inhabitants: 'Frost & Mountain Jötnar',
+        landmark: 'Fortress of Útgarð & Ironwood',
+        description: 'A land of towering jagged peaks, ancient primeval forests, and frozen fjords separated from Asgard by the river Ifing, which never freezes. Here dwell the Jötnar—primordial giants of immense wisdom and untamed elemental force.',
+        accent: 'text-frostCyan'
+      },
+      {
+        id: 'svartalfheim',
+        name: 'Svartalfheim',
+        rune: 'ᛊ',
+        tier: 'Subterranean Caverns',
+        ruler: 'Master Smiths (Sons of Ivaldi & Brokkr)',
+        inhabitants: 'Dwarves & Dark Elves',
+        landmark: 'The Eternal Hearth-Forges',
+        description: 'Deep beneath the stone roots of Midgard lies the labyrinthine subterranean realm of Svartalfheim. Illuminated by glowing magma veins, its master artisans forged Mjölnir, Gungnir, Draupnir, Skidbladnir, and the chain Gleipnir.',
+        accent: 'text-amberGlow'
+      },
+      {
+        id: 'niflheim',
+        name: 'Niflheim',
+        rune: 'ᚾ',
+        tier: 'Primordial Northern Root',
+        ruler: 'Primordial Frost & Níðhöggr',
+        inhabitants: 'Frost Spirits & The Dragon Níðhöggr',
+        landmark: 'Spring of Hvergelmir & Élivágar Rivers',
+        description: 'One of the two primordial realms predating creation, Niflheim is a shrouded expanse of glacial mist, freezing darkness, and the roaring wellspring Hvergelmir, from which eleven icy rivers flow into Ginnungagap.',
+        accent: 'text-frostCyan'
+      },
+      {
+        id: 'muspelheim',
+        name: 'Muspelheim',
+        rune: 'ᚲ',
+        tier: 'Primordial Southern Root',
+        ruler: 'Surtr of the Flaming Sword',
+        inhabitants: 'Fire Giants & Sons of Muspell',
+        landmark: 'The Ember Frontier',
+        description: 'A blazing realm of pure primordial fire and incandescent ash guarded at its border by the ancient giant Surtr. Sparks drifting from Muspelheim into the ice of Niflheim birthed the first life—and the sun, moon, and stars.',
+        accent: 'text-amberGlow'
+      },
+      {
+        id: 'helheim',
+        name: 'Helheim',
+        rune: 'ᚻ',
+        tier: 'Deepest Root of Yggdrasil',
+        ruler: 'Hel, Daughter of Loki',
+        inhabitants: 'Departed Souls & Hound Garmr',
+        landmark: 'Gjallarbrú Bridge & Éljúðnir',
+        description: 'Resting beneath the deepest root of the World Ash, Helheim is walled off by towering gates and the echoing river Gjöll. Here Queen Hel tends to the quiet shades of those who passed outside the battlefield.',
+        accent: 'text-slate-300'
+      }
+    ];
+
+    // 3. MYTHIC BEASTS & ARTIFACTS DATA
+    const beastsAndRelics = [
+      {
+        category: 'Sacred Relic',
+        name: 'Mjölnir',
+        rune: 'ᚦ',
+        origin: 'Forged by Brokkr & Eitri',
+        description: 'The thunder-hammer of Thor, capable of leveling mountains and always returning to its wielder’s hand. Used both as a weapon against Jötnar and to hallow sacred oaths.'
+      },
+      {
+        category: 'Mythic Beast',
+        name: 'Fenrir',
+        rune: 'ᚠ',
+        origin: 'Offspring of Loki & Angrboða',
+        description: 'The colossal wolf whose jaws stretch from earth to sky. Bound on the island of Lyngvi by the impossible dwarven ribbon Gleipnir until the dawn of Ragnarök.'
+      },
+      {
+        category: 'Mythic Beast',
+        name: 'Jörmungandr',
+        rune: 'ᛃ',
+        origin: 'The Midgard Serpent',
+        description: 'Cast into the great ocean surrounding Midgard by Odin, this titanic serpent grew so vast that it encircles the entire mortal world and grasps its own tail.'
+      },
+      {
+        category: 'Sacred Relic',
+        name: 'Gungnir',
+        rune: 'ᚷ',
+        origin: 'Forged by the Sons of Ivaldi',
+        description: 'Odin’s dwarven-crafted spear inscribed with potent runes along its point. Once thrown, Gungnir never falters in flight and strikes true through any shield.'
+      },
+      {
+        category: 'Mythic Steed',
+        name: 'Sleipnir',
+        rune: 'ᛖ',
+        origin: 'Eight-Legged Steed of Asgard',
+        description: 'Born of Svaðilfari, Sleipnir is the swiftest horse across all Nine Realms, capable of galloping effortlessly over sea, air, and the dark descent into Helheim.'
+      },
+      {
+        category: 'Sacred Relic',
+        name: 'Gjallarhorn',
+        rune: 'ᚺ',
+        origin: 'Kept at Mímir’s Well',
+        description: 'The resounding horn of Heimdall. Its call echoes simultaneously through every branch and root of Yggdrasil to summon the gods to their final stand.'
+      }
+    ];
+
+    // 4. ELDER FUTHARK RUNE ORACLE DATA
+    const runeOracleSet = [
+      {
+        glyph: 'ᚨ',
+        name: 'ANSUZ',
+        meaning: 'The Ancestral Breath & Divine Wisdom',
+        patron: 'Odin Allfather',
+        lore: 'Ansuz is the sacred stave of Odin, signifying eloquence, inspired poetry, and higher insight attained through patience and sacrifice upon the World Tree.'
+      },
+      {
+        glyph: 'ᚦ',
+        name: 'THURISAZ',
+        meaning: 'The Thorn & Thunderous Defense',
+        patron: 'Thor Odinson',
+        lore: 'Representing Mjölnir and the protective thorn, Thurisaz channels decisive strength to clear obstacles and guard sacred boundaries against chaos.'
+      },
+      {
+        glyph: 'ᚠ',
+        name: 'FEHU',
+        meaning: 'Primordial Fire & Mobile Abundance',
+        patron: 'Freya & Freyr',
+        lore: 'The opening rune of the Elder Futhark, symbolizing vital cosmic energy, earned prosperity, and the generous circulation of fortune.'
+      },
+      {
+        glyph: 'ᛉ',
+        name: 'ALGIZ',
+        meaning: 'The Valkyrie Shield & Sanctuary',
+        patron: 'Heimdall & The Valkyries',
+        lore: 'Shaped like spreading antlers or an outstretched protective hand, Algiz invokes heightened vigilance, spiritual shelter, and divine guardianship.'
+      },
+      {
+        glyph: 'ᛏ',
+        name: 'TIWAZ',
+        meaning: 'The Warrior’s Star & Sacred Oath',
+        patron: 'Týr',
+        lore: 'Named for the sky-god Týr, Tiwaz embodies unwavering integrity, self-sacrifice for the greater good, and victory won through honorable conduct.'
+      },
+      {
+        glyph: 'ᛟ',
+        name: 'OTHALA',
+        meaning: 'Ancestral Heritage & Sacred Enclosure',
+        patron: 'Odin & Frigg',
+        lore: 'The final stave of the Elder Futhark, signifying enduring legacy, ancestral memory, and the fortified sanctuary of one’s homeland.'
+      }
+    ];
+
+    // ==================== RENDER PANTHEON CARDS ====================
+    const pantheonGrid = document.getElementById('pantheonGrid');
+    const filterButtons = document.querySelectorAll('.pantheon-filter-btn');
+
+    function renderPantheon(filterClan = 'all') {
+      const filtered = filterClan === 'all'
+        ? deities
+        : deities.filter(d => d.clan === filterClan);
+
+      pantheonGrid.innerHTML = filtered.map(god => `
+        <article class="nordic-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Lineage Pill & Elder Futhark Emblem -->
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] font-cinzel font-bold uppercase tracking-widest ${
+                god.clan === 'Aesir'
+                  ? 'bg-forgedGold/15 text-amberGlow border border-forgedGold/35'
+                  : god.clan === 'Vanir'
+                  ? 'bg-auroraEmerald/15 text-auroraEmerald border border-auroraEmerald/35'
+                  : 'bg-frostCyan/15 text-frostCyan border border-frostCyan/35'
+              }">
+                ${god.clan}
+              </span>
+              <div class="w-10 h-10 rounded-xl bg-obsidian/90 border border-forgedGold/30 flex items-center justify-center text-xl text-amberGlow font-serif shadow-inner">
+                ${god.rune}
+              </div>
+            </div>
+
+            <!-- Deity Name & Epithet -->
+            <h3 class="font-cinzel text-2xl font-bold text-slate-100 tracking-wide">
+              ${god.name}
+            </h3>
+            <p class="font-cinzel text-xs text-amberGlow/90 tracking-wider uppercase mt-1">
+              ${god.epithet}
+            </p>
+
+            <!-- Domain & Relic Tags -->
+            <div class="mt-4 pt-4 border-t border-slate-800/90 space-y-2 text-xs">
+              <div class="flex items-start gap-2">
+                <span class="text-frostCyan font-cinzel font-bold uppercase tracking-wider shrink-0">Domain:</span>
+                <span class="text-slate-300">${god.domain}</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-amberGlow font-cinzel font-bold uppercase tracking-wider shrink-0">Relic:</span>
+                <span class="text-slate-300">${god.artifact}</span>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+              ${god.summary}
+            </p>
+          </div>
+
+          <button onclick="openDeityModal('${god.id}')" class="mt-6 w-full py-3 px-4 rounded-xl bg-obsidian hover:bg-forgedGold text-amberGlow hover:text-obsidian border border-forgedGold/40 font-cinzel text-xs font-bold tracking-widest uppercase transition-all">
+            Read Chronicle
+          </button>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-forgedGold', 'text-obsidian', 'shadow-gold-glow');
+          b.classList.add('bg-basalt', 'text-slate-300', 'border', 'border-forgedGold/25');
+        });
+        btn.classList.remove('bg-basalt', 'text-slate-300', 'border', 'border-forgedGold/25');
+        btn.classList.add('bg-forgedGold', 'text-obsidian', 'shadow-gold-glow');
+        renderPantheon(btn.dataset.filter);
+      });
+    });
+
+    // ==================== RENDER NINE REALMS EXPLORER ====================
+    const realmSelectorList = document.getElementById('realmSelectorList');
+    const realmDetailPanel = document.getElementById('realmDetailPanel');
+    let activeRealmId = 'asgard';
+
+    function renderRealms() {
+      realmSelectorList.innerHTML = nineRealms.map(realm => {
+        const isActive = realm.id === activeRealmId;
+        return `
+          <button onclick="selectRealm('${realm.id}')" class="w-full text-left px-4 py-3.5 rounded-2xl border transition-all flex items-center justify-between ${
+            isActive
+              ? 'bg-gradient-to-r from-forgedGold/25 to-basalt border-forgedGold text-amberGlow shadow-gold-glow'
+              : 'bg-basalt/70 border-forgedGold/15 text-slate-300 hover:border-forgedGold/45 hover:text-slate-100'
+          }">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-obsidian/90 border border-forgedGold/30 flex items-center justify-center text-base font-serif text-amberGlow">
+                ${realm.rune}
+              </span>
+              <div>
+                <div class="font-cinzel font-bold text-sm tracking-wider">${realm.name}</div>
+                <div class="text-[11px] text-slate-400 hidden sm:block">${realm.tier}</div>
+              </div>
+            </div>
+            <span class="text-xs font-cinzel ${isActive ? 'text-amberGlow' : 'text-slate-500'}">→</span>
+          </button>
+        `;
+      }).join('');
+
+      const current = nineRealms.find(r => r.id === activeRealmId);
+      realmDetailPanel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-forgedGold/20 pb-6 mb-6">
+          <div>
+            <span class="font-cinzel text-xs font-bold uppercase tracking-[0.25em] text-frostCyan">
+              ${current.tier}
+            </span>
+            <h3 class="font-decorative text-3xl sm:text-4xl font-bold ${current.accent} mt-1">
+              ${current.name}
+            </h3>
+          </div>
+          <div class="w-16 h-16 rounded-2xl bg-obsidian border border-forgedGold/40 flex items-center justify-center text-4xl font-serif text-amberGlow shadow-gold-glow">
+            ${current.rune}
+          </div>
+        </div>
+
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+          ${current.description}
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-obsidian/80 border border-forgedGold/20">
+            <span class="block text-[11px] font-cinzel uppercase tracking-widest text-slate-400">Sovereign</span>
+            <span class="block font-cinzel text-sm font-bold text-amberGlow mt-1">${current.ruler}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian/80 border border-forgedGold/20">
+            <span class="block text-[11px] font-cinzel uppercase tracking-widest text-slate-400">Inhabitants</span>
+            <span class="block font-cinzel text-sm font-bold text-frostCyan mt-1">${current.inhabitants}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian/80 border border-forgedGold/20">
+            <span class="block text-[11px] font-cinzel uppercase tracking-widest text-slate-400">Sacred Landmark</span>
+            <span class="block font-cinzel text-sm font-bold text-slate-100 mt-1">${current.landmark}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectRealm = function(id) {
+      activeRealmId = id;
+      renderRealms();
+    };
+
+    // ==================== RENDER MYTHIC BEASTS & RELICS ====================
+    const relicsGrid = document.getElementById('relicsGrid');
+    function renderRelics() {
+      relicsGrid.innerHTML = beastsAndRelics.map(item => `
+        <div class="nordic-card rounded-3xl p-7">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-frostCyan/10 border border-frostCyan/30 text-frostCyan font-cinzel text-[11px] font-bold tracking-widest uppercase">
+              ${item.category}
+            </span>
+            <span class="text-2xl font-serif text-forgedGold">${item.rune}</span>
+          </div>
+          <h3 class="font-cinzel text-2xl font-bold text-amberGlow">${item.name}</h3>
+          <div class="text-xs font-cinzel tracking-wider text-slate-400 uppercase mt-1 mb-4">
+            ${item.origin}
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            ${item.description}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // ==================== RUNE ORACLE INTERACTION ====================
+    let currentRuneIndex = 0;
+    const castRuneBtn = document.getElementById('castRuneBtn');
+    const oracleGlyph = document.getElementById('oracleGlyph');
+    const oracleName = document.getElementById('oracleName');
+    const oracleMeaning = document.getElementById('oracleMeaning');
+    const oraclePatron = document.getElementById('oraclePatron');
+    const oracleLore = document.getElementById('oracleLore');
+
+    castRuneBtn.addEventListener('click', () => {
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * runeOracleSet.length);
+      } while (nextIndex === currentRuneIndex && runeOracleSet.length > 1);
+
+      currentRuneIndex = nextIndex;
+      const drawn = runeOracleSet[currentRuneIndex];
+
+      oracleGlyph.textContent = drawn.glyph;
+      oracleName.textContent = drawn.name;
+      oracleMeaning.textContent = drawn.meaning;
+      oraclePatron.textContent = `Patron: ${drawn.patron}`;
+      oracleLore.textContent = drawn.lore;
+    });
+
+    // ==================== DEITY SAGA MODAL ====================
+    const deityModal = document.getElementById('deityModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    window.openDeityModal = function(id) {
+      const god = deities.find(d => d.id === id);
+      if (!god) return;
+
+      modalContent.innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-14 h-14 rounded-2xl bg-obsidian border border-forgedGold/50 flex items-center justify-center text-3xl font-serif text-amberGlow shadow-gold-glow">
+            ${god.rune}
+          </div>
+          <div>
+            <span class="text-xs font-cinzel font-bold uppercase tracking-widest text-frostCyan">${god.clan} Lineage</span>
+            <h3 class="font-decorative text-3xl font-bold text-amberGlow">${god.name}</h3>
+            <p class="font-cinzel text-xs text-slate-300 uppercase tracking-wider">${god.epithet}</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-obsidian/80 border border-forgedGold/20 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <span class="text-slate-400 font-cinzel uppercase block">Sacred Domains</span>
+            <span class="text-slate-100 font-semibold">${god.domain}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 font-cinzel uppercase block">Mythic Treasures</span>
+            <span class="text-amberGlow font-semibold">${god.artifact}</span>
+          </div>
+        </div>
+
+        <h4 class="font-cinzel text-sm font-bold uppercase tracking-widest text-amberGlow mb-2">
+          Eddic Chronicle
+        </h4>
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+          ${god.fullSaga}
+        </p>
+
+        <div>
+          <span class="block text-xs font-cinzel uppercase tracking-widest text-slate-400 mb-2">Sacred Emblems</span>
+          <div class="flex flex-wrap gap-2">
+            ${god.symbols.map(sym => `
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-forgedGold/30 text-xs font-cinzel text-amberGlow">
+                ${sym}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      deityModal.classList.remove('hidden');
+      deityModal.classList.add('flex');
+    };
+
+    function closeDeityModal() {
+      deityModal.classList.add('hidden');
+      deityModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeDeityModal);
+    deityModal.addEventListener('click', (e) => {
+      if (e.target === deityModal) closeDeityModal();
+    });
+
+    // ==================== MOBILE MENU TOGGLE ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Initial Render
+    renderPantheon('all');
+    renderRealms();
+    renderRelics();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-

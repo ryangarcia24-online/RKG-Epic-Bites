@@ -1,342 +1,961 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Bites | Pantheon of Deities & Classical Mythos</title>
+	
+	 		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Classical Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#141416',
+                        charcoal: '#1C1C20',
+                        marble: '#F6F4EF',
+                        parchment: '#EAE5D9',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E8C968',
+                            dark: '#9E7F1E'
+                        },
+                        crimson: {
+                            DEFAULT: '#7A1C1C',
+                            light: '#9E2A2B',
+                            dark: '#541111'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        garamond: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Classical Styling & Subtle Marble Textures */
+        .marble-bg-dark {
+            background-color: #141416;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(122, 28, 28, 0.09) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        .marble-bg-light {
+            background-color: #F6F4EF;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(122, 28, 28, 0.05) 0%, transparent 45%);
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, transparent, #D4AF37, transparent) 1;
+        }
 
+        .roman-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
 
+        .roman-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141416;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7A1C1C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
 </head>
+<body class="dark marble-bg-dark text-stone-200 font-sans antialiased selection:bg-crimson selection:text-gold transition-colors duration-300" id="app-body">
 
-
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-    <!-- Roman Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Roman Mythology</h1>
-
-
-                <p class="lead mt-3">Roman mythology is a fascinating blend of indigenous Italian traditions and heavily "Romanized" versions of Greek myths. While many gods have Greek counterparts, the Romans often viewed them with a more civic, disciplined, and militaristic lens.</p>
-
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/90 dark:bg-obsidian/90 border-b border-gold/25 shadow-lg transition-colors duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
                 
+                <!-- Classical Brand Logo -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-gold/60 bg-crimson/20 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-all duration-300">
+                        <!-- Custom Laurel & Column SVG Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M4 21h16M6 18h12M7 18V7M10 18V7M14 18V7M17 18V7M5 7h14L12 3 5 7z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-cinzel font-bold text-lg sm:text-xl tracking-widest text-gold block leading-none">RKG Epic Bites</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-stone-400 font-medium">Mythologia & Pantheon</span>
+                    </div>
+                </a>
 
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="font-cinzel text-sm tracking-wider uppercase text-stone-300 hover:text-gold transition-colors">Pantheon</a>
+                    <a href="#deities" class="font-cinzel text-sm tracking-wider uppercase text-stone-300 hover:text-gold transition-colors">Major Deities</a>
+                    <a href="#legends" class="font-cinzel text-sm tracking-wider uppercase text-stone-300 hover:text-gold transition-colors">Mythic Epics</a>
+                    <a href="#relics" class="font-cinzel text-sm tracking-wider uppercase text-stone-300 hover:text-gold transition-colors">Sacred Lore</a>
+                </nav>
 
-                <div class="row">
+                <!-- Utility Controls: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Theme Switcher (Obsidian Night / Marble Day) -->
+                    <button id="theme-toggle" aria-label="Toggle Marble or Obsidian Theme" class="p-2.5 rounded-lg border border-gold/30 text-gold hover:bg-gold/10 transition-colors flex items-center gap-2 text-xs font-cinzel tracking-wider">
+                        <i id="theme-icon" class="fa-solid fa-sun"></i>
+                        <span class="hidden sm:inline" id="theme-label">Marble</span>
+                    </button>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/mro_nC7616A" style="color: cyan; text-decoration: none;">
-                            <img src="images\capitoline_triad.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Capitoline Triad</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/4UD6oYrCDHU" style="color: cyan; text-decoration: none;">
-                            <img src="images\horatiusatthebridge.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Horatius at the Bridge</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/UQFKxWMuDdo" style="color: cyan; text-decoration: none;">
-                            <img src="images\abductionofthesabinewomen.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Abduction of the Sabine Women</p>
-                    </div></a>
-
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-lg border border-gold/30 text-gold hover:bg-gold/10">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
                 </div>
+            </div>
+        </div>
 
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gold/20 bg-obsidian/95 px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" class="block px-3 py-2.5 rounded-md font-cinzel text-sm tracking-wider text-stone-200 hover:bg-crimson/30 hover:text-gold">Pantheon Home</a>
+            <a href="#deities" class="block px-3 py-2.5 rounded-md font-cinzel text-sm tracking-wider text-stone-200 hover:bg-crimson/30 hover:text-gold">Major Deities (Dii Consentes)</a>
+            <a href="#legends" class="block px-3 py-2.5 rounded-md font-cinzel text-sm tracking-wider text-stone-200 hover:bg-crimson/30 hover:text-gold">Mythological Legends</a>
+            <a href="#relics" class="block px-3 py-2.5 rounded-md font-cinzel text-sm tracking-wider text-stone-200 hover:bg-crimson/30 hover:text-gold">Sacred Relics & Temples</a>
+        </div>
+    </header>
 
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden py-20 sm:py-28 lg:py-32 border-b border-gold/20">
+        <!-- Decorative Background Classical Pillars & Radial Glow -->
+        <div class="absolute inset-0 pointer-events-none flex justify-between items-center opacity-10 px-6">
+            <svg class="h-full max-h-[520px] text-gold" viewBox="0 0 100 400" fill="currentColor">
+                <rect x="10" y="10" width="80" height="15" rx="2"/>
+                <rect x="18" y="25" width="64" height="10"/>
+                <rect x="24" y="35" width="10" height="330"/>
+                <rect x="45" y="35" width="10" height="330"/>
+                <rect x="66" y="35" width="10" height="330"/>
+                <rect x="18" y="365" width="64" height="10"/>
+                <rect x="10" y="375" width="80" height="15" rx="2"/>
+            </svg>
+            <svg class="h-full max-h-[520px] text-gold hidden lg:block" viewBox="0 0 100 400" fill="currentColor">
+                <rect x="10" y="10" width="80" height="15" rx="2"/>
+                <rect x="18" y="25" width="64" height="10"/>
+                <rect x="24" y="35" width="10" height="330"/>
+                <rect x="45" y="35" width="10" height="330"/>
+                <rect x="66" y="35" width="10" height="330"/>
+                <rect x="18" y="365" width="64" height="10"/>
+                <rect x="10" y="375" width="80" height="15" rx="2"/>
+            </svg>
+        </div>
 
-                <div class="row">
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- SPQR Laurel Crest Badge -->
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/40 bg-crimson/20 text-gold text-xs font-cinzel tracking-[0.25em] uppercase mb-6 shadow-sm">
+                <span>S.P.Q.R.</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span>Dii Consentes & Mythos</span>
+            </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/_21H3e25_H0" style="color: cyan; text-decoration: none;">
-                            <img src="images\aeneas.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Aeneas</p>
-                    </div></a>
+            <h1 class="font-cinzel font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-wide text-gold drop-shadow-sm leading-tight mb-6">
+                IMPERIUM DEORUM:<br>
+                <span class="text-stone-100 dark:text-stone-100 hero-subheadline">THE SACRED ROMAN PANTHEON</span>
+            </h1>
 
+            <p class="font-garamond italic text-xl sm:text-2xl text-stone-300 dark:text-stone-300 hero-desc max-w-3xl mx-auto leading-relaxed mb-10">
+                "From the thunderous peak of the Capitoline Hill to the shadowy shores of the River Styx, explore the immortal deities, ancient prophecies, and heroic epics that forged the eternal destiny of Rome."
+            </p>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LcJQHxmT2Go" style="color: cyan; text-decoration: none;">
-                            <img src="images\romulusandremus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Romulus and Remus</p>
-                    </div></a>
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#deities" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-crimson hover:bg-crimson-light text-gold border border-gold/60 font-cinzel font-semibold text-sm tracking-widest uppercase shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Explore The Pantheon</span>
+                </a>
+                <a href="#legends" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-transparent hover:bg-gold/10 text-gold border border-gold/40 font-cinzel font-semibold text-sm tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span>Read Mythic Epics</span>
+                </a>
+            </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/9AvBVwl-jCw" style="color: cyan; text-decoration: none;">
-                            <img src="images\cupid.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Cupid</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/cljMgu7P8XY" style="color: cyan; text-decoration: none;">
-                            <img src="images\pluto.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Pluto</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/NM8lGsumiMo" style="color: cyan; text-decoration: none;">
-                            <img src="images\bacchus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Bacchus</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/XcNWzuckz7g" style="color: cyan; text-decoration: none;">
-                            <img src="images\saturn.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Saturn</p>
-                    </div></a>
-
-                </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LMyOsVr6CPQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\quirinus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Quirinus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dgvtqJ-kMfI" style="color: cyan; text-decoration: none;">
-                            <img src="images\janus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Janus</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/hQXh3gsWHjI" style="color: cyan; text-decoration: none;">
-                            <img src="images\vestathehearth.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Vesta The hearth</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/3HXtBjYPubE" style="color: cyan; text-decoration: none;">
-                            <img src="images\vulcan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Vulcan</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/pEVbu8QRUng" style="color: cyan; text-decoration: none;">
-                            <img src="images\mercury.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Mercury</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/W0IltGq35Go" style="color: cyan; text-decoration: none;">
-                            <img src="images\diana.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Diana</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/z0FqTD9jqzI" style="color: cyan; text-decoration: none;">
-                            <img src="images\apollo.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Apollo</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LYstupi8gns" style="color: cyan; text-decoration: none;">
-                            <img src="images\ceres.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ceres</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/mbcUT3sXjJQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\neptune.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Neptune</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/lUUl1xzBID4" style="color: cyan; text-decoration: none;">
-                            <img src="images\venus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Venus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/RVOLDA8_C1Q" style="color: cyan; text-decoration: none;">
-                            <img src="images\mars.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Mars</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Sw-NDrWWE54" style="color: cyan; text-decoration: none;">
-                            <img src="images\minerva.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Minerva</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/sTFVxMr7RaA" style="color: cyan; text-decoration: none;">
-                            <img src="images\juno.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Juno</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/KL13MMibr1c" style="color: cyan; text-decoration: none;">
-                            <img src="images\jupiter.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Jupiter</p>
-                    </div></a>
-
-
-                 </div>   
-
-
+            <!-- Classical Ornamental Divider -->
+            <div class="mt-16 flex items-center justify-center gap-4 opacity-70">
+                <div class="h-px w-24 sm:w-40 bg-gradient-to-r from-transparent to-gold"></div>
+                <i class="fa-solid fa-sun text-gold text-sm"></i>
+                <div class="h-px w-24 sm:w-40 bg-gradient-to-l from-transparent to-gold"></div>
+            </div>
+        </div>
     </section>
 
-   
+    <!-- ==================== MAJOR DEITIES (PANTHEON GRID + FILTER) ==================== -->
+    <section id="deities" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="font-cinzel text-xs uppercase tracking-[0.3em] text-gold block mb-2">Dii Consentes</span>
+            <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-stone-100 section-title mb-4">The Twelve Sovereign Deities</h2>
+            <p class="font-garamond text-lg sm:text-xl text-stone-400 section-subtitle">
+                Venerated across temples, forums, and sacred groves, these twelve celestial powers governed the cosmos, war, wisdom, oceans, and the mortal soul.
+            </p>
+        </div>
 
- <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+        <!-- Interactive Filter & Search Controls -->
+        <div class="bg-charcoal/80 border border-gold/25 rounded-xl p-4 sm:p-6 mb-10 shadow-xl backdrop-blur-sm filter-panel">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                
+                <!-- Domain Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="domain-filters">
+                    <button data-domain="all" class="filter-btn active px-4 py-2 rounded-lg font-cinzel text-xs tracking-wider uppercase bg-crimson text-gold border border-gold/60 transition-all">
+                        All Deities (12)
+                    </button>
+                    <button data-domain="sky-sea" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs tracking-wider uppercase bg-obsidian/60 text-stone-300 border border-gold/20 hover:border-gold/50 transition-all">
+                        Sky & Sea
+                    </button>
+                    <button data-domain="war-wisdom" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs tracking-wider uppercase bg-obsidian/60 text-stone-300 border border-gold/20 hover:border-gold/50 transition-all">
+                        War & Wisdom
+                    </button>
+                    <button data-domain="love-hearth" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs tracking-wider uppercase bg-obsidian/60 text-stone-300 border border-gold/20 hover:border-gold/50 transition-all">
+                        Love, Arts & Hearth
+                    </button>
+                    <button data-domain="underworld-forge" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs tracking-wider uppercase bg-obsidian/60 text-stone-300 border border-gold/20 hover:border-gold/50 transition-all">
+                        Underworld & Forge
+                    </button>
+                </div>
 
+                <!-- Search Input by Name, Greek Counterpart, or Symbol -->
+                <div class="relative w-full lg:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="deity-search" 
+                        placeholder="Search deity, Greek name, symbol..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-obsidian/90 border border-gold/30 text-sm text-stone-200 placeholder-stone-500 focus:outline-none focus:border-gold transition-colors"
+                    >
+                </div>
+            </div>
+        </div>
 
-    <!-- Footer -->
+        <!-- Pantheon Cards Grid -->
+        <div id="deities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards are dynamically injected by JS for clean data management & filtering -->
+        </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+        <!-- Empty Search State -->
+        <div id="no-results" class="hidden text-center py-16 border border-dashed border-gold/30 rounded-xl mt-6">
+            <i class="fa-solid fa-scroll text-3xl text-gold/60 mb-3"></i>
+            <p class="font-cinzel text-lg text-gold">No Scroll Found in the Archives</p>
+            <p class="font-garamond text-stone-400 text-lg mt-1">Adjust your domain filter or search terms to consult another deity.</p>
+        </div>
+    </section>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+    <!-- ==================== MYTHOLOGICAL LEGENDS & EPICS SECTION ==================== -->
+    <section id="legends" class="py-20 sm:py-24 border-t border-b border-gold/20 bg-charcoal/40 legends-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-cinzel text-xs uppercase tracking-[0.3em] text-gold block mb-2">Fabulae Antiquae</span>
+                <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-stone-100 section-title mb-4">Foundational Epics & Mythic Legends</h2>
+                <p class="font-garamond text-lg sm:text-xl text-stone-400 section-subtitle">
+                    Chronicles of divine intervention, mortal valor, and the sacred prophecies that shaped the rise of Rome from the ashes of Troy.
+                </p>
+            </div>
 
+            <!-- Structured Mythic Timeline / Story Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Legend 1: Romulus and Remus -->
+                <article class="roman-card rounded-xl bg-charcoal border border-gold/30 p-6 sm:p-8 shadow-lg flex flex-col justify-between card-surface">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded bg-crimson/30 border border-crimson-light text-gold font-cinzel text-xs tracking-widest uppercase">753 BC • Foundation Myth</span>
+                            <i class="fa-solid fa-wolf-pack-battalion text-gold/80 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-2xl text-gold mb-3">Romulus, Remus & The Capitoline Lupa</h3>
+                        <p class="font-garamond text-lg text-stone-300 leading-relaxed mb-4 card-text">
+                            Twin sons of Mars, the God of War, and the Vestal priestess Rhea Silvia, Romulus and Remus were cast into the swollen Tiber River by a usurping king. Carried ashore at the base of the Palatine Hill, the infants were fiercely protected and nurtured by a sacred she-wolf (<em>Lupa</em>) until discovered by the shepherd Faustulus.
+                        </p>
+                        <p class="font-garamond text-lg text-stone-400 leading-relaxed card-subtext">
+                            Upon reaching manhood, the brothers sought to found a new city—yet an augury of vultures sparked a tragic dispute over which hill would bear the citadel, culminating in Romulus consecrating the sacred walls of Rome.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-gold/80">
+                        <span>Patron Deity: Mars Ultor</span>
+                        <span>Sacred Site: Palatine Hill</span>
+                    </div>
+                </article>
 
+                <!-- Legend 2: The Aeneid -->
+                <article class="roman-card rounded-xl bg-charcoal border border-gold/30 p-6 sm:p-8 shadow-lg flex flex-col justify-between card-surface">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded bg-crimson/30 border border-crimson-light text-gold font-cinzel text-xs tracking-widest uppercase">Trojan Lineage • Epic</span>
+                            <i class="fa-solid fa-compass text-gold/80 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-2xl text-gold mb-3">The Odyssey of Aeneas</h3>
+                        <p class="font-garamond text-lg text-stone-300 leading-relaxed mb-4 card-text">
+                            Born of the goddess Venus and the mortal prince Anchises, Aeneas escaped the burning ruins of Troy bearing his aged father upon his shoulders and the sacred household Penates in his hands. Enduring the wrath of Juno across tempestuous seas, he journeyed from Carthage to the Sibylline caves of Cumae.
+                        </p>
+                        <p class="font-garamond text-lg text-stone-400 leading-relaxed card-subtext">
+                            Guided by prophecy to the shores of Latium, Aeneas forged an alliance that united Trojan exiles with native Latins, establishing the ancestral bloodline of the Roman people.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-gold/80">
+                        <span>Patron Deity: Venus Genetrix</span>
+                        <span>Relic: The Trojan Penates</span>
+                    </div>
+                </article>
 
+                <!-- Legend 3: Proserpina and Pluto -->
+                <article class="roman-card rounded-xl bg-charcoal border border-gold/30 p-6 sm:p-8 shadow-lg flex flex-col justify-between card-surface">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded bg-crimson/30 border border-crimson-light text-gold font-cinzel text-xs tracking-widest uppercase">Cycle of Seasons • Underworld</span>
+                            <i class="fa-solid fa-crown text-gold/80 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-2xl text-gold mb-3">The Abduction of Proserpina</h3>
+                        <p class="font-garamond text-lg text-stone-300 leading-relaxed mb-4 card-text">
+                            While gathering narcissus blossoms beside Lake Pergusa in Sicily, Proserpina, beloved daughter of Ceres, was claimed by Pluto, Sovereign of the Underworld, who emerged from a chasm in his obsidian chariot drawn by four immortal black steeds.
+                        </p>
+                        <p class="font-garamond text-lg text-stone-400 leading-relaxed card-subtext">
+                            In her grief, Ceres withheld the renewal of the earth until Jupiter decreed a cosmic compact: Proserpina would reign as Queen of the Underworld for half the year and return to the sunlit upper realm for the remaining six months.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-gold/80">
+                        <span>Deities: Pluto, Proserpina & Ceres</span>
+                        <span>Theme: Eternal Return</span>
+                    </div>
+                </article>
 
+                <!-- Legend 4: Cupid and Psyche -->
+                <article class="roman-card rounded-xl bg-charcoal border border-gold/30 p-6 sm:p-8 shadow-lg flex flex-col justify-between card-surface">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded bg-crimson/30 border border-crimson-light text-gold font-cinzel text-xs tracking-widest uppercase">Apuleius • Immortal Soul</span>
+                            <i class="fa-solid fa-feather-pointed text-gold/80 text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel font-bold text-2xl text-gold mb-3">The Trials of Cupid & Psyche</h3>
+                        <p class="font-garamond text-lg text-stone-300 leading-relaxed mb-4 card-text">
+                            When the mortal princess Psyche's beauty rivaled that of Venus herself, Cupid was dispatched to strike her with a golden arrow—yet inadvertently pierced his own hand, falling deeply in love with the maiden. Sheltered in an invisible palace, Psyche broke her vow never to gaze upon her unseen husband's face.
+                        </p>
+                        <p class="font-garamond text-lg text-stone-400 leading-relaxed card-subtext">
+                            To reclaim her love, Psyche endured four impossible labors ordained by Venus, descending even into the Realm of Proserpina before Jupiter elevated her to immortality.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-gold/80">
+                        <span>Deities: Cupid & Psyche</span>
+                        <span>Symbol: The Butterfly (Soul)</span>
+                    </div>
+                </article>
 
+            </div>
+        </div>
+    </section>
 
+    <!-- ==================== SACRED RELICS, TEMPLES & LORE ==================== -->
+    <section id="relics" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="font-cinzel text-xs uppercase tracking-[0.3em] text-gold block mb-2">Pignora Imperii</span>
+            <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-stone-100 section-title mb-4">Sacred Relics & Sanctuaries of Rome</h2>
+            <p class="font-garamond text-lg sm:text-xl text-stone-400 section-subtitle">
+                Talismans of divine protection guarded within the inner sanctums of Rome's most venerable temples.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Relic 1 -->
+            <div class="rounded-xl bg-charcoal/70 border border-gold/25 p-6 text-center card-surface">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-crimson/25 border border-gold/40 flex items-center justify-center text-gold text-xl">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <h3 class="font-cinzel font-bold text-xl text-gold mb-2">The Eternal Flame of Vesta</h3>
+                <p class="font-garamond text-lg text-stone-300 leading-relaxed card-text">
+                    Tended without interruption by the Vestal Virgins inside the circular Temple of Vesta in the Roman Forum, this sacred hearth fire symbolized the unbroken life and divine favor of the Roman state.
+                </p>
+            </div>
 
+            <!-- Relic 2 -->
+            <div class="rounded-xl bg-charcoal/70 border border-gold/25 p-6 text-center card-surface">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-crimson/25 border border-gold/40 flex items-center justify-center text-gold text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-cinzel font-bold text-xl text-gold mb-2">The Ancile Shield of Mars</h3>
+                <p class="font-garamond text-lg text-stone-300 leading-relaxed card-text">
+                    A celestial bronze shield that descended from the heavens during the reign of King Numa Pompilius. Eleven identical replicas were forged so no enemy could ever steal the true talisman of Mars.
+                </p>
+            </div>
 
+            <!-- Relic 3 -->
+            <div class="rounded-xl bg-charcoal/70 border border-gold/25 p-6 text-center card-surface">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-crimson/25 border border-gold/40 flex items-center justify-center text-gold text-xl">
+                    <i class="fa-solid fa-book-journal-whills"></i>
+                </div>
+                <h3 class="font-cinzel font-bold text-xl text-gold mb-2">The Sibylline Books</h3>
+                <p class="font-garamond text-lg text-stone-300 leading-relaxed card-text">
+                    Prophetic Greek hexameter verses acquired from the Cumaean Sibyl and sealed beneath the Temple of Jupiter Optimus Maximus, consulted by the Senate only in hours of dire existential peril.
+                </p>
+            </div>
+        </div>
+    </section>
 
+    <!-- ==================== CLASSICAL ROMAN FOOTER ==================== -->
+    <footer class="border-t border-gold/30 bg-obsidian text-stone-400 py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold/15">
+                <!-- Column 1: Brand & Motto -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fa-solid fa-landmark text-gold text-xl"></i>
+                        <span class="font-cinzel font-bold text-lg tracking-widest text-gold">RKG Epic Bites</span>
+                    </div>
+                    <p class="font-garamond italic text-lg text-stone-300 mb-3">
+                        "Fama volat, numina manent."
+                    </p>
+                    <p class="text-sm text-stone-500 leading-relaxed">
+                        A dedicated classical compendium preserving the deities, sacred temples, and foundational legends of Ancient Roman Mythology.
+                    </p>
+                </div>
 
+                <!-- Column 2: Mythological Archives Navigation -->
+                <div>
+                    <h4 class="font-cinzel font-semibold text-sm uppercase tracking-widest text-gold mb-4">Codex Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Capitoline Sanctum (Home)</a></li>
+                        <li><a href="#deities" class="hover:text-gold transition-colors">Dii Consentes (The Twelve Deities)</a></li>
+                        <li><a href="#legends" class="hover:text-gold transition-colors">Fabulae Antiquae (Mythic Epics)</a></li>
+                        <li><a href="#relics" class="hover:text-gold transition-colors">Pignora Imperii (Sacred Relics)</a></li>
+                    </ul>
+                </div>
 
+                <!-- Column 3: Classical Calendar & Latin Inscription -->
+                <div>
+                    <h4 class="font-cinzel font-semibold text-sm uppercase tracking-widest text-gold mb-4">Senatus Populusque Romanus</h4>
+                    <p class="text-sm text-stone-400 leading-relaxed mb-4">
+                        Dedicated to the scholarly preservation of Greco-Roman antiquity, classical literature, and the enduring myths of the Mediterranean world.
+                    </p>
+                    <div class="inline-block px-3.5 py-1.5 rounded border border-gold/30 bg-crimson/20 text-gold font-cinzel text-xs tracking-widest">
+                        AD MAIOREM ROMAE GLORIAM
+                    </div>
+                </div>
+            </div>
 
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; MMXXVI RKG Epic Bites Mythological Archives. All Classical Lore Preserved.</p>
+                <p class="font-cinzel tracking-wider text-gold/70">PAX DEORUM • S.P.Q.R.</p>
+            </div>
+        </div>
+    </footer>
 
+    <!-- ==================== INTERACTIVE DEITY LORE MODAL ==================== -->
+    <div id="myth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-charcoal border-2 border-gold/50 shadow-2xl overflow-hidden transform transition-all">
+            
+            <!-- Modal Header Banner -->
+            <div class="bg-gradient-to-r from-crimson-dark via-crimson to-crimson-dark px-6 py-5 border-b border-gold/40 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="modal-icon-box" class="w-11 h-11 rounded-full bg-obsidian/60 border border-gold/60 flex items-center justify-center text-gold text-lg">
+                        <i id="modal-icon" class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <span id="modal-greek" class="text-[11px] font-cinzel uppercase tracking-[0.25em] text-gold/90 block">Greek Counterpart: Zeus</span>
+                        <h3 id="modal-title" class="font-cinzel font-bold text-2xl text-white tracking-wide">JUPITER</h3>
+                    </div>
+                </div>
+                <button id="close-modal" aria-label="Close Mythos Scroll" class="w-9 h-9 rounded-lg bg-obsidian/50 hover:bg-obsidian text-gold border border-gold/30 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
 
+            <!-- Modal Body Content -->
+            <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-5">
+                <!-- Epithet & Domain Badges -->
+                <div class="flex flex-wrap gap-2">
+                    <span id="modal-epithet" class="px-3 py-1 rounded-md bg-gold/15 border border-gold/40 text-gold font-cinzel text-xs tracking-wider">King of the Gods</span>
+                    <span id="modal-symbols" class="px-3 py-1 rounded-md bg-obsidian/80 border border-stone-700 text-stone-300 font-sans text-xs">Symbols: Thunderbolt, Eagle, Oak</span>
+                </div>
 
+                <!-- Divine Lore Narrative -->
+                <div>
+                    <h4 class="font-cinzel text-xs uppercase tracking-[0.2em] text-gold mb-2">Divine Sovereignty & Lore</h4>
+                    <p id="modal-lore" class="font-garamond text-lg sm:text-xl text-stone-200 leading-relaxed">
+                        Detailed lore content populates here.
+                    </p>
+                </div>
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+                <!-- Famous Mythological Episode -->
+                <div class="p-4 rounded-xl bg-obsidian/70 border border-gold/20">
+                    <h4 class="font-cinzel text-xs uppercase tracking-[0.2em] text-gold mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>Chronicle of Myth</span>
+                    </h4>
+                    <p id="modal-myth" class="font-garamond italic text-lg text-stone-300 leading-relaxed">
+                        Famous myth narrative populates here.
+                    </p>
+                </div>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+                <!-- Sacred Temple / Festival Note -->
+                <div class="flex items-center justify-between pt-2 text-xs font-cinzel text-gold/80 border-t border-gold/15">
+                    <span id="modal-temple">Sanctuary: Temple of Jupiter Optimus Maximus</span>
+                    <button id="copy-lore-btn" class="px-3 py-1.5 rounded bg-gold/10 hover:bg-gold/20 border border-gold/40 text-gold transition-colors flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-label">Copy Scroll Excerpt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Complete Pure Roman Mythology Dataset (Dii Consentes)
+        const romanDeities = [
+            {
+                id: 'jupiter',
+                name: 'Jupiter',
+                title: 'Rex Deorum • Sky & Thunder',
+                greek: 'Zeus',
+                domain: 'sky-sea',
+                icon: 'fa-bolt-lightning',
+                symbols: 'Thunderbolt, Royal Eagle, Oak Tree',
+                temple: 'Temple of Jupiter Optimus Maximus (Capitoline Hill)',
+                summary: 'Sovereign ruler of the heavens, guardian of oaths, and supreme protector of the Roman Republic and Empire.',
+                lore: 'Known as Jupiter Optimus Maximus ("Best and Greatest"), he wielded the blinding thunderbolt forged by Vulcan and the Cyclopes. As the divine patron of Roman law, statecraft, and triumph, victorious generals ascended the Capitoline Hill in crimson robes to offer thanks at his grand sanctuary.',
+                myth: 'When the primordial Giants besieged Mount Olympus, Jupiter shattered their ranks with celestial lightning and buried Enceladus beneath Mount Etna, securing eternal cosmic order.'
+            },
+            {
+                id: 'juno',
+                name: 'Juno',
+                title: 'Regina Deorum • Marriage & State',
+                greek: 'Hera',
+                domain: 'sky-sea',
+                icon: 'fa-crown',
+                symbols: 'Peacock, Diadem, Pomegranate, Sacred Geese',
+                temple: 'Temple of Juno Moneta (Arx of the Capitoline)',
+                summary: 'Queen of the Gods, divine counselor of the Roman state, and sacred protector of women and matrimony.',
+                lore: 'Venerated alongside Jupiter and Minerva in the Capitoline Triad, Juno Moneta ("The Warner") watched over the finances and sovereignty of Rome. Her sacred geese famously alerted the sleeping garrison during the Gallic siege of 390 BC, saving the Capitoline citadel.',
+                myth: 'Fiercely protective of her favored cities, Juno opposed the Trojan fleet of Aeneas across the Mediterranean until Jupiter reconciled her wrath by promising that Rome would honor her above all other nations.'
+            },
+            {
+                id: 'neptune',
+                name: 'Neptune',
+                title: 'Dominus Maris • Oceans & Tempests',
+                greek: 'Poseidon',
+                domain: 'sky-sea',
+                icon: 'fa-water',
+                symbols: 'Three-Pronged Trident, Hippocampus, Dolphin',
+                temple: 'Temple of Neptune (Circus Flaminius)',
+                summary: 'Lord of all freshwater springs, Mediterranean tides, earthquakes, and patron of noble steeds.',
+                lore: 'With a single strike of his golden trident, Neptune could summon towering gales or calm the wildest seas for Roman mariners. As Neptunus Equester, he was also honored at chariot races and equestrian games across the Campus Martius.',
+                myth: 'Alongside Apollo, Neptune constructed the impregnable walls of Troy for King Laomedon, only to unleash a fearsome sea monster upon the coast when the king refused their promised tribute.'
+            },
+            {
+                id: 'mars',
+                name: 'Mars',
+                title: 'Pater Patriae • War & Valor',
+                greek: 'Ares',
+                domain: 'war-wisdom',
+                icon: 'fa-shield-halved',
+                symbols: 'Spear, Ancile Shield, Wolf, Woodpecker',
+                temple: 'Temple of Mars Ultor (Forum of Augustus)',
+                summary: 'Undefeated God of War, agricultural guardian, and legendary father of Romulus and Remus.',
+                lore: 'Unlike his tumultuous Greek counterpart, Mars stood second only to Jupiter in Roman reverence. Worshipped as Mars Gradivus ("He Who Marches into Battle") and Mars Ultor ("The Avenger"), he embodied disciplined military virtue and the birthright of Rome.',
+                myth: 'Descending to the banks of the Tiber, Mars fell in love with Rhea Silvia, fathering the twin founders Romulus and Remus and sending his sacred wolf to guard them in the wilderness.'
+            },
+            {
+                id: 'minerva',
+                name: 'Minerva',
+                title: 'Dea Sapientiae • Wisdom & Strategy',
+                greek: 'Athena',
+                domain: 'war-wisdom',
+                icon: 'fa-owl',
+                symbols: 'Owl, Aegis Breastplate, Olive Branch, Spear',
+                temple: 'Temple of Minerva Medica & Capitoline Triad',
+                summary: 'Goddess of strategic warfare, philosophy, jurisprudence, medicine, and master craftsmanship.',
+                lore: 'Born fully armed from the forehead of Jupiter, Minerva championed calculated strategy over brute bloodshed. She was the divine patroness of poets, sculptors, physicians, and architects throughout the Roman world.',
+                myth: 'Challenged by the mortal weaver Arachne to a contest of tapestries, Minerva demonstrated peerless artistry and transformed the boastful maiden into the first spider, forever spinning intricate webs.'
+            },
+            {
+                id: 'apollo',
+                name: 'Apollo',
+                title: 'Phoebus • Prophecy, Music & Light',
+                greek: 'Apollo',
+                domain: 'love-hearth',
+                icon: 'fa-sun',
+                symbols: 'Golden Lyre, Laurel Wreath, Silver Bow, Raven',
+                temple: 'Temple of Apollo Palatinus',
+                summary: 'Radiant God of prophecy, healing, poetic harmony, archery, and the illuminating truth of the sun.',
+                lore: 'Revered across both Greece and Rome without changing his name, Phoebus Apollo inspired the Cumaean Sibyl with prophetic visions. Emperor Augustus erected a magnificent white marble temple to Apollo on the Palatine Hill following the victory at Actium.',
+                myth: 'Slaying the monstrous serpent Python at Delphi, Apollo claimed the sacred oracle and instituted the Pythian Games, crowning victors with wreaths of his beloved laurel.'
+            },
+            {
+                id: 'diana',
+                name: 'Diana',
+                title: 'Domina Silvarum • Hunt & Moon',
+                greek: 'Artemis',
+                domain: 'sky-sea',
+                icon: 'fa-moon',
+                symbols: 'Silver Bow & Quiver, Crescent Moon, Stag',
+                temple: 'Temple of Diana Aventina & Sanctuary of Nemi',
+                summary: 'Untamed Goddess of the woodland hunt, lunar radiance, crossroads, and protector of the wilderness.',
+                lore: 'Twin sister of Apollo, Diana roamed sacred oak groves accompanied by nymphs and swift hounds. Her ancient lakeside sanctuary at Nemi ("Diana Nemorensis") served as one of the oldest federal shrines of the Latin League.',
+                myth: 'When the hunter Actaeon inadvertently intruded upon Diana bathing in a secluded forest spring, the goddess transformed him into a stag, sealing the sanctity of her wild domain.'
+            },
+            {
+                id: 'venus',
+                name: 'Venus',
+                title: 'Genetrix • Love, Beauty & Victory',
+                greek: 'Aphrodite',
+                domain: 'love-hearth',
+                icon: 'fa-heart',
+                symbols: 'Scallop Shell, Dove, Rose, Myrtle Wreath',
+                temple: 'Temple of Venus Genetrix (Forum of Caesar)',
+                summary: 'Goddess of love, grace, fertility, and divine ancestral mother of the Julian bloodline.',
+                lore: 'Emerging from the shimmering sea foam near Cyprus, Venus captivated gods and mortals alike. Revered as Venus Victrix ("Bringer of Victory") and Venus Genetrix ("Mother of the Roman People"), she was the mother of the Trojan hero Aeneas.',
+                myth: 'Awarded the Golden Apple of Discord by Paris of Troy for her unmatched beauty, Venus honored her promise and guided Aeneas safely across treacherous seas to found the lineage of Rome.'
+            },
+            {
+                id: 'mercury',
+                name: 'Mercury',
+                title: 'Nuntius Deorum • Swiftness & Eloquence',
+                greek: 'Hermes',
+                domain: 'war-wisdom',
+                icon: 'fa-feather',
+                symbols: 'Caduceus Staff, Winged Sandals (Talaria), Petasos Hat',
+                temple: 'Temple of Mercury (Circus Maximus)',
+                summary: 'Winged herald of the gods, patron of travelers, rhetoric, boundaries, and guide of departing souls.',
+                lore: 'Moving effortlessly between Olympus, the mortal realm, and the Underworld, Mercury carried the serpent-entwined Caduceus. As Psychopompus, he gently escorted souls across the threshold of the River Styx.',
+                myth: 'On the very day of his birth, the clever infant Mercury fashioned the first lyre from a tortoise shell and reconciled Apollo’s anger with the enchanting melody of its strings.'
+            },
+            {
+                id: 'vulcan',
+                name: 'Vulcan',
+                title: 'Ignipotens • Celestial Forge & Fire',
+                greek: 'Hephaestus',
+                domain: 'underworld-forge',
+                icon: 'fa-hammer',
+                symbols: 'Anvil, Blacksmith Hammer, Tongs, Volcanic Flame',
+                temple: 'Volcanal (Roman Forum)',
+                summary: 'Master smith of the gods, architect of immortal palaces, and sovereign of volcanic fire.',
+                lore: 'Deep within the cavernous heart of Mount Etna, Vulcan labored alongside the one-eyed Cyclopes to forge Jupiter’s thunderbolts, Apollo’s golden chariot, and the celestial armor of Aeneas.',
+                myth: 'To shield Aeneas in the decisive wars of Latium, Vulcan forged a magnificent bronze shield etched with the entire future destiny and triumphs of Rome.'
+            },
+            {
+                id: 'pluto',
+                name: 'Pluto',
+                title: 'Dis Pater • Sovereign of the Underworld',
+                greek: 'Hades',
+                domain: 'underworld-forge',
+                icon: 'fa-skull',
+                symbols: 'Helm of Darkness, Bident, Cypress Tree, Cerberus',
+                temple: 'Altar of Dis Pater (Campus Martius)',
+                summary: 'Stern yet just ruler of the subterranean realm, guardian of hidden earth wealth, and judge of shades.',
+                lore: 'Also invoked as Dis Pater ("Father of Riches"), Pluto governed the shadowy dominion beneath the earth, guarded at its gates by the three-headed hound Cerberus and crossed via the ferry of Charon.',
+                myth: 'Moved to rare compassion by the mournful lyre of Orpheus, Pluto permitted the mortal musician to lead Eurydice back toward the light—on the sole condition that he never look back before reaching the surface.'
+            },
+            {
+                id: 'vesta',
+                name: 'Vesta',
+                title: 'Mater • Sacred Hearth & Eternal Flame',
+                greek: 'Hestia',
+                domain: 'love-hearth',
+                icon: 'fa-fire',
+                symbols: 'Undying Sacred Hearth, Veil, Palladium',
+                temple: 'Temple of Vesta (Forum Romanum)',
+                summary: 'Virgin Goddess of the sacred hearth, domestic harmony, and the unbroken eternity of Rome.',
+                lore: 'Never depicted in anthropomorphic statues within her temple, Vesta was worshipped directly through the living, unquenchable flame tended by the six Vestal Virgins. Every Roman prayer began and ended with an invocation to Vesta.',
+                myth: 'Preserving the sacred Palladium—the ancient wooden statue of Minerva rescued from Troy—Vesta ensured that so long as her flame burned bright, the walls of Rome would endure.'
+            }
+        ];
+
+        // DOM References
+        const deitiesGrid = document.getElementById('deities-grid');
+        const noResults = document.getElementById('no-results');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('deity-search');
+        
+        // Modal References
+        const modal = document.getElementById('myth-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const copyLoreBtn = document.getElementById('copy-lore-btn');
+        const copyLabel = document.getElementById('copy-label');
+
+        // Theme Toggle References
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const appBody = document.getElementById('app-body');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+
+        let currentDomain = 'all';
+        let currentSearch = '';
+        let activeDeity = null;
+
+        /**
+         * Renders Deity Cards based on active domain and search query
+         */
+        function renderDeities() {
+            const filtered = romanDeities.filter(deity => {
+                const matchesDomain = currentDomain === 'all' || deity.domain === currentDomain;
+                const query = currentSearch.toLowerCase().trim();
+                const matchesSearch = !query || 
+                    deity.name.toLowerCase().includes(query) ||
+                    deity.greek.toLowerCase().includes(query) ||
+                    deity.title.toLowerCase().includes(query) ||
+                    deity.symbols.toLowerCase().includes(query);
+                return matchesDomain && matchesSearch;
+            });
+
+            deitiesGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            const isLightMode = !appBody.classList.contains('dark');
+
+            filtered.forEach(deity => {
+                const card = document.createElement('article');
+                card.className = `roman-card rounded-xl p-6 border flex flex-col justify-between shadow-lg ${
+                    isLightMode 
+                    ? 'bg-white border-gold/40 text-stone-800' 
+                    : 'bg-charcoal border-gold/25 text-stone-200'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-crimson/20 border border-gold/40 flex items-center justify-center text-gold text-xl shrink-0">
+                                <i class="fa-solid ${deity.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded text-[11px] font-cinzel uppercase tracking-wider border ${
+                                isLightMode 
+                                ? 'bg-parchment border-gold/40 text-crimson-dark' 
+                                : 'bg-obsidian/80 border-gold/20 text-gold/90'
+                            }">
+                                Greek: ${deity.greek}
+                            </span>
+                        </div>
+
+                        <h3 class="font-cinzel font-bold text-2xl text-gold mb-1">${deity.name}</h3>
+                        <p class="font-cinzel text-xs uppercase tracking-widest ${isLightMode ? 'text-crimson' : 'text-stone-400'} mb-3">
+                            ${deity.title}
+                        </p>
+
+                        <p class="font-garamond text-lg leading-relaxed mb-4 ${isLightMode ? 'text-stone-700' : 'text-stone-300'}">
+                            ${deity.summary}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-gold/15">
+                        <p class="text-xs mb-4 ${isLightMode ? 'text-stone-500' : 'text-stone-400'}">
+                            <strong class="font-cinzel text-gold">Symbols:</strong> ${deity.symbols}
+                        </p>
+                        <button 
+                            onclick="openMythModal('${deity.id}')" 
+                            class="w-full py-2.5 px-4 rounded-lg bg-crimson hover:bg-crimson-light text-gold border border-gold/50 font-cinzel font-semibold text-xs tracking-widest uppercase transition-colors flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-scroll"></i>
+                            <span>Read Mythos</span>
+                        </button>
+                    </div>
+                `;
+
+                deitiesGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * Opens the interactive Lore Modal for a chosen Roman deity
+         */
+        window.openMythModal = function(deityId) {
+            const deity = romanDeities.find(d => d.id === deityId);
+            if (!deity) return;
+
+            activeDeity = deity;
+            document.getElementById('modal-title').textContent = deity.name.toUpperCase();
+            document.getElementById('modal-greek').textContent = `Greek Counterpart: ${deity.greek}`;
+            document.getElementById('modal-epithet').textContent = deity.title;
+            document.getElementById('modal-symbols').textContent = `Sacred Symbols: ${deity.symbols}`;
+            document.getElementById('modal-lore').textContent = deity.lore;
+            document.getElementById('modal-myth').textContent = deity.myth;
+            document.getElementById('modal-temple').textContent = `Sanctuary: ${deity.temple}`;
+            
+            const modalIcon = document.getElementById('modal-icon');
+            modalIcon.className = `fa-solid ${deity.icon}`;
+
+            copyLabel.textContent = 'Copy Scroll Excerpt';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        /**
+         * Closes the Lore Modal
+         */
+        function closeMythModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeMythModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeMythModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeMythModal();
+            }
+        });
+
+        /**
+         * Copies deity mythos excerpt using document.execCommand('copy')
+         */
+        copyLoreBtn.addEventListener('click', () => {
+            if (!activeDeity) return;
+            const textToCopy = `${activeDeity.name} (${activeDeity.title}) — ${activeDeity.lore}`;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                copyLabel.textContent = 'Inscribed to Clipboard!';
+                setTimeout(() => {
+                    copyLabel.textContent = 'Copy Scroll Excerpt';
+                }, 2000);
+            } catch (err) {
+                copyLabel.textContent = 'Unable to Copy';
+            }
+            document.body.removeChild(tempTextarea);
+        });
+
+        /**
+         * Domain Filter Button Interactions
+         */
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-crimson', 'text-gold', 'border-gold/60');
+                    b.classList.add('bg-obsidian/60', 'text-stone-300', 'border-gold/20');
                 });
-            </script>
+                btn.classList.remove('bg-obsidian/60', 'text-stone-300', 'border-gold/20');
+                btn.classList.add('bg-crimson', 'text-gold', 'border-gold/60');
+
+                currentDomain = btn.getAttribute('data-domain');
+                renderDeities();
+            });
+        });
+
+        /**
+         * Live Search Input Listener
+         */
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderDeities();
+        });
+
+        /**
+         * Mobile Menu Toggle
+         */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /**
+         * Classical Theme Toggle: Obsidian Night vs. Imperial Marble Day
+         */
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = appBody.classList.toggle('dark');
+            
+            if (isDark) {
+                // Switch to Obsidian Dark Theme
+                appBody.classList.remove('marble-bg-light', 'text-stone-800');
+                appBody.classList.add('marble-bg-dark', 'text-stone-200');
+                themeIcon.className = 'fa-solid fa-sun';
+                themeLabel.textContent = 'Marble';
+
+                document.querySelectorAll('.section-title, .hero-subheadline').forEach(el => {
+                    el.classList.remove('text-stone-900');
+                    el.classList.add('text-stone-100');
+                });
+                document.querySelectorAll('.hero-desc, .section-subtitle, .card-text').forEach(el => {
+                    el.classList.remove('text-stone-700');
+                    el.classList.add('text-stone-300');
+                });
+                document.querySelectorAll('.card-surface').forEach(el => {
+                    el.classList.remove('bg-white', 'shadow-md');
+                    el.classList.add('bg-charcoal');
+                });
+                document.querySelector('.legends-section').classList.remove('bg-parchment/60');
+                document.querySelector('.legends-section').classList.add('bg-charcoal/40');
+                document.querySelector('.filter-panel').classList.remove('bg-white/90');
+                document.querySelector('.filter-panel').classList.add('bg-charcoal/80');
+            } else {
+                // Switch to Imperial Marble Light Theme
+                appBody.classList.remove('marble-bg-dark', 'text-stone-200');
+                appBody.classList.add('marble-bg-light', 'text-stone-800');
+                themeIcon.className = 'fa-solid fa-moon';
+                themeLabel.textContent = 'Obsidian';
+
+                document.querySelectorAll('.section-title, .hero-subheadline').forEach(el => {
+                    el.classList.remove('text-stone-100');
+                    el.classList.add('text-stone-900');
+                });
+                document.querySelectorAll('.hero-desc, .section-subtitle, .card-text').forEach(el => {
+                    el.classList.remove('text-stone-300', 'text-stone-400');
+                    el.classList.add('text-stone-700');
+                });
+                document.querySelectorAll('.card-surface').forEach(el => {
+                    el.classList.remove('bg-charcoal');
+                    el.classList.add('bg-white', 'shadow-md');
+                });
+                document.querySelector('.legends-section').classList.remove('bg-charcoal/40');
+                document.querySelector('.legends-section').classList.add('bg-parchment/60');
+                document.querySelector('.filter-panel').classList.remove('bg-charcoal/80');
+                document.querySelector('.filter-panel').classList.add('bg-white/90');
+            }
+
+            renderDeities();
+        });
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDeities();
+        });
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
