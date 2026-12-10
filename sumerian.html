@@ -1,250 +1,1089 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumerian Mythology — The Cradle of Civilization & Divine Lore</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        serifTitle: ['"Cinzel"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        lapis: {
+                            950: '#080d1a',
+                            900: '#0f172a',
+                            800: '#17233d',
+                            700: '#1e325c',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#f59e0b',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                        },
+                        clay: {
+                            50: '#fbf8f1',
+                            100: '#f4ecd8',
+                            200: '#e6d5b8',
+                            300: '#d2b88e',
+                            800: '#3d2e1e',
+                            900: '#271c11',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Ancient Mesopotamian Theme Tokens & Patterns */
+        :root {
+            --bg-primary: #080d1a;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(23, 35, 61, 0.72);
+            --text-primary: #f4ecd8;
+            --text-secondary: #cbd5e1;
+            --accent-gold: #d4af37;
+            --border-gold: rgba(212, 175, 55, 0.35);
+            --tablet-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
 
+        body.clay-mode {
+            --bg-primary: #f4ecd8;
+            --bg-secondary: #e6d5b8;
+            --bg-card: rgba(251, 248, 241, 0.88);
+            --text-primary: #271c11;
+            --text-secondary: #4a3723;
+            --accent-gold: #9a6b11;
+            --border-gold: rgba(154, 107, 17, 0.4);
+            --tablet-shadow: 0 15px 35px rgba(61, 46, 30, 0.16);
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        /* Subtle Sumerian Rosette & Geometric Background Texture */
+        .mesopotamian-bg {
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(30, 50, 92, 0.35) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 28px);
+        }
 
+        body.clay-mode .mesopotamian-bg {
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(180, 138, 30, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(139, 94, 42, 0.12) 0%, transparent 50%),
+                repeating-linear-gradient(-45deg, rgba(61, 46, 30, 0.03) 0px, rgba(61, 46, 30, 0.03) 1px, transparent 1px, transparent 24px);
+        }
 
+        /* Stepped Ziggurat Divider Line */
+        .ziggurat-divider {
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' viewBox='0 0 64 14'%3E%3Cpath d='M0 13 H12 V9 H20 V5 H28 V1 H36 V5 H44 V9 H52 V13 H64' fill='none' stroke='%23d4af37' stroke-width='1.5' stroke-opacity='0.6'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
+
+        /* Clay Tablet Card Aesthetic */
+        .tablet-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--tablet-shadow);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tablet-card:hover {
+            transform: translateY(-4px);
+            border-color: #d4af37;
+        }
+
+        /* Stamped Clay Surface for Cuneiform Inscriber */
+        .clay-tablet-surface {
+            background: linear-gradient(145deg, #d7be96 0%, #c2a374 48%, #a98758 100%);
+            box-shadow: 
+                inset 0 3px 10px rgba(255, 245, 224, 0.45),
+                inset 0 -8px 20px rgba(45, 30, 14, 0.55),
+                0 18px 36px rgba(0, 0, 0, 0.45);
+            border: 2px solid #8a693d;
+        }
+
+        .cuneiform-stamp {
+            color: #2c1d0e;
+            text-shadow: 1px 1px 0px rgba(255, 238, 204, 0.55), -1px -1px 1px rgba(28, 17, 7, 0.65);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080d1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b48a1e;
+            border-radius: 9999px;
+        }
+    </style>
 </head>
+<body class="mesopotamian-bg font-sans antialiased selection:bg-gold-500 selection:text-lapis-950">
 
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-gold-500/30 backdrop-blur-md bg-lapis-950/85 dark:bg-lapis-950/85 transition-colors duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Emblem -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg border border-gold-500/60 bg-gold-500/10 flex items-center justify-center text-gold-500 group-hover:scale-105 transition-transform">
+                        <!-- Star of Inanna / Dingir SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                            <path d="M5 5L10.5 10.5M19 5L13.5 10.5M5 19L10.5 13.5M19 19L13.5 13.5" />
+                            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg sm:text-xl tracking-wider text-gold-500 block leading-none">RKG Epic Bites</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] opacity-75 block mt-1">Sumerian Mythology Archive</span>
+                    </div>
+                </a>
 
-<body>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-serifTitle tracking-wider">
+                    <a href="#cosmology" class="hover:text-gold-400 transition-colors">Cosmology</a>
+                    <a href="#pantheon" class="hover:text-gold-400 transition-colors">The Pantheon</a>
+                    <a href="#epics" class="hover:text-gold-400 transition-colors">Sacred Epics</a>
+                    <a href="#ziggurats" class="hover:text-gold-400 transition-colors">Ziggurats</a>
+                    <a href="#cuneiform" class="hover:text-gold-400 transition-colors">Cuneiform Lore</a>
+                </nav>
 
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Cuneiform Tablet Theme" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold-500/50 bg-gold-500/10 hover:bg-gold-500/20 text-xs font-serifTitle tracking-wider text-gold-400 transition-all cursor-pointer">
+                        <span id="theme-icon">☀️</span>
+                        <span id="theme-label" class="hidden sm:inline">Clay Tablet Mode</span>
+                    </button>
 
-
-     <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-gold-500/40 text-gold-400 hover:bg-gold-500/10">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-</nav>
 
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gold-500/20 px-6 py-4 space-y-3 font-serifTitle text-sm">
+            <a href="#cosmology" class="block py-2 hover:text-gold-400">Cosmology & The Me</a>
+            <a href="#pantheon" class="block py-2 hover:text-gold-400">The Sumerian Pantheon</a>
+            <a href="#epics" class="block py-2 hover:text-gold-400">Great Epics & Myths</a>
+            <a href="#ziggurats" class="block py-2 hover:text-gold-400">Sacred Ziggurats</a>
+            <a href="#cuneiform" class="block py-2 hover:text-gold-400">Cuneiform Inscriber</a>
+        </div>
+    </header>
 
-    <!-- Sumerian Mythology-->
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <!-- Winged Sun Disc Ornament -->
+            <div class="flex justify-center mb-6">
+                <svg class="w-48 sm:w-64 h-14 text-gold-500 opacity-90" viewBox="0 0 260 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sun Disc -->
+                    <circle cx="130" cy="30" r="14" stroke="currentColor" stroke-width="2" fill="rgba(212, 175, 55, 0.15)"/>
+                    <path d="M130 12V48M112 30H148M117 17L143 43M143 17L117 43" stroke="currentColor" stroke-width="1.2"/>
+                    <!-- Left Wing -->
+                    <path d="M112 26 C85 18, 45 14, 10 18 C32 25, 65 28, 112 30" stroke="currentColor" stroke-width="1.6" fill="rgba(212, 175, 55, 0.08)"/>
+                    <path d="M112 31 C80 31, 48 31, 22 33 C46 38, 78 37, 112 35" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M114 36 C88 41, 62 43, 38 45" stroke="currentColor" stroke-width="1.2"/>
+                    <!-- Right Wing -->
+                    <path d="M148 26 C175 18, 215 14, 250 18 C228 25, 195 28, 148 30" stroke="currentColor" stroke-width="1.6" fill="rgba(212, 175, 55, 0.08)"/>
+                    <path d="M148 31 C180 31, 212 31, 238 33 C214 38, 182 37, 148 35" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M146 36 C172 41, 198 43, 222 45" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+            </div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+            <p class="font-serifTitle uppercase tracking-[0.28em] text-xs sm:text-sm text-gold-400 mb-4">
+                𒀭 Ancient Mesopotamia • c. 4500 – 1900 BCE 𒀭
+            </p>
 
-        <div class="container">
-            <div class="text-center">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-tight mb-6">
+                The Cradle of Civilization <br class="hidden sm:inline" />
+                <span class="text-gold-500">&amp; Divine Lore</span>
+            </h1>
 
+            <p class="font-editorial text-xl sm:text-2xl max-w-3xl mx-auto opacity-90 leading-relaxed mb-10">
+                Journey between the Tigris and Euphrates into the earliest recorded mythos of humankind. Explore the celestial assembly of the Anunnaki, the cosmic decrees of the <em>Me</em>, and the clay-tablet epics that shaped world literature.
+            </p>
 
-                <h1 class="display-4 fw-bold">Sumerian Mythology</h1>
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pantheon" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-lapis-950 font-serifTitle font-bold text-sm tracking-widest uppercase shadow-lg shadow-gold-500/20 transition-all">
+                    Explore the Pantheon
+                </a>
+                <a href="#epics" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-gold-500/60 hover:border-gold-400 bg-gold-500/10 hover:bg-gold-500/20 font-serifTitle font-semibold text-sm tracking-widest uppercase transition-all">
+                    Read the Epic of Gilgamesh
+                </a>
+            </div>
 
-
-                <p class="lead mt-3">Sumerian mythology is the bedrock of Western storytelling, giving us the earliest known versions of the Great Flood, the hero’s journey, and the struggle between order and chaos.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/PT3Cq7EVAis" style="color: cyan; text-decoration: none;">
-                            <img src="images\utu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Utu</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/5gUgcqsPgYo" style="color: cyan; text-decoration: none;">
-                            <img src="images\inanna.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Inanna</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Dh-MsIbNms0" style="color: cyan; text-decoration: none;">
-                            <img src="images\enki.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Enki</p>
-                    </div></a>
-
+            <!-- Key Mythological Pillars Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 text-left">
+                <div class="tablet-card rounded-xl p-4">
+                    <div class="text-gold-500 font-serifTitle text-xs uppercase tracking-widest">An-Ki</div>
+                    <div class="font-serifTitle font-bold text-lg mt-1">Cosmic Union</div>
+                    <p class="text-xs opacity-75 mt-1">Heaven and Earth separated by Enlil to birth the living world.</p>
                 </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/08Y7LkbGcbA" style="color: cyan; text-decoration: none;">
-                            <img src="images\enlil.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Enlil</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/zCw7m9VEw60" style="color: cyan; text-decoration: none;">
-                            <img src="images\anu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">An (Anu)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/28V68WnL5ic" style="color: cyan; text-decoration: none;">
-                            <img src="images\enlilandninlil.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Enlil and Ninlil</p>
-                    </div></a>
-
+                <div class="tablet-card rounded-xl p-4">
+                    <div class="text-gold-500 font-serifTitle text-xs uppercase tracking-widest">Anunnaki</div>
+                    <div class="font-serifTitle font-bold text-lg mt-1">Divine Assembly</div>
+                    <p class="text-xs opacity-75 mt-1">The seven deities who decree fates from the sacred shrine of Nippur.</p>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ns7eM38f6Xc" style="color: cyan; text-decoration: none;">
-                            <img src="images\mythofadapa.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Myth of Adapa</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/W51O87zmuUo" style="color: cyan; text-decoration: none;">
-                            <img src="images\enuma_elish.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Enuma Elish (The Creation Myth)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/UPw_vqEmLJk" style="color: cyan; text-decoration: none;">
-                            <img src="images\enkiandtheworldorder.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Enki and the World Order</p>
-                    </div></a>
-
+                <div class="tablet-card rounded-xl p-4">
+                    <div class="text-gold-500 font-serifTitle text-xs uppercase tracking-widest">The Sacred Me</div>
+                    <div class="font-serifTitle font-bold text-lg mt-1">Laws of Order</div>
+                    <p class="text-xs opacity-75 mt-1">Over one hundred divine decrees governing kingship, wisdom, and craft.</p>
                 </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/YPbhmBw8wag" style="color: cyan; text-decoration: none;">
-                            <img src="images\descentofinanna.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Descent of Inanna</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/M2U5mh6ELDc" style="color: cyan; text-decoration: none;">
-                            <img src="images\epicofgilgamesh.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Epic of Gilgamesh</p>
-                    </div></a>
-
-                 </div>   
-
-
+                <div class="tablet-card rounded-xl p-4">
+                    <div class="text-gold-500 font-serifTitle text-xs uppercase tracking-widest">Irkalla (Kur)</div>
+                    <div class="font-serifTitle font-bold text-lg mt-1">Land of No Return</div>
+                    <p class="text-xs opacity-75 mt-1">The shadowed underworld ruled by Queen Ereshkigal behind seven gates.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-   
+    <div class="ziggurat-divider max-w-7xl mx-auto opacity-80"></div>
 
-  <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+    <!-- Section 3: Mythology Overview & Cosmology -->
+    <section id="cosmology" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-gold-500">Cosmogonical Structure</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Sumerian Cosmology &amp; The Cosmic Order</h2>
+            <p class="font-editorial text-xl opacity-85">
+                To the ancient Sumerians, the universe was a vast, ordered dome emerging from the primeval sea of Nammu, bound together by sacred decrees.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Pillar 1: An-Ki -->
+            <article class="tablet-card rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 font-display text-xl mb-5">
+                        𒀭
+                    </div>
+                    <h3 class="font-serifTitle text-xl font-bold text-gold-400 mb-3">An-Ki: Heaven &amp; Earth</h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-4">
+                        In the beginning existed only <strong>Nammu</strong>, the primeval abyssal ocean. From her waters arose <strong>An-Ki</strong>—the united cosmic mountain of Heaven (An) and Earth (Ki). Their union birthed <strong>Enlil</strong>, Lord of the Air, whose mighty breath forced Heaven and Earth apart, creating the luminous realm where humanity could dwell.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gold-500/20 text-xs font-serifTitle tracking-wider text-gold-500">
+                    Primary Realm • The Upper &amp; Middle Heavens
+                </div>
+            </article>
 
-    <!-- Footer -->
+            <!-- Pillar 2: The Me -->
+            <article class="tablet-card rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 font-display text-xl mb-5">
+                        𒈨
+                    </div>
+                    <h3 class="font-serifTitle text-xl font-bold text-gold-400 mb-3">The Me: Divine Decrees</h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-4">
+                        The <strong>Me</strong> (pronounced <em>may</em>) were immutable, tangible ordinances of civilization safeguarded by Enki in the subterranean freshwater ocean of the <strong>Abzu</strong>. Encompassing kingship, priestly office, truth, music, astronomy, metalworking, and even descent into the underworld, the Me were famously transferred by Inanna from Eridu to her sacred city of Uruk.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gold-500/20 text-xs font-serifTitle tracking-wider text-gold-500">
+                    Cosmic Law • Foundation of Civilized Order
+                </div>
+            </article>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+            <!-- Pillar 3: Kur / Irkalla -->
+            <article class="tablet-card rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 font-display text-xl mb-5">
+                        𒆳
+                    </div>
+                    <h3 class="font-serifTitle text-xl font-bold text-gold-400 mb-3">Kur &amp; The Abzu Depths</h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-4">
+                        Beneath the flat disc of the earth lay the crystalline sweet waters of the <strong>Abzu</strong>, domain of Enki. Deeper still stretched <strong>Kur</strong> (later <em>Irkalla</em>), the Great Below—a vast, dust-veiled cavern guarded by seven bolted gates and presided over by the stern goddess <strong>Ereshkigal</strong> and her consort Nergal.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gold-500/20 text-xs font-serifTitle tracking-wider text-gold-500">
+                    Subterranean Realm • The Seven Gates of Irkalla
+                </div>
+            </article>
+        </div>
+    </section>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+    <div class="ziggurat-divider max-w-7xl mx-auto opacity-80"></div>
 
+    <!-- Section 4: The Sumerian Pantheon (Interactive Filter + Deity Cards + Modal) -->
+    <section id="pantheon" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-gold-500">Dingir • The Shining Ones</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">The Sumerian Pantheon</h2>
+            <p class="font-editorial text-xl opacity-85">
+                Select a cosmic domain to filter the great gods of Sumer, or inspect any deity tablet to uncover their sacred emblems, cult cities, and foundational myths.
+            </p>
+        </div>
 
+        <!-- Domain Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="pantheon-filters">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-serifTitle uppercase tracking-wider border border-gold-500 bg-gold-500 text-lapis-950 font-bold transition-all cursor-pointer">
+                All Deities (8)
+            </button>
+            <button data-filter="sky" class="filter-btn px-4 py-2 rounded-full text-xs font-serifTitle uppercase tracking-wider border border-gold-500/40 hover:border-gold-500 transition-all cursor-pointer">
+                Sky &amp; Storms
+            </button>
+            <button data-filter="wisdom" class="filter-btn px-4 py-2 rounded-full text-xs font-serifTitle uppercase tracking-wider border border-gold-500/40 hover:border-gold-500 transition-all cursor-pointer">
+                Wisdom &amp; Waters
+            </button>
+            <button data-filter="love-war" class="filter-btn px-4 py-2 rounded-full text-xs font-serifTitle uppercase tracking-wider border border-gold-500/40 hover:border-gold-500 transition-all cursor-pointer">
+                Love, War &amp; Celestiallight
+            </button>
+            <button data-filter="underworld" class="filter-btn px-4 py-2 rounded-full text-xs font-serifTitle uppercase tracking-wider border border-gold-500/40 hover:border-gold-500 transition-all cursor-pointer">
+                Underworld &amp; Earth
+            </button>
+        </div>
 
+        <!-- Deity Cards Grid -->
+        <div id="pantheon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated dynamically via JavaScript -->
+        </div>
+    </section>
 
+    <div class="ziggurat-divider max-w-7xl mx-auto opacity-80"></div>
 
+    <!-- Section 5: Great Epics & Sacred Myths (Interactive Tabbed Reader) -->
+    <section id="epics" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-gold-500">Clay Tablet Literature</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Great Epics &amp; Sacred Myths</h2>
+            <p class="font-editorial text-xl opacity-85">
+                Preserved in cuneiform impressions across Nippur, Uruk, and Nineveh, these foundational narratives explore mortality, divine descent, and the dawn of humankind.
+            </p>
+        </div>
 
+        <div class="tablet-card rounded-2xl overflow-hidden">
+            <!-- Epic Tabs Header -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-gold-500/30 bg-gold-500/5" id="epic-tabs">
+                <button data-epic="gilgamesh" class="epic-tab active px-5 py-4 text-left border-b-2 border-gold-500 bg-gold-500/15 transition-all cursor-pointer">
+                    <span class="block text-[11px] font-serifTitle uppercase tracking-widest text-gold-400">Tablet I–XII</span>
+                    <span class="font-serifTitle font-bold text-sm sm:text-base">The Epic of Gilgamesh</span>
+                </button>
+                <button data-epic="inanna" class="epic-tab px-5 py-4 text-left border-b-2 border-transparent hover:bg-gold-500/10 transition-all cursor-pointer">
+                    <span class="block text-[11px] font-serifTitle uppercase tracking-widest text-gold-400">Myth of Kur</span>
+                    <span class="font-serifTitle font-bold text-sm sm:text-base">Inanna's Descent</span>
+                </button>
+                <button data-epic="enki" class="epic-tab px-5 py-4 text-left border-b-2 border-transparent hover:bg-gold-500/10 transition-all cursor-pointer">
+                    <span class="block text-[11px] font-serifTitle uppercase tracking-widest text-gold-400">Anthropogony</span>
+                    <span class="font-serifTitle font-bold text-sm sm:text-base">Enki &amp; Creation of Humanity</span>
+                </button>
+                <button data-epic="eridu" class="epic-tab px-5 py-4 text-left border-b-2 border-transparent hover:bg-gold-500/10 transition-all cursor-pointer">
+                    <span class="block text-[11px] font-serifTitle uppercase tracking-widest text-gold-400">Primeval Deluge</span>
+                    <span class="font-serifTitle font-bold text-sm sm:text-base">The Eridu Genesis</span>
+                </button>
+            </div>
 
+            <!-- Active Epic Reader Content -->
+            <div id="epic-content" class="p-6 sm:p-10">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
 
+    <div class="ziggurat-divider max-w-7xl mx-auto opacity-80"></div>
 
+    <!-- Section 6: Sacred Ziggurats & Cult Centers -->
+    <section id="ziggurats" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-gold-500">Mountains of the Gods</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Sacred Ziggurats &amp; Cult Centers</h2>
+            <p class="font-editorial text-xl opacity-85">
+                Rising above the alluvial plains like stepped cosmic mountains, Sumerian ziggurats bridged Earth and Heaven, serving as earthly dwellings for each city's patron deity.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="ziggurats-grid">
+            <!-- Uruk -->
+            <div class="tablet-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-serifTitle uppercase tracking-widest text-gold-500">E-anna • House of Heaven</span>
+                        <h3 class="font-display text-2xl font-bold mt-1">Uruk (Unug)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-serifTitle border border-gold-500/40 bg-gold-500/10 text-gold-400">
+                        Patron: Inanna &amp; An
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed opacity-85 mb-5">
+                    The walled metropolis ruled by legendary King Gilgamesh and the birthplace of cuneiform writing. Uruk housed two monumental temple complexes: the <strong>Kullaba</strong> precinct dedicated to sky-father An, and the <strong>E-anna</strong> ("House of Heaven") sacred to Inanna, Queen of Heaven.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs font-serifTitle">
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Anu Ziggurat</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Seat of Gilgamesh</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Repository of the Me</span>
+                </div>
+            </div>
 
+            <!-- Eridu -->
+            <div class="tablet-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-serifTitle uppercase tracking-widest text-gold-500">E-abzu • House of the Subterranean Waters</span>
+                        <h3 class="font-display text-2xl font-bold mt-1">Eridu</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-serifTitle border border-gold-500/40 bg-gold-500/10 text-gold-400">
+                        Patron: Enki
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed opacity-85 mb-5">
+                    Revered in the Sumerian King List as the very first city in the world upon which kingship descended from heaven. Situated near the marshes of the Euphrates delta, Eridu was the sacred sanctuary of <strong>Enki</strong>, where priests performed purification rites drawn from the primeval Abzu.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs font-serifTitle">
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">First City of Kingship</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Temple of the Abzu</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Sage Adapa</span>
+                </div>
+            </div>
 
+            <!-- Nippur -->
+            <div class="tablet-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-serifTitle uppercase tracking-widest text-gold-500">E-kur • Mountain House</span>
+                        <h3 class="font-display text-2xl font-bold mt-1">Nippur (Nibru)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-serifTitle border border-gold-500/40 bg-gold-500/10 text-gold-400">
+                        Patron: Enlil
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed opacity-85 mb-5">
+                    The spiritual navel of Sumer (<em>Dur-an-ki</em>, "Bond of Heaven and Earth"). Though Nippur never sought political hegemony through armies, no Sumerian monarch was recognized as legitimate until crowned at Enlil's supreme temple, the <strong>E-kur</strong>, where the Anunnaki assembled to decree destinies.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs font-serifTitle">
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Bond of Heaven &amp; Earth</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Scribal Quarter Archives</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Council of Anunnaki</span>
+                </div>
+            </div>
 
+            <!-- Ur -->
+            <div class="tablet-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-serifTitle uppercase tracking-widest text-gold-500">E-kishnugal • House of Great Light</span>
+                        <h3 class="font-display text-2xl font-bold mt-1">Ur (Urim)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-serifTitle border border-gold-500/40 bg-gold-500/10 text-gold-400">
+                        Patron: Nanna (Sin)
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed opacity-85 mb-5">
+                    Home to the best-preserved stepped ziggurat in Mesopotamia, constructed by King Ur-Nammu in honor of <strong>Nanna</strong>, the luminous Moon God. The High Priestess of Nanna—most famously <strong>Enheduanna</strong>, the world's first known named author—composed sacred hymns to the gods within Ur's temple walls.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs font-serifTitle">
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Great Ziggurat of Ur</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Hymns of Enheduanna</span>
+                    <span class="px-2.5 py-1 rounded bg-gold-500/10 text-gold-400">Lunar Sanctuary</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <div class="ziggurat-divider max-w-7xl mx-auto opacity-80"></div>
 
+    <!-- Section 7: Interactive Cuneiform Name / Title Inscriber -->
+    <section id="cuneiform" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-gold-500">Reed Stylus &amp; Wet Clay</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Cuneiform Clay Tablet Inscriber</h2>
+            <p class="font-editorial text-xl opacity-85">
+                Developed in Uruk around 3200 BCE, cuneiform (from Latin <em>cuneus</em>, "wedge") was impressed into damp river clay using a cut reed stylus. Enter a name or royal epithet below to stamp it in stylized Sumerian wedge-script.
+            </p>
+        </div>
 
+        <div class="tablet-card rounded-2xl p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Input Controls -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <label for="cuneiform-input" class="block font-serifTitle text-xs uppercase tracking-widest text-gold-400 mb-2">
+                            Enter Name or Sacred Title
+                        </label>
+                        <input 
+                            type="text" 
+                            id="cuneiform-input" 
+                            maxlength="24"
+                            value="GILGAMESH"
+                            placeholder="Type a name (e.g. INANNA, ENKI)..."
+                            class="w-full px-4 py-3 rounded-xl bg-lapis-950/60 border border-gold-500/50 focus:border-gold-400 focus:outline-none text-base font-serifTitle tracking-wider text-clay-100 placeholder:text-slate-400"
+                        />
+                    </div>
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+                    <!-- Quick Preset Epithets -->
+                    <div>
+                        <span class="block text-xs opacity-75 mb-2">Quick Sacred Presets:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="preset-word px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-gold-500/40 hover:bg-gold-500/20 transition-colors cursor-pointer" data-word="GILGAMESH">Gilgamesh</button>
+                            <button type="button" class="preset-word px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-gold-500/40 hover:bg-gold-500/20 transition-colors cursor-pointer" data-word="INANNA">Inanna</button>
+                            <button type="button" class="preset-word px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-gold-500/40 hover:bg-gold-500/20 transition-colors cursor-pointer" data-word="ENKI ABZU">Enki Abzu</button>
+                            <button type="button" class="preset-word px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-gold-500/40 hover:bg-gold-500/20 transition-colors cursor-pointer" data-word="ANUNNAKI">Anunnaki</button>
+                        </div>
+                    </div>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+                    <div class="flex items-center gap-3 pt-2">
+                        <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none">
+                            <input type="checkbox" id="dingir-prefix" checked class="accent-gold-500 w-4 h-4 rounded">
+                            <span>Prefix with <strong>𒀭 (Dingir)</strong> divine determinative star</span>
+                        </label>
+                    </div>
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button type="button" id="copy-cuneiform-btn" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-lapis-950 font-serifTitle font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                            Copy Inscription
+                        </button>
+                        <span id="copy-feedback" class="text-xs text-gold-400 self-center opacity-0 transition-opacity">
+                            ✓ Copied to scribe scroll!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Virtual Clay Tablet Output -->
+                <div class="lg:col-span-7">
+                    <div class="clay-tablet-surface rounded-2xl p-6 sm:p-10 min-h-[230px] flex flex-col justify-between relative">
+                        <div class="flex items-center justify-between text-[11px] font-serifTitle uppercase tracking-widest text-clay-900/75 border-b border-clay-900/20 pb-2">
+                            <span>Archive Tablet • Nippur Scribal School</span>
+                            <span id="glyph-count">9 Wedge Signs</span>
+                        </div>
+
+                        <div class="my-6 text-center break-words">
+                            <div id="cuneiform-output" class="cuneiform-stamp text-3xl sm:text-5xl tracking-widest leading-relaxed select-all">
+                                𒀭 𒄀𒄿𒇻𒄀𒀀𒈨𒂊𒊺𒄩
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-clay-900/80 border-t border-clay-900/20 pt-3 font-editorial italic">
+                            <span id="transliteration-output">Transliteration: DINGIR GI-I-LU-GI-A-ME-E-SHE-HA</span>
+                            <span>Stylus: Triangular Reed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Footer -->
+    <footer class="border-t border-gold-500/30 py-12 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl text-gold-500">𒀭</span>
+                <div>
+                    <p class="font-display text-base tracking-wider text-gold-500">RKG Epic Bites • SUMERIAN MYTHOLOGY ARCHIVE</p>
+                    <p class="text-xs opacity-70 mt-0.5">Preserving the Cosmology, Deities, and Cuneiform Epics of Ancient Mesopotamia.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-serifTitle tracking-wider opacity-80">
+                <a href="#cosmology" class="hover:text-gold-400">Cosmology</a>
+                <a href="#pantheon" class="hover:text-gold-400">Pantheon</a>
+                <a href="#epics" class="hover:text-gold-400">Sacred Epics</a>
+                <a href="#ziggurats" class="hover:text-gold-400">Ziggurats</a>
+                <a href="#cuneiform" class="hover:text-gold-400">Cuneiform</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Deity Detail Modal -->
+    <div id="deity-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-deity-name">
+        <div class="tablet-card max-w-2xl w-full rounded-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border-2 border-gold-500/70">
+            <button id="close-modal-btn" type="button" aria-label="Close Deity Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-gold-500/40 flex items-center justify-center text-gold-400 hover:bg-gold-500/20 transition-colors cursor-pointer">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-4 mb-5">
+                <div id="modal-deity-glyph" class="w-16 h-16 rounded-2xl bg-gold-500/15 border border-gold-500/50 flex items-center justify-center text-3xl text-gold-500 shrink-0">
+                    𒀭
+                </div>
+                <div>
+                    <span id="modal-deity-title" class="text-xs font-serifTitle uppercase tracking-[0.2em] text-gold-400 block">Supreme God of the Heavens</span>
+                    <h3 id="modal-deity-name" class="font-display text-2xl sm:text-3xl font-bold mt-1">An (Anu)</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs">
+                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/25">
+                    <span class="block font-serifTitle uppercase tracking-wider text-gold-400">Sacred Cult Center</span>
+                    <span id="modal-deity-city" class="font-semibold text-sm mt-0.5 block">Uruk (E-anna Temple)</span>
+                </div>
+                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/25">
+                    <span class="block font-serifTitle uppercase tracking-wider text-gold-400">Divine Symbols</span>
+                    <span id="modal-deity-symbols" class="font-semibold text-sm mt-0.5 block">Horned Crown, Celestial Bull</span>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm leading-relaxed opacity-90">
+                <div>
+                    <h4 class="font-serifTitle font-bold text-gold-400 uppercase tracking-wider text-xs mb-1">Divine Attributes &amp; Domain</h4>
+                    <p id="modal-deity-desc"></p>
+                </div>
+                <div class="p-4 rounded-xl border border-gold-500/30 bg-gold-500/5">
+                    <h4 class="font-serifTitle font-bold text-gold-400 uppercase tracking-wider text-xs mb-1">Key Mythological Narrative</h4>
+                    <p id="modal-deity-myth" class="font-editorial text-lg italic"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SUMERIAN PANTHEON DATA
+        // ==========================================
+        const deitiesData = [
+            {
+                id: 'an',
+                name: 'An (Anu)',
+                cuneiform: '𒀭',
+                title: 'Supreme God of the Heavens',
+                domainCategory: 'sky',
+                domainLabel: 'Sky & Celestial Order',
+                cultCenter: 'Uruk (Kullaba Precinct)',
+                symbols: 'Horned Tiara, Bull of Heaven, Star Glyph',
+                shortSummary: 'Primordial sky-father, ancestor of the Anunnaki, and supreme authority who bestows royal legitimacy upon kings.',
+                description: 'An is the transcendent personification of the vault of heaven and the eldest sovereign of the Sumerian cosmos. Dwelling in the highest celestial tier above the stars, he presides over the assembly of the gods and holds the power to decree cosmic destiny alongside Enlil.',
+                keyMyth: 'In the Epic of Gilgamesh, An reluctantly unleashes the mighty Bull of Heaven at Inanna’s insistence after Gilgamesh spurns her advances, triggering the heroic battle in Uruk.'
+            },
+            {
+                id: 'enlil',
+                name: 'Enlil',
+                cuneiform: '𒀭𒂗𒆤',
+                title: 'Lord of Wind, Air & Authority',
+                domainCategory: 'sky',
+                domainLabel: 'Wind, Storms & Kingship',
+                cultCenter: 'Nippur (E-kur Temple)',
+                symbols: 'Horned Crown, Seven-Star Pleiades, Tablet of Destinies',
+                shortSummary: 'Executive ruler of the Sumerian pantheon who separated Heaven from Earth and guards the Tablet of Destinies.',
+                description: 'Born from the union of An (Heaven) and Ki (Earth), Enlil is the dynamic breath of the universe whose commands cannot be altered even by the other gods. From his mountain sanctuary E-kur in Nippur, he grants earthly sovereignty and governs the forces of wind and storm.',
+                keyMyth: 'In the cosmic creation hymns, Enlil drives his wedge between An and Ki, lifting the heavens aloft so seeds can sprout and civilization can flourish on Earth.'
+            },
+            {
+                id: 'enki',
+                name: 'Enki (Ea)',
+                cuneiform: '𒀭𒂗𒆠',
+                title: 'God of Wisdom, Fresh Waters & Creation',
+                domainCategory: 'wisdom',
+                domainLabel: 'Wisdom, Abzu & Magic',
+                cultCenter: 'Eridu (E-abzu Temple)',
+                symbols: 'Flowing Streams with Fish, Goat-Fish (Capricorn), Tortoise',
+                shortSummary: 'Master of the subterranean Abzu waters, keeper of the sacred Me, and benevolent creator and protector of humanity.',
+                description: 'Enki is the supreme intellect of the Sumerian gods—Lord of the Earth and sovereign of the sweet subterranean waters of the Abzu. Patron of artisans, scribes, incantation priests, and wisdom, he repeatedly intervenes to save humankind from destruction.',
+                keyMyth: 'When Enlil resolved to wipe out humanity with the Great Deluge, Enki whispered a warning through a reed wall to King Ziusudra (Utnapishtim), instructing him to build the great ark.'
+            },
+            {
+                id: 'inanna',
+                name: 'Inanna (Ishtar)',
+                cuneiform: '𒀭𒈹',
+                title: 'Queen of Heaven, Love & Warfare',
+                domainCategory: 'love-war',
+                domainLabel: 'Love, War & Venus',
+                cultCenter: 'Uruk (E-anna Temple)',
+                symbols: 'Eight-Pointed Star, Lion, Rosette, Knot of Reeds',
+                shortSummary: 'Fierce and radiant goddess of the morning and evening star (Venus), embodying passion, battle prowess, and divine ambition.',
+                description: 'The most dynamic and multifaceted deity in Mesopotamian lore, Inanna commands both ardent love and the fury of battle. As the celestial manifestation of the planet Venus, she bridges night and dawn, famously acquiring the sacred Me from Enki to elevate her beloved city of Uruk.',
+                keyMyth: 'In "Inanna’s Descent to the Underworld," she passes through seven gates to confront her sister Ereshkigal, is struck down in Irkalla, and rises again through Enki’s cunning.'
+            },
+            {
+                id: 'utu',
+                name: 'Utu (Shamash)',
+                cuneiform: '𒀭𒌓',
+                title: 'Sun God of Justice & Truth',
+                domainCategory: 'love-war',
+                domainLabel: 'Sun, Law & Truth',
+                cultCenter: 'Sippar & Larsa (E-babbar)',
+                symbols: 'Solar Disc with Rays, Pruning Saw, Scales of Justice',
+                shortSummary: 'All-seeing solar judge who emerges each dawn through the eastern mountains to illuminate righteousness and expose deceit.',
+                description: 'Twin brother of Inanna and son of Moon God Nanna, Utu traverses the sky daily in his blazing chariot, descending through the western horizon at dusk to judge the spirits of the dead. Because nothing escapes his radiant gaze, he is the supreme patron of lawgivers and travelers.',
+                keyMyth: 'Utu aids Gilgamesh and Enkidu during their perilous expedition to the Cedar Forest, unleashing thirteen fierce winds to blind the guardian monster Humbaba.'
+            },
+            {
+                id: 'nanna',
+                name: 'Nanna (Sin)',
+                cuneiform: '𒀭𒋀𒆠',
+                title: 'God of the Moon & Cosmic Time',
+                domainCategory: 'love-war',
+                domainLabel: 'Moon, Wisdom & Calendars',
+                cultCenter: 'Ur (E-kishnugal)',
+                symbols: 'Crescent Moon, Winged Bull, Lapis Lazuli Beard',
+                shortSummary: 'Lord of the nocturnal sky who measures months and seasons with his luminous crescent horns.',
+                description: 'Firstborn son of Enlil and Ninlil, Nanna illuminates the darkness of night and governs the lunar calendar upon which Mesopotamian festivals and agriculture relied. Revered as "The Great Bull of Heaven," his radiant crescent barge sails across the midnight firmament.',
+                keyMyth: 'In "Nanna’s Journey to Nippur," the Moon God loads a celestial riverboat with precious offerings and travels upstream to receive Enlil’s blessing for the prosperity of Ur.'
+            },
+            {
+                id: 'ereshkigal',
+                name: 'Ereshkigal',
+                cuneiform: '𒀭𒊩𒆠𒃲',
+                title: 'Sovereign Queen of the Underworld',
+                domainCategory: 'underworld',
+                domainLabel: 'Underworld (Irkalla)',
+                cultCenter: 'Kutha (Irkalla / Kur)',
+                symbols: 'Seven Gates of Kur, Lapis Lazuli Throne, Owl',
+                shortSummary: 'Formidable ruler of the Land of No Return whose immutable laws bind even the brightest gods of heaven.',
+                description: 'Elder sister of Inanna, Ereshkigal reigns alone over Kur (Irkalla), the vast subterranean realm of shadows and dust. Stern, uncompromising, and bound by ancient cosmic decree, she enforces the boundary between the living world and the realm of shades.',
+                keyMyth: 'When Inanna demands entry to Irkalla, Ereshkigal commands her gatekeeper Neti to strip the Queen of Heaven of one royal vestment at each of the seven gates until she stands powerless before the Anunnaki judges.'
+            },
+            {
+                id: 'ninhursag',
+                name: 'Ninhursag',
+                cuneiform: '𒀭𒊩𒌆𒄯𒊕',
+                title: 'Mother Goddess of Earth & Mountains',
+                domainCategory: 'underworld',
+                domainLabel: 'Earth, Fertility & Creation',
+                cultCenter: 'Kesh & Adab',
+                symbols: 'Omega-Shaped Emblem, Mountain Peaks, Gazelle',
+                shortSummary: 'Lady of the Sacred Mountain who co-created humanity from clay and sustains all living creatures.',
+                description: 'Also celebrated as Ki, Ninmah, and Nintu, Ninhursag is the primordial Earth Mother and midwife of the gods. Her name means "Lady of the Foothills," reflecting the fertile mountain slopes bordering Mesopotamia from which life-giving springs descend.',
+                keyMyth: 'In "Enki and Ninhursag," she heals eight ailments afflicting Enki in the paradise land of Dilmun by birthing eight specialized healing deities, including Ninti ("Lady of the Rib").'
+            }
+        ];
+
+        // ==========================================
+        // 2. GREAT EPICS & MYTHS DATA
+        // ==========================================
+        const epicsData = {
+            gilgamesh: {
+                title: 'The Epic of Gilgamesh',
+                subtitle: 'Oldest Surviving Work of Great World Literature • Uruk Cycle',
+                tabletRef: 'Standard Babylonian & Sumerian Poems (Bilgamesh)',
+                summary: 'King Gilgamesh of Uruk—two-thirds divine and one-third mortal—rules with unmatched strength until the gods fashion Enkidu, a wild man of the steppe, to become his equal and beloved companion. Together they slay Humbaba, guardian of the Cedar Forest, and defeat the Bull of Heaven.',
+                secondPara: 'When Enkidu dies by divine decree, Gilgamesh is shattered by the terror of his own mortality. Clad in animal skins, he journeys beyond the Twin Peaks of Mashu and across the Waters of Death to find Utnapishtim, the immortal survivor of the Great Flood, learning at last that human immortality endures not in eternal flesh, but in the monumental walls and wisdom one leaves behind.',
+                quote: '“O Gilgamesh, where are you wandering? The life that you seek you will never find. When the gods created humankind, death they allotted to humankind, life they retained in their own keeping.”',
+                keyFigures: ['Gilgamesh', 'Enkidu', 'Humbaba', 'Utnapishtim', 'Inanna', 'Utu']
+            },
+            inanna: {
+                title: "Inanna's Descent to the Underworld",
+                subtitle: 'The Seven Gates of Kur & Cosmic Rebirth',
+                tabletRef: 'Sumerian Clay Tablets from Nippur & Ur (c. 1900 BCE)',
+                summary: 'Determined to extend her dominion even into the Great Below, Inanna adorns herself with the seven divine powers of the Me—her crown, lapis lazuli beads, breastplate, royal robe, and measuring rod—and descends to the lapis-lazuli palace of her sister Ereshkigal.',
+                secondPara: 'At each of the seven bolted gates of Kur, the gatekeeper Neti removes one of her sacred emblems until she enters Ereshkigal’s throne room naked and stripped of power. Struck down by the seven judges of the underworld, Inanna hangs upon a hook for three days until her faithful minister Ninshubur persuades Enki to fashion two genderless creatures from the dirt beneath his fingernails to revive her.',
+                quote: '“From the Great Above she opened her ear to the Great Below; the Lady abandoned heaven, abandoned earth, and descended to the underworld.”',
+                keyFigures: ['Inanna', 'Ereshkigal', 'Ninshubur', 'Neti', 'Enki', 'Dumuzid']
+            },
+            enki: {
+                title: 'Enki & The Creation of Humanity',
+                subtitle: 'Shaping Humankind from the Clay of the Abzu',
+                tabletRef: 'Enki and Ninmah • Nippur Scribal Tablets',
+                summary: 'In the dawn of the cosmos, the lesser gods (Igigi) labored endlessly to dig the channels of the Tigris and Euphrates rivers and maintain the irrigation canals of the earth. Exhausted by their toil, they cried out to Nammu, the primeval mother.',
+                secondPara: 'Nammu roused her wise son Enki from his slumber in the subterranean Abzu. Guided by Enki’s ingenuity, Ninhursag (Ninmah) pinched off clay from above the Abzu and molded the first human beings, breathing divine essence into the earth so that mortals could bear the labor of tending the world and honoring the temples of the gods.',
+                quote: '“O my mother, the creature whose name you uttered, it exists; bind upon it the image of the gods! Mix the heart of the clay that is over the Abzu.”',
+                keyFigures: ['Enki', 'Ninhursag (Ninmah)', 'Nammu', 'The Igigi']
+            },
+            eridu: {
+                title: 'The Eridu Genesis',
+                subtitle: 'The Sumerian Creation & Great Deluge Narrative',
+                tabletRef: 'Nippur Tablet CBS 10673 (c. 1600 BCE)',
+                summary: 'The earliest known account of world creation, the founding of the first five antediluvian cities (Eridu, Bad-tibira, Larak, Sippar, and Shuruppak), and the catastrophic Great Flood sent by the divine assembly.',
+                secondPara: 'When Enlil and An decide to sweep away humankind with a seven-day tempest, Enki secretly warns Ziusudra, the pious king and priest of Shuruppak. Ziusudra constructs a giant vessel, survives the raging waters, and after the storm subsides, offers sacrifice to Utu the Sun God—earning eternal life in the paradise land of Dilmun.',
+                quote: '“All the windstorms, exceedingly powerful, attacked as one, and at the same time the flood swept over the capitals. For seven days and seven nights the flood swept over the land.”',
+                keyFigures: ['Ziusudra', 'Enki', 'Enlil', 'An', 'Ninhursag', 'Utu']
+            }
+        };
+
+        // ==========================================
+        // 3. RENDER PANTHEON CARDS & MODAL LOGIC
+        // ==========================================
+        const pantheonGrid = document.getElementById('pantheon-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('deity-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function renderPantheon(filter = 'all') {
+            pantheonGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? deitiesData 
+                : deitiesData.filter(d => d.domainCategory === filter);
+
+            filtered.forEach(deity => {
+                const card = document.createElement('div');
+                card.className = 'tablet-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl text-gold-500 group-hover:scale-110 transition-transform">${deity.cuneiform}</span>
+                            <span class="text-[11px] font-serifTitle uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/30">
+                                ${deity.domainLabel}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold group-hover:text-gold-400 transition-colors">${deity.name}</h3>
+                        <p class="text-xs font-serifTitle text-gold-500 mt-0.5 mb-3">${deity.title}</p>
+                        <p class="text-xs leading-relaxed opacity-80 mb-5">${deity.shortSummary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-serifTitle text-gold-400">
+                        <span>${deity.cultCenter.split(' ')[0]}</span>
+                        <span class="group-hover:translate-x-1 transition-transform">Inspect Tablet →</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => openDeityModal(deity));
+                pantheonGrid.appendChild(card);
+            });
+        }
+
+        function openDeityModal(deity) {
+            document.getElementById('modal-deity-glyph').textContent = deity.cuneiform;
+            document.getElementById('modal-deity-title').textContent = deity.title;
+            document.getElementById('modal-deity-name').textContent = deity.name;
+            document.getElementById('modal-deity-city').textContent = deity.cultCenter;
+            document.getElementById('modal-deity-symbols').textContent = deity.symbols;
+            document.getElementById('modal-deity-desc').textContent = deity.description;
+            document.getElementById('modal-deity-myth').textContent = deity.keyMyth;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeityModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeDeityModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDeityModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeDeityModal();
+            }
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-gold-500', 'text-lapis-950', 'font-bold', 'border-gold-500');
+                    b.classList.add('border-gold-500/40');
                 });
-            </script>
+                btn.classList.add('active', 'bg-gold-500', 'text-lapis-950', 'font-bold', 'border-gold-500');
+                btn.classList.remove('border-gold-500/40');
+                renderPantheon(btn.dataset.filter);
+            });
+        });
+
+        // ==========================================
+        // 4. EPIC TABS RENDERER
+        // ==========================================
+        const epicTabs = document.querySelectorAll('.epic-tab');
+        const epicContent = document.getElementById('epic-content');
+
+        function renderEpic(epicKey) {
+            const epic = epicsData[epicKey];
+            if (!epic) return;
+
+            epicContent.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-gold-500/20">
+                    <div>
+                        <span class="text-xs font-serifTitle uppercase tracking-widest text-gold-400">${epic.subtitle}</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold mt-1">${epic.title}</h3>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-xl text-xs font-serifTitle border border-gold-500/40 bg-gold-500/10 text-gold-400 self-start">
+                        ${epic.tabletRef}
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-8 space-y-4 text-sm sm:text-base leading-relaxed opacity-90">
+                        <p>${epic.summary}</p>
+                        <p>${epic.secondPara}</p>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-5">
+                        <blockquote class="p-5 rounded-xl border-l-4 border-gold-500 bg-gold-500/10 font-editorial text-lg italic leading-snug">
+                            ${epic.quote}
+                        </blockquote>
+
+                        <div>
+                            <span class="block text-xs font-serifTitle uppercase tracking-widest text-gold-400 mb-2">
+                                Principal Figures
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                ${epic.keyFigures.map(fig => `
+                                    <span class="px-3 py-1 rounded-full text-xs font-serifTitle border border-gold-500/35 bg-gold-500/5">
+                                        ${fig}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        epicTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                epicTabs.forEach(t => {
+                    t.classList.remove('active', 'border-gold-500', 'bg-gold-500/15');
+                    t.classList.add('border-transparent');
+                });
+                tab.classList.add('active', 'border-gold-500', 'bg-gold-500/15');
+                tab.classList.remove('border-transparent');
+                renderEpic(tab.dataset.epic);
+            });
+        });
+
+        // ==========================================
+        // 5. CUNEIFORM CLAY TABLET INSCRIBER
+        // ==========================================
+        const cuneiformMap = {
+            'A': { glyph: '𒀀', syl: 'A' },
+            'B': { glyph: '𒁀', syl: 'BA' },
+            'C': { glyph: '𒅗', syl: 'KA' },
+            'D': { glyph: '𒁕', syl: 'DA' },
+            'E': { glyph: '𒂊', syl: 'E' },
+            'F': { glyph: '𒉺', syl: 'PA' },
+            'G': { glyph: '𒄀', syl: 'GI' },
+            'H': { glyph: '𒄩', syl: 'HA' },
+            'I': { glyph: '𒄿', syl: 'I' },
+            'J': { glyph: '𒅀', syl: 'IA' },
+            'K': { glyph: '𒆠', syl: 'KI' },
+            'L': { glyph: '𒇻', syl: 'LU' },
+            'M': { glyph: '𒈨', syl: 'ME' },
+            'N': { glyph: '𒉌', syl: 'NI' },
+            'O': { glyph: '𒌋', syl: 'U' },
+            'P': { glyph: '𒉺', syl: 'PA' },
+            'Q': { glyph: '𒆥', syl: 'KIN' },
+            'R': { glyph: '𒊏', syl: 'RA' },
+            'S': { glyph: '𒊺', syl: 'SHE' },
+            'T': { glyph: '𒋫', syl: 'TA' },
+            'U': { glyph: '𒌌', syl: 'UL' },
+            'V': { glyph: '𒉿', syl: 'WA' },
+            'W': { glyph: '𒉿', syl: 'WA' },
+            'X': { glyph: '𒍝', syl: 'ZA' },
+            'Y': { glyph: '𒅀', syl: 'YA' },
+            'Z': { glyph: '𒍣', syl: 'ZI' },
+            ' ': { glyph: ' ⋮ ', syl: ' • ' }
+        };
+
+        const cuneiformInput = document.getElementById('cuneiform-input');
+        const dingirCheckbox = document.getElementById('dingir-prefix');
+        const cuneiformOutput = document.getElementById('cuneiform-output');
+        const transliterationOutput = document.getElementById('transliteration-output');
+        const glyphCount = document.getElementById('glyph-count');
+        const presetButtons = document.querySelectorAll('.preset-word');
+        const copyCuneiformBtn = document.getElementById('copy-cuneiform-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        function updateCuneiformTablet() {
+            const raw = (cuneiformInput.value || '').toUpperCase().replace(/[^A-Z ]/g, '');
+            const useDingir = dingirCheckbox.checked;
+
+            if (!raw.trim()) {
+                cuneiformOutput.textContent = useDingir ? '𒀭' : '𒀀';
+                transliterationOutput.textContent = 'Transliteration: Awaiting scribe inscription...';
+                glyphCount.textContent = '0 Wedge Signs';
+                return;
+            }
+
+            let glyphs = [];
+            let syllables = [];
+
+            for (const char of raw) {
+                if (cuneiformMap[char]) {
+                    glyphs.push(cuneiformMap[char].glyph);
+                    if (char !== ' ') {
+                        syllables.push(cuneiformMap[char].syl);
+                    }
+                }
+            }
+
+            const prefixGlyph = useDingir ? '𒀭 ' : '';
+            const prefixSyl = useDingir ? 'DINGIR ' : '';
+
+            cuneiformOutput.textContent = prefixGlyph + glyphs.join('');
+            transliterationOutput.textContent = `Transliteration: ${prefixSyl}${syllables.join('-')}`;
+            const signTotal = raw.replace(/ /g, '').length + (useDingir ? 1 : 0);
+            glyphCount.textContent = `${signTotal} Wedge Sign${signTotal === 1 ? '' : 's'}`;
+        }
+
+        cuneiformInput.addEventListener('input', updateCuneiformTablet);
+        dingirCheckbox.addEventListener('change', updateCuneiformTablet);
+
+        presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                cuneiformInput.value = btn.dataset.word;
+                updateCuneiformTablet();
+            });
+        });
+
+        copyCuneiformBtn.addEventListener('click', () => {
+            const textToCopy = cuneiformOutput.textContent.trim();
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('opacity-0');
+                setTimeout(() => copyFeedback.classList.add('opacity-0'), 2200);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempTextarea);
+        });
+
+        // ==========================================
+        // 6. THEME TOGGLE (LAPIS NIGHT vs CLAY TABLET)
+        // ==========================================
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+        const mainHeader = document.getElementById('main-header');
+
+        themeToggle.addEventListener('click', () => {
+            const isClay = document.body.classList.toggle('clay-mode');
+            if (isClay) {
+                themeIcon.textContent = '🌙';
+                themeLabel.textContent = 'Lapis Night Mode';
+                mainHeader.classList.remove('bg-lapis-950/85');
+                mainHeader.classList.add('bg-clay-100/90');
+            } else {
+                themeIcon.textContent = '☀️';
+                themeLabel.textContent = 'Clay Tablet Mode';
+                mainHeader.classList.add('bg-lapis-950/85');
+                mainHeader.classList.remove('bg-clay-100/90');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Initial Render
+        renderPantheon('all');
+        renderEpic('gilgamesh');
+        updateCuneiformTablet();
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
