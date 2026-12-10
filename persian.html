@@ -1,302 +1,1225 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Bites | Persian Mythology: Realms of Light, Fire & Legend</title>
+	
+		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lapis: '#0c182c',
+                        indigoRoyal: '#142442',
+                        indigoDeep: '#091221',
+                        goldAntique: '#d4af37',
+                        goldLight: '#f3d982',
+                        bronzeBurnished: '#a67c00',
+                        turquoiseAccent: '#2aa89b',
+                        parchment: '#f5eedc',
+                        parchmentMuted: '#cfc5ad',
+                    },
+                    fontFamily: {
+                        decorative: ['"Cinzel Decorative"', 'serif'],
+                        serifMyth: ['"Cormorant Garamond"', 'serif'],
+                        sansBody: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Persian Tilework SVG Pattern & Ornate Styling */
+        body {
+            background-color: #0c182c;
+            color: #f5eedc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        /* Persian Geometric Tile Background Pattern */
+        .persian-tile-bg {
+            background-color: #0c182c;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.75' stroke-opacity='0.11'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52'/%3E%3Crect x='26' y='26' width='28' height='28' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        .persian-arch-card {
+            border-top-left-radius: 3rem;
+            border-top-right-radius: 3rem;
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(165deg, rgba(20, 36, 66, 0.94) 0%, rgba(12, 24, 44, 0.98) 100%);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
 
+        .persian-arch-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.85);
+            box-shadow: 0 18px 40px -12px rgba(212, 175, 55, 0.25), 0 0 20px rgba(42, 168, 155, 0.15);
+        }
 
+        /* Glowing Sacred Fire Animation */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.65)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 24px rgba(243, 217, 130, 0.9)); transform: scale(1.03); }
+        }
+
+        .sacred-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #091221;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a67c00;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
 </head>
+<body class="persian-tile-bg antialiased selection:bg-goldAntique selection:text-lapis">
 
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-lapis/95 backdrop-blur-md border-b border-goldAntique/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Emblem & Title -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-full bg-indigoRoyal border-2 border-goldAntique flex items-center justify-center shadow-inner group-hover:border-turquoiseAccent transition-colors">
+                        <!-- Stylized Faravahar / Sun Wing Emblem SVG -->
+                        <svg class="w-7 h-7 text-goldAntique group-hover:text-goldLight transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="32" cy="32" r="9" />
+                            <path d="M23 32H6L12 24H23M41 32H58L52 24H41" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M25 36H10L16 42H26M39 36H54L48 42H38" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M32 41L26 54H38L32 41Z" stroke-linejoin="round"/>
+                            <path d="M32 23V13M28 16L32 12L36 16" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-decorative text-lg sm:text-xl font-bold tracking-wider text-goldAntique block leading-none">RKG Epic Bites</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-turquoiseAccent font-medium">Persian Pantheon & Lore</span>
+                    </div>
+                </a>
 
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium tracking-wide">
+                    <a href="#hero" class="text-parchment hover:text-goldAntique transition-colors">Overview</a>
+                    <a href="#deities" class="text-parchment hover:text-goldAntique transition-colors">Deities & Spirits</a>
+                    <a href="#creatures" class="text-parchment hover:text-goldAntique transition-colors">Mythical Creatures</a>
+                    <a href="#heroes" class="text-parchment hover:text-goldAntique transition-colors">Legendary Heroes</a>
+                    <a href="#realms" class="text-parchment hover:text-goldAntique transition-colors">Sacred Symbols</a>
+                    <a href="#archive" class="text-parchment hover:text-goldAntique transition-colors">Lore Archive</a>
+                    <a href="#quiz" class="px-4 py-2 rounded-full bg-goldAntique/15 border border-goldAntique text-goldLight hover:bg-goldAntique hover:text-lapis transition-all font-semibold">
+                        Mythic Trial
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden p-2.5 rounded-lg border border-goldAntique/40 text-goldAntique hover:bg-indigoRoyal transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
-    </div>
-</nav>
 
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-indigoRoyal border-b border-goldAntique/30 px-6 py-5 space-y-3">
+            <a href="#hero" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Overview</a>
+            <a href="#deities" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Deities & Spirits</a>
+            <a href="#creatures" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Mythical Creatures</a>
+            <a href="#heroes" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Legendary Heroes</a>
+            <a href="#realms" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Sacred Symbols & Realms</a>
+            <a href="#archive" class="block py-2 text-parchment hover:text-goldAntique border-b border-goldAntique/10">Interactive Lore Archive</a>
+            <a href="#quiz" class="block py-2.5 mt-2 text-center rounded-lg bg-goldAntique text-lapis font-bold">Test Your Mythic Knowledge</a>
+        </div>
+    </header>
 
-    <!-- Persian Mythology-->
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden border-b border-goldAntique/30">
+        <!-- Interactive Star & Sacred Ember Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        
+        <!-- Radial Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-lapis/50 via-lapis/70 to-lapis pointer-events-none"></div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+            <!-- Ornate Top Emblem -->
+            <div class="inline-flex items-center justify-center mb-6 px-5 py-2 rounded-full bg-indigoRoyal/90 border border-goldAntique/50 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-turquoiseAccent mr-2.5 animate-ping"></span>
+                <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-goldLight font-semibold">Asha &bull; Eternal Order vs. Druj</span>
+            </div>
 
-        <div class="container">
-            <div class="text-center">
+            <!-- Glowing Sacred Fire Motif -->
+            <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center rounded-full bg-gradient-to-b from-goldAntique/20 to-indigoRoyal border border-goldAntique/60 sacred-glow">
+                <svg class="w-11 h-11 text-goldLight" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M32 6C32 6 46 20 46 34C46 42.8 39.7 50 32 50C24.3 50 18 42.8 18 34C18 26 24 19 24 19C24 19 23 26 28 28C26 21 32 6 32 6Z" fill="rgba(212, 175, 55, 0.25)"/>
+                    <path d="M20 52H44L48 58H16L20 52Z" fill="rgba(166, 124, 0, 0.4)"/>
+                    <path d="M26 50V52M38 50V52"/>
+                </svg>
+            </div>
 
+            <!-- Grand Title -->
+            <h1 class="font-decorative text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-parchment leading-tight tracking-wide mb-6 drop-shadow-lg">
+                Persian Mythology:<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-goldLight via-goldAntique to-turquoiseAccent">
+                    Realms of Light, Fire &amp; Legend
+                </span>
+            </h1>
 
-                <h1 class="display-4 fw-bold">Persian Mythology</h1>
+            <!-- Subtitle -->
+            <p class="font-serifMyth text-xl sm:text-2xl md:text-3xl text-parchmentMuted max-w-3xl mx-auto leading-relaxed mb-10">
+                Journey across ancient Zoroastrian cosmology and the immortal verses of Ferdowsi’s <em class="text-goldLight">Shahnameh</em>—where radiant Yazatas, celestial birds, and warrior-kings uphold cosmic truth against the shadows of chaos.
+            </p>
 
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#deities" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-bronzeBurnished via-goldAntique to-goldLight text-lapis font-bold tracking-wider uppercase text-sm shadow-lg hover:shadow-goldAntique/40 transform hover:-translate-y-0.5 transition-all">
+                    Explore the Pantheon &amp; Legends
+                </a>
+                <a href="#archive" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigoRoyal/90 border border-turquoiseAccent/60 text-parchment font-semibold tracking-wider uppercase text-sm hover:bg-turquoiseAccent/20 hover:border-turquoiseAccent transition-all">
+                    Open Mythic Archive
+                </a>
+            </div>
 
-                <p class="lead mt-3">Persian mythology is a rich tapestry of Zoroastrian religious concepts and the epic heroics of the Shahnameh (The Book of Kings). It is defined by a clear struggle between light (Ahura Mazda) and darkness (Ahriman).</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/tH2F_YkpDz4" style="color: cyan; text-decoration: none;">
-                            <img src="images\tragedyofrostamandsohrab.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Tragedy of Rostam and Sohrab</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/GZBKzxZinAo" style="color: cyan; text-decoration: none;">
-                            <img src="images\romanceofzalandrudabeh.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Romance of Zal and Rudabeh</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=_UEFB1qhBF0" style="color: cyan; text-decoration: none;">
-                            <img src="images\overthrowofzahhak.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Overthrow of Zahhak</p>
-                    </div></a>
-
+            <!-- Pillar Badges -->
+            <div class="mt-14 pt-8 border-t border-goldAntique/20 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-3 rounded-xl bg-indigoRoyal/50 border border-goldAntique/15">
+                    <p class="font-decorative text-goldAntique text-lg font-bold">Ahura Mazda</p>
+                    <p class="text-xs text-parchmentMuted uppercase tracking-wider">Supreme Wisdom</p>
                 </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/X_9Ddd67MSY" style="color: cyan; text-decoration: none;">
-                            <img src="images\sevenlaborsofrostam.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Seven Labors of Rostam</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=GPguqOQViJ4" style="color: cyan; text-decoration: none;">
-                            <img src="images\divs.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Divs</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/DHeN7TkMJAQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\zahhak.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Zahhak (The Serpent King)</p>
-                    </div></a>
-
+                <div class="p-3 rounded-xl bg-indigoRoyal/50 border border-goldAntique/15">
+                    <p class="font-decorative text-turquoiseAccent text-lg font-bold">The Simurgh</p>
+                    <p class="text-xs text-parchmentMuted uppercase tracking-wider">Benevolent Guardian</p>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=7hI1Dz9e5Ko" style="color: cyan; text-decoration: none;">
-                            <img src="images\ahriman.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ahriman (Angra Mainyu)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/4zO272vdotI" style="color: cyan; text-decoration: none;">
-                            <img src="images\ahura_mazda.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ahura Mazda</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/3oIgrrjpaSE" style="color: cyan; text-decoration: none;">
-                            <img src="images\peri.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Peri</p>
-                    </div></a>
-
+                <div class="p-3 rounded-xl bg-indigoRoyal/50 border border-goldAntique/15">
+                    <p class="font-decorative text-goldAntique text-lg font-bold">Rostam</p>
+                    <p class="text-xs text-parchmentMuted uppercase tracking-wider">Champion of Iran</p>
                 </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/JQKM8z4s_PQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\azhdaha.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Azhdaha</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/0zsHYs-Y6jA" style="color: cyan; text-decoration: none;">
-                            <img src="images\manticore.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Manticore</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/bUhRScwrQYI" style="color: cyan; text-decoration: none;">
-                            <img src="images\huma_bird.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Huma Bird</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/AD6mTmWNz1s" style="color: cyan; text-decoration: none;">
-                            <img src="images\simurgh.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Simurgh</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=0QUMch8WMTA" style="color: cyan; text-decoration: none;">
-                            <img src="images\sohrab.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Sohrab</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/0uO6OaztcYY" style="color: cyan; text-decoration: none;">
-                            <img src="images\esfandiyar.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Esfandiyar</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/5BtDI4fyJH0" style="color: cyan; text-decoration: none;">
-                            <img src="images\siavash.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Siavash</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/p6JmL7eszOU" style="color: cyan; text-decoration: none;">
-                            <img src="images\arashthearcher.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Arash the Archer</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/p0j1nCeku3A" style="color: cyan; text-decoration: none;">
-                            <img src="images\rostam.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Rostam</p>
-                    </div></a>
-
-                 </div>   
-
-
+                <div class="p-3 rounded-xl bg-indigoRoyal/50 border border-goldAntique/15">
+                    <p class="font-decorative text-turquoiseAccent text-lg font-bold">Atar</p>
+                    <p class="text-xs text-parchmentMuted uppercase tracking-wider">The Eternal Flame</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    
+    <!-- Ornate Filigree Divider -->
+    <div class="max-w-4xl mx-auto px-4 py-10 flex items-center justify-center opacity-80">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-goldAntique to-transparent"></div>
+        <div class="mx-4 text-goldAntique">
+            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5L16 2Z"/>
+            </svg>
+        </div>
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-goldAntique to-transparent"></div>
+    </div>
 
-  <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+    <!-- Section 1: Cosmic Dualism & Supreme Deities -->
+    <section id="deities" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs uppercase tracking-[0.28em] text-turquoiseAccent font-semibold block mb-2">Section I &bull; Yazatas &amp; Celestial Order</span>
+            <h2 class="font-decorative text-3xl sm:text-4xl md:text-5xl font-bold text-goldAntique mb-4">Cosmic Dualism &amp; Supreme Deities</h2>
+            <p class="font-serifMyth text-xl text-parchmentMuted">
+                At the heart of ancient Persian thought lies the eternal cosmic struggle between <strong class="text-parchment">Asha</strong> (truth, light, and divine order) and <strong class="text-parchment">Druj</strong> (deceit and darkness), guided by Ahura Mazda and his radiant Yazatas.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+            <!-- Card 1: Ahura Mazda -->
+            <article class="persian-arch-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-lapis border-2 border-goldAntique flex items-center justify-center text-goldLight shadow-md">
+                        <i class="fa-solid fa-sun text-2xl"></i>
+                    </div>
+                    <div class="text-center mb-4">
+                        <span class="text-[11px] uppercase tracking-widest text-turquoiseAccent font-semibold">Supreme Creator</span>
+                        <h3 class="font-decorative text-2xl font-bold text-parchment mt-1">Ahura Mazda</h3>
+                        <p class="text-xs text-goldAntique italic mt-0.5">"Lord of Wisdom &amp; Uncreated Light"</p>
+                    </div>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The omniscient creator of the heavens, earth, and cosmic order (Asha). Dwelling in endless light, Ahura Mazda fashions the spiritual and material worlds through Spenta Mainyu, the Holy Spirit.
+                    </p>
+                    <div class="space-y-1.5 text-xs border-t border-goldAntique/20 pt-3 mb-5">
+                        <p><span class="text-goldAntique font-semibold">Domain:</span> Wisdom, Creation, Cosmic Law</p>
+                        <p><span class="text-goldAntique font-semibold">Sacred Symbol:</span> Winged Sun Disc &amp; Light</p>
+                    </div>
+                </div>
+                <button onclick="openLoreModal('ahura-mazda')" class="w-full py-2.5 rounded-lg bg-goldAntique/15 hover:bg-goldAntique text-goldLight hover:text-lapis border border-goldAntique/50 text-xs font-bold uppercase tracking-wider transition-all">
+                    Read Sacred Lore
+                </button>
+            </article>
+
+            <!-- Card 2: Mithra -->
+            <article class="persian-arch-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-lapis border-2 border-goldAntique flex items-center justify-center text-goldLight shadow-md">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <div class="text-center mb-4">
+                        <span class="text-[11px] uppercase tracking-widest text-turquoiseAccent font-semibold">Yazata of Covenants</span>
+                        <h3 class="font-decorative text-2xl font-bold text-parchment mt-1">Mithra</h3>
+                        <p class="text-xs text-goldAntique italic mt-0.5">"Guardian of Truth, Oaths &amp; Dawn"</p>
+                    </div>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The all-seeing deity of sacred contracts, justice, and radiant dawn. Riding a golden chariot drawn by four immortal white horses across Mount Hara, Mithra smites oath-breakers with his silver mace.
+                    </p>
+                    <div class="space-y-1.5 text-xs border-t border-goldAntique/20 pt-3 mb-5">
+                        <p><span class="text-goldAntique font-semibold">Domain:</span> Oaths, Sunlight, Justice, Valor</p>
+                        <p><span class="text-goldAntique font-semibold">Sacred Symbol:</span> Radiant Solar Crown &amp; Chariot</p>
+                    </div>
+                </div>
+                <button onclick="openLoreModal('mithra')" class="w-full py-2.5 rounded-lg bg-goldAntique/15 hover:bg-goldAntique text-goldLight hover:text-lapis border border-goldAntique/50 text-xs font-bold uppercase tracking-wider transition-all">
+                    Read Sacred Lore
+                </button>
+            </article>
+
+            <!-- Card 3: Anahita -->
+            <article class="persian-arch-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-lapis border-2 border-turquoiseAccent flex items-center justify-center text-turquoiseAccent shadow-md">
+                        <i class="fa-solid fa-water text-2xl"></i>
+                    </div>
+                    <div class="text-center mb-4">
+                        <span class="text-[11px] uppercase tracking-widest text-turquoiseAccent font-semibold">Lady of Celestial Waters</span>
+                        <h3 class="font-decorative text-2xl font-bold text-parchment mt-1">Anahita</h3>
+                        <p class="text-xs text-goldAntique italic mt-0.5">"Aredvi Sura Anahita — The Immaculate"</p>
+                    </div>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        Goddess of all earthly and celestial waters, wisdom, fertility, and heroic strength. Her mythic river flows from the peak of Mount Hukairya into the cosmic sea Vourukasha, purifying all life.
+                    </p>
+                    <div class="space-y-1.5 text-xs border-t border-goldAntique/20 pt-3 mb-5">
+                        <p><span class="text-goldAntique font-semibold">Domain:</span> Sacred Waters, Wisdom, Vitality</p>
+                        <p><span class="text-goldAntique font-semibold">Sacred Symbol:</span> Star-Diadem &amp; Flowing Lotus</p>
+                    </div>
+                </div>
+                <button onclick="openLoreModal('anahita')" class="w-full py-2.5 rounded-lg bg-turquoiseAccent/15 hover:bg-turquoiseAccent text-turquoiseAccent hover:text-lapis border border-turquoiseAccent/50 text-xs font-bold uppercase tracking-wider transition-all">
+                    Read Sacred Lore
+                </button>
+            </article>
+
+            <!-- Card 4: Atar -->
+            <article class="persian-arch-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-lapis border-2 border-goldAntique flex items-center justify-center text-goldLight shadow-md">
+                        <i class="fa-solid fa-fire-flame-curved text-2xl"></i>
+                    </div>
+                    <div class="text-center mb-4">
+                        <span class="text-[11px] uppercase tracking-widest text-turquoiseAccent font-semibold">Son of Ahura Mazda</span>
+                        <h3 class="font-decorative text-2xl font-bold text-parchment mt-1">Atar</h3>
+                        <p class="text-xs text-goldAntique italic mt-0.5">"The Living Sacred Fire of Asha"</p>
+                    </div>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The divine personification of pure, purifying fire and spiritual illumination. Atar battled the three-headed dragon Azhi Dahaka to safeguard the royal glory (Khvarenah) of Persia.
+                    </p>
+                    <div class="space-y-1.5 text-xs border-t border-goldAntique/20 pt-3 mb-5">
+                        <p><span class="text-goldAntique font-semibold">Domain:</span> Sacred Fire, Purity, Divine Glory</p>
+                        <p><span class="text-goldAntique font-semibold">Sacred Symbol:</span> Eternal Temple Altar Flame</p>
+                    </div>
+                </div>
+                <button onclick="openLoreModal('atar')" class="w-full py-2.5 rounded-lg bg-goldAntique/15 hover:bg-goldAntique text-goldLight hover:text-lapis border border-goldAntique/50 text-xs font-bold uppercase tracking-wider transition-all">
+                    Read Sacred Lore
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <!-- Section 2: Mythical Creatures & Guardians -->
+    <section id="creatures" class="py-16 px-4 sm:px-6 lg:px-8 bg-indigoDeep/70 border-y border-goldAntique/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.28em] text-goldAntique font-semibold block mb-2">Section II &bull; Celestial Beasts &amp; Serpents</span>
+                <h2 class="font-decorative text-3xl sm:text-4xl md:text-5xl font-bold text-parchment mb-4">Mythical Creatures &amp; Guardians</h2>
+                <p class="font-serifMyth text-xl text-parchmentMuted">
+                    From immortal winged sages nesting atop the Tree of All Seeds to fearsome chimeric beasts and dragons forged by darkness, Persian bestiaries bridge heaven and earth.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Creature 1: Simurgh -->
+                <div class="rounded-2xl bg-indigoRoyal/90 border border-goldAntique/35 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:border-goldAntique transition-all">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-lapis border border-goldAntique flex items-center justify-center text-goldLight">
+                        <i class="fa-solid fa-feather-pointed text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-decorative text-2xl font-bold text-goldLight">The Simurgh</h3>
+                            <span class="px-3 py-0.5 rounded-full text-xs bg-turquoiseAccent/20 text-turquoiseAccent border border-turquoiseAccent/40">Benevolent Guardian</span>
+                        </div>
+                        <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                            An ancient, immortal winged creature of immense wisdom and beauty, often depicted with the tail of a peacock and the talons of a falcon. Nesting in the branches of the Gaokerena (Tree of Life), the Simurgh beats its wings to scatter the seeds of all healing plants across the world.
+                        </p>
+                        <button onclick="openLoreModal('simurgh')" class="text-xs font-bold uppercase tracking-wider text-goldAntique hover:text-goldLight inline-flex items-center gap-1.5">
+                            Explore Simurgh's Myth <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Creature 2: Huma -->
+                <div class="rounded-2xl bg-indigoRoyal/90 border border-goldAntique/35 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:border-goldAntique transition-all">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-lapis border border-turquoiseAccent flex items-center justify-center text-turquoiseAccent">
+                        <i class="fa-solid fa-dove text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-decorative text-2xl font-bold text-goldLight">The Huma Bird</h3>
+                            <span class="px-3 py-0.5 rounded-full text-xs bg-goldAntique/20 text-goldLight border border-goldAntique/40">Bird of Fortune</span>
+                        </div>
+                        <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                            The celestial bird of paradise that never touches the earth, living its entire immortal existence soaring high above the clouds. Consuming itself in flame every few centuries only to rise anew, its passing shadow bestows royal sovereignty and boundless fortune.
+                        </p>
+                        <button onclick="openLoreModal('huma')" class="text-xs font-bold uppercase tracking-wider text-goldAntique hover:text-goldLight inline-flex items-center gap-1.5">
+                            Explore Huma's Myth <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Creature 3: Manticore -->
+                <div class="rounded-2xl bg-indigoRoyal/90 border border-goldAntique/35 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:border-goldAntique transition-all">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-lapis border border-goldAntique flex items-center justify-center text-goldLight">
+                        <i class="fa-solid fa-paw text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-decorative text-2xl font-bold text-goldLight">Manticore (Martyaxwar)</h3>
+                            <span class="px-3 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40">Apex Chimera</span>
+                        </div>
+                        <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                            Originating in ancient Persian lore as <em>Martyaxwar</em>, this legendary crimson beast possesses the body of a lion, a human-like visage with piercing blue eyes, a voice resembling war trumpets, and a scorpion tail capable of launching venomous spines.
+                        </p>
+                        <button onclick="openLoreModal('manticore')" class="text-xs font-bold uppercase tracking-wider text-goldAntique hover:text-goldLight inline-flex items-center gap-1.5">
+                            Explore Manticore's Myth <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Creature 4: Azhi Dahaka -->
+                <div class="rounded-2xl bg-indigoRoyal/90 border border-goldAntique/35 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:border-goldAntique transition-all">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-lapis border border-red-400/60 flex items-center justify-center text-red-400">
+                        <i class="fa-solid fa-dragon text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-decorative text-2xl font-bold text-goldLight">Azhi Dahaka (Zahhak)</h3>
+                            <span class="px-3 py-0.5 rounded-full text-xs bg-red-500/20 text-red-300 border border-red-500/40">Dragon of Chaos</span>
+                        </div>
+                        <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                            Forged by Angra Mainyu as the ultimate serpent of Druj, Azhi Dahaka is a monstrous three-headed, six-eyed dragon—later embodied in the <em class="text-parchment">Shahnameh</em> as the tyrant king Zahhak with twin serpents growing from his shoulders, chained beneath Mount Damavand until the end of time.
+                        </p>
+                        <button onclick="openLoreModal('azhi-dahaka')" class="text-xs font-bold uppercase tracking-wider text-goldAntique hover:text-goldLight inline-flex items-center gap-1.5">
+                            Explore Azhi Dahaka's Myth <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Legendary Heroes & Kings (The Shahnameh) -->
+    <section id="heroes" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs uppercase tracking-[0.28em] text-turquoiseAccent font-semibold block mb-2">Section III &bull; The Book of Kings</span>
+            <h2 class="font-decorative text-3xl sm:text-4xl md:text-5xl font-bold text-goldAntique mb-4">Legendary Heroes &amp; Kings of the Shahnameh</h2>
+            <p class="font-serifMyth text-xl text-parchmentMuted">
+                Immortalized in Ferdowsi’s epic masterpiece, these champions and sovereigns shaped the destiny of ancient Iran through courage, sacrifice, and rebellion against tyranny.
+            </p>
+        </div>
+
+        <!-- Interactive Hero Selector Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist">
+            <button onclick="selectHero('rostam')" id="tab-rostam" class="hero-tab px-5 py-3 rounded-xl bg-goldAntique text-lapis font-bold text-sm tracking-wide transition-all shadow-md">
+                Rostam &amp; Rakhsh
+            </button>
+            <button onclick="selectHero('zal')" id="tab-zal" class="hero-tab px-5 py-3 rounded-xl bg-indigoRoyal text-parchment border border-goldAntique/40 hover:border-goldAntique font-semibold text-sm tracking-wide transition-all">
+                Zal of the White Hair
+            </button>
+            <button onclick="selectHero('jamshid')" id="tab-jamshid" class="hero-tab px-5 py-3 rounded-xl bg-indigoRoyal text-parchment border border-goldAntique/40 hover:border-goldAntique font-semibold text-sm tracking-wide transition-all">
+                Shah Jamshid
+            </button>
+            <button onclick="selectHero('kaveh')" id="tab-kaveh" class="hero-tab px-5 py-3 rounded-xl bg-indigoRoyal text-parchment border border-goldAntique/40 hover:border-goldAntique font-semibold text-sm tracking-wide transition-all">
+                Kaveh the Blacksmith
+            </button>
+        </div>
+
+        <!-- Dynamic Hero Showcase Panel -->
+        <div id="hero-showcase" class="rounded-3xl bg-gradient-to-br from-indigoRoyal via-lapis to-indigoDeep border border-goldAntique/50 p-6 sm:p-10 shadow-2xl">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </section>
+
+    <!-- Section 4: Sacred Symbols & Cosmic Realms -->
+    <section id="realms" class="py-16 px-4 sm:px-6 lg:px-8 bg-indigoDeep/80 border-t border-goldAntique/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.28em] text-goldAntique font-semibold block mb-2">Section IV &bull; Cosmography &amp; Emblems</span>
+                <h2 class="font-decorative text-3xl sm:text-4xl md:text-5xl font-bold text-parchment mb-4">Sacred Symbols &amp; Cosmic Realms</h2>
+                <p class="font-serifMyth text-xl text-parchmentMuted">
+                    Sacred geography and timeless emblems that anchor the soul between mortal existence and the House of Song.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Faravahar -->
+                <div class="rounded-2xl bg-indigoRoyal/80 border border-goldAntique/30 p-6 hover:border-turquoiseAccent transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-goldAntique/15 border border-goldAntique/40 flex items-center justify-center text-goldLight mb-4">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </div>
+                    <h3 class="font-decorative text-xl font-bold text-goldLight mb-2">The Faravahar</h3>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The iconic winged emblem representing the guardian spirit (<em>Fravashi</em>) and the soul's upward journey toward divine wisdom through Good Thoughts, Good Words, and Good Deeds.
+                    </p>
+                    <button onclick="openLoreModal('faravahar')" class="text-xs font-semibold text-turquoiseAccent hover:underline">Symbolism Details &rarr;</button>
+                </div>
+
+                <!-- The Eternal Flame -->
+                <div class="rounded-2xl bg-indigoRoyal/80 border border-goldAntique/30 p-6 hover:border-turquoiseAccent transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-goldAntique/15 border border-goldAntique/40 flex items-center justify-center text-goldLight mb-4">
+                        <i class="fa-solid fa-fire text-xl"></i>
+                    </div>
+                    <h3 class="font-decorative text-xl font-bold text-goldLight mb-2">Atash Behram</h3>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The "Fire of Victory"—the highest grade of sacred temple flame, consecrated from sixteen distinct sources of fire and tended eternally as the earthly reflection of Ahura Mazda’s light.
+                    </p>
+                    <button onclick="openLoreModal('eternal-flame')" class="text-xs font-semibold text-turquoiseAccent hover:underline">Symbolism Details &rarr;</button>
+                </div>
+
+                <!-- Mount Damavand -->
+                <div class="rounded-2xl bg-indigoRoyal/80 border border-goldAntique/30 p-6 hover:border-turquoiseAccent transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-goldAntique/15 border border-goldAntique/40 flex items-center justify-center text-goldLight mb-4">
+                        <i class="fa-solid fa-mountain text-xl"></i>
+                    </div>
+                    <h3 class="font-decorative text-xl font-bold text-goldLight mb-2">Mount Damavand</h3>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        Persia’s highest volcanic peak and the mythic axis of resistance, where the hero Fereydun bound the three-headed tyrant Zahhak in magical chains within its cavernous heart.
+                    </p>
+                    <button onclick="openLoreModal('damavand')" class="text-xs font-semibold text-turquoiseAccent hover:underline">Symbolism Details &rarr;</button>
+                </div>
+
+                <!-- Chinvat Bridge -->
+                <div class="rounded-2xl bg-indigoRoyal/80 border border-goldAntique/30 p-6 hover:border-turquoiseAccent transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-goldAntique/15 border border-goldAntique/40 flex items-center justify-center text-goldLight mb-4">
+                        <i class="fa-solid fa-archway text-xl"></i>
+                    </div>
+                    <h3 class="font-decorative text-xl font-bold text-goldLight mb-2">Chinvat Bridge</h3>
+                    <p class="text-sm text-parchmentMuted leading-relaxed mb-4">
+                        The Bridge of the Requiter spanning the abyss between the mortal world and the afterlife. For the righteous, it widens into a radiant highway; for the deceitful, it narrows to a razor's edge.
+                    </p>
+                    <button onclick="openLoreModal('chinvat')" class="text-xs font-semibold text-turquoiseAccent hover:underline">Symbolism Details &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Interactive Filterable Mythology Archive -->
+    <section id="archive" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs uppercase tracking-[0.28em] text-turquoiseAccent font-semibold block mb-2">Codex of Ancient Persia</span>
+                <h2 class="font-decorative text-3xl sm:text-4xl font-bold text-goldAntique">Interactive Mythology Archive</h2>
+            </div>
+
+            <!-- Filter Buttons & Search -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="flex flex-wrap gap-2" id="archive-filters">
+                    <button onclick="filterArchive('all')" class="filter-btn active px-4 py-2 rounded-lg bg-goldAntique text-lapis font-bold text-xs uppercase tracking-wider">All</button>
+                    <button onclick="filterArchive('deity')" class="filter-btn px-4 py-2 rounded-lg bg-indigoRoyal text-parchment border border-goldAntique/30 text-xs uppercase tracking-wider hover:border-goldAntique">Deities</button>
+                    <button onclick="filterArchive('creature')" class="filter-btn px-4 py-2 rounded-lg bg-indigoRoyal text-parchment border border-goldAntique/30 text-xs uppercase tracking-wider hover:border-goldAntique">Creatures</button>
+                    <button onclick="filterArchive('hero')" class="filter-btn px-4 py-2 rounded-lg bg-indigoRoyal text-parchment border border-goldAntique/30 text-xs uppercase tracking-wider hover:border-goldAntique">Heroes</button>
+                    <button onclick="filterArchive('realm')" class="filter-btn px-4 py-2 rounded-lg bg-indigoRoyal text-parchment border border-goldAntique/30 text-xs uppercase tracking-wider hover:border-goldAntique">Realms &amp; Symbols</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Archive Grid -->
+        <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- Section 6: Interactive Mythic Knowledge Quiz -->
+    <section id="quiz" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="rounded-3xl bg-gradient-to-b from-indigoRoyal to-indigoDeep border-2 border-goldAntique/50 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="text-center mb-8">
+                <span class="px-3.5 py-1 rounded-full bg-turquoiseAccent/20 border border-turquoiseAccent/50 text-turquoiseAccent text-xs uppercase tracking-widest font-semibold">
+                    Trial of the Magi
+                </span>
+                <h2 class="font-decorative text-2xl sm:text-4xl font-bold text-goldAntique mt-3">Test Your Mythic Knowledge</h2>
+                <p class="font-serifMyth text-lg text-parchmentMuted mt-1">
+                    Answer five sacred riddles from the Avesta and the Shahnameh to prove your mastery of Persian lore.
+                </p>
+            </div>
+
+            <div id="quiz-container" class="space-y-6">
+                <!-- Quiz rendered dynamically by JS -->
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
+    <footer class="bg-indigoDeep border-t border-goldAntique/30 py-12 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-indigoRoyal border border-goldAntique flex items-center justify-center text-goldAntique">
+                    <i class="fa-solid fa-fire-flame-simple"></i>
+                </div>
+                <div>
+                    <p class="font-decorative text-lg font-bold text-goldAntique">RKG Epic Bites</p>
+                    <p class="text-xs text-parchmentMuted">Dedicated strictly to Ancient Persian Mythology &amp; Zoroastrian Cosmology</p>
+                </div>
+            </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+            <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-wider text-parchmentMuted">
+                <a href="#hero" class="hover:text-goldAntique transition">Overview</a>
+                <a href="#deities" class="hover:text-goldAntique transition">Deities</a>
+                <a href="#creatures" class="hover:text-goldAntique transition">Creatures</a>
+                <a href="#heroes" class="hover:text-goldAntique transition">Heroes</a>
+                <a href="#realms" class="hover:text-goldAntique transition">Realms</a>
+                <a href="#quiz" class="hover:text-goldAntique transition">Trial</a>
+            </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+            <p class="text-xs text-parchmentMuted/80 text-center md:text-right">
+                &copy; 2026 RKG Epic Bites &bull; Humata, Hukhta, Huvarshta
+            </p>
+        </div>
+    </footer>
 
+    <!-- Lore Detail Modal -->
+    <div id="lore-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-lapis/85 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-indigoRoyal border-2 border-goldAntique p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeLoreModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-lapis border border-goldAntique/50 text-goldAntique hover:bg-goldAntique hover:text-lapis flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
 
+            <div id="modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
 
+    <script>
+        /* ==========================================================================
+           1. PERSIAN MYTHOLOGY CODEX DATA (100% Pure Mythology)
+           ========================================================================== */
+        const mythCodex = {
+            'ahura-mazda': {
+                id: 'ahura-mazda',
+                category: 'deity',
+                badge: 'Supreme Deity',
+                title: 'Ahura Mazda',
+                subtitle: 'The Wise Lord & Creator of Asha',
+                domain: 'Infinite Light, Wisdom, Creation & Truth',
+                symbol: 'Winged Solar Disc & Uncreated Light',
+                era: 'Primordial Creation (Bundahishn)',
+                summary: 'Supreme deity of Zoroastrianism and architect of the ordered cosmos.',
+                fullLore: 'In ancient Persian cosmology, Ahura Mazda exists in the Endless Light above all creation. Through his Holy Spirit, Spenta Mainyu, and the six Amesha Spentas (Bounteous Immortals), he shaped the sky, waters, earth, plants, animals, and humanity to serve as allies in the cosmic triumph of Asha (Truth and Cosmic Order) over Angra Mainyu (the Destructive Spirit). Humans possess complete free will to align their thoughts, words, and deeds with Ahura Mazda’s radiant order.'
+            },
+            'mithra': {
+                id: 'mithra',
+                category: 'deity',
+                badge: 'Yazata of Light & Oaths',
+                title: 'Mithra',
+                subtitle: 'Guardian of Covenants & The Rising Sun',
+                domain: 'Sacred Oaths, Justice, Dawn & Victory',
+                symbol: 'Golden Chariot & Silver Mace',
+                era: 'Avestan & Achaemenid Lore',
+                summary: 'All-seeing protector of truth and cosmic treaties who heralds the dawn.',
+                fullLore: 'Celebrated in the Mihr Yasht of the Avesta, Mithra possesses ten thousand eyes and ears so no broken promise escapes his gaze. Preceding the sun over the peaks of Mount Hara in a golden chariot pulled by four immortal, shadowless white horses, Mithra dispels the demons of darkness and stands beside Sraosha and Rashnu at the Chinvat Bridge to weigh the deeds of departed souls.'
+            },
+            'anahita': {
+                id: 'anahita',
+                category: 'deity',
+                badge: 'Yazata of Waters',
+                title: 'Aredvi Sura Anahita',
+                subtitle: 'Goddess of Celestial Waters, Fertility & Wisdom',
+                domain: 'Pure Waters, Wisdom, Valor & Life',
+                symbol: 'Eight-Rayed Star Crown & Golden Cloak',
+                era: 'Avestan & Sasanian Mythology',
+                summary: 'The radiant river-goddess whose waters flow from heaven to nourish all creation.',
+                fullLore: 'Described in the Aban Yasht as a noble maiden clad in a golden mantle and a crown of a hundred stars, Anahita is the source of the cosmic world-river cascading from Mount Hukairya into the sea Vourukasha. Warriors, kings, and sages invoked Anahita for purification, wisdom, and invincible strength in battle against the forces of Druj.'
+            },
+            'atar': {
+                id: 'atar',
+                category: 'deity',
+                badge: 'Yazata of Sacred Fire',
+                title: 'Atar',
+                subtitle: 'The Living Flame & Son of Ahura Mazda',
+                domain: 'Sacred Fire, Spiritual Illumination & Purity',
+                symbol: 'The Undying Temple Altar Flame',
+                era: 'Zoroastrian Cosmology',
+                summary: 'Divine embodiment of light and warmth that purifies creation and guards Khvarenah.',
+                fullLore: 'Atar is the visible presence of Ahura Mazda’s divine light in the material world. In the Zamyad Yasht, when the three-headed dragon Azhi Dahaka attempted to seize the Khvarenah (Divine Royal Glory) from the sea Vourukasha, Atar rose forth with blazing intensity, forcing the serpent back and preserving Persia’s sacred destiny.'
+            },
+            'simurgh': {
+                id: 'simurgh',
+                category: 'creature',
+                badge: 'Benevolent Guardian',
+                title: 'The Simurgh',
+                subtitle: 'Immortal Winged Sage of the Tree of Life',
+                domain: 'Healing, Prophecy, Protection & Wisdom',
+                symbol: 'Iridescent Feather of Summoning',
+                era: 'Avestan & Shahnameh Epics',
+                summary: 'Majestic mythical bird so ancient it has witnessed the destruction of the world three times.',
+                fullLore: 'Nesting atop the Gaokerena, the Tree of All Seeds standing in the middle of the cosmic sea, the Simurgh possesses the wisdom of all ages. In Ferdowsi’s Shahnameh, the Simurgh rescues the abandoned albino infant Zal on Mount Alborz, raises him as her own, and gifts him three of her feathers—allowing Zal to summon her aid to heal wounds and guide his son Rostam in battle.'
+            },
+            'huma': {
+                id: 'huma',
+                category: 'creature',
+                badge: 'Celestial Bird of Fortune',
+                title: 'The Huma',
+                subtitle: 'The Shadow of Royal Sovereignty',
+                domain: 'Fortune, Compassion & Kingship',
+                symbol: 'Golden Wings in Endless Flight',
+                era: 'Classical Persian Legend',
+                summary: 'A mythical bird of paradise that never lands and bestows kingship with its shadow.',
+                fullLore: 'In Persian lore, the Huma spends its entire immortal life soaring unseen high in the heavens, never alighting upon the earth. Like the phoenix, it is consumed by fire every few centuries only to rise reborn from its ashes. Whoever is graced by the shadow of the Huma passing overhead is destined for supreme fortune and righteous sovereignty.'
+            },
+            'manticore': {
+                id: 'manticore',
+                category: 'creature',
+                badge: 'Mythic Chimera',
+                title: 'Manticore (Martyaxwar)',
+                subtitle: 'The Crimson Lion-Beasted Terror of Ancient Lore',
+                domain: 'Wilderness Guardianship & Ferocity',
+                symbol: 'Scorpion Tail of Venomous Darts',
+                era: 'Achaemenid Chronicles',
+                summary: 'Fearsome chimeric beast with a lion’s body, human countenance, and stinging tail.',
+                fullLore: 'Recorded by ancient chroniclers at the Persian royal court from the Old Persian Martyaxwar, the Manticore haunts desolate mountain passes. With a crimson lion’s pelt, three rows of interlocking teeth, a voice echoing trumpets and pipes, and a tail capable of firing barbed quills across vast distances, it remains one of antiquity’s most formidable legendary beasts.'
+            },
+            'azhi-dahaka': {
+                id: 'azhi-dahaka',
+                category: 'creature',
+                badge: 'Dragon of Chaos',
+                title: 'Azhi Dahaka (Zahhak)',
+                subtitle: 'The Three-Headed Serpent Chained Beneath Damavand',
+                domain: 'Drought, Tyranny & Deceit (Druj)',
+                symbol: 'Twin Shoulder Serpents & Iron Chains',
+                era: 'Avesta & Shahnameh',
+                summary: 'Monstrous three-headed dragon created by Angra Mainyu to plague the world.',
+                fullLore: 'In the Avesta, Azhi Dahaka is a three-headed, six-eyed dragon whose body teems with venomous creatures. In the Shahnameh, he takes human form as the usurper king Zahhak, tricked by Ahriman into growing two black serpents from his shoulders. Overthrown by Fereydun and Kaveh the Blacksmith, he is bound inside Mount Damavand until the final renovation of the world (Frashokereti).'
+            },
+            'rostam': {
+                id: 'rostam',
+                category: 'hero',
+                badge: 'Champion of the Shahnameh',
+                title: 'Rostam & Rakhsh',
+                subtitle: 'Hero of the Seven Labors (Haft Khan)',
+                domain: 'Unmatched Valor, Loyalty & Chivalry',
+                symbol: 'Babr-e Bayan (Tiger-Skin Cuirass) & Ox-Headed Mace',
+                era: 'The Shahnameh (Book of Kings)',
+                summary: 'Greatest of all Persian heroes, defender of Iran alongside his faithful steed Rakhsh.',
+                fullLore: 'Son of Zal and Rudabeh, Rostam wielded immense strength from childhood. Clad in his impenetrable tiger-skin armor (Babr-e Bayan) and riding his intelligent, lion-hearted warhorse Rakhsh, Rostam conquered the Seven Labors—slaying lions, dragons, witches, and the White Demon (Div-e Sepid) of Mazandaran to rescue Shah Kay Kavus.'
+            },
+            'zal': {
+                id: 'zal',
+                category: 'hero',
+                badge: 'Foster-Son of the Simurgh',
+                title: 'Zal of the White Hair',
+                subtitle: 'Wise Patriarch of Sistan',
+                domain: 'Wisdom, Diplomacy & Mystical Insight',
+                symbol: 'White Locks & The Simurgh’s Feather',
+                era: 'The Shahnameh',
+                summary: 'Born with snow-white hair, abandoned on Mount Alborz, and nurtured by the Simurgh.',
+                fullLore: 'When Zal was born with hair as white as snow, his father Sam feared an evil omen and left him upon Mount Alborz. The great Simurgh carried the infant to her nest and raised him in wisdom and nobility. Reconciled with his father, Zal became Iran’s wisest counselor and the father of Rostam.'
+            },
+            'jamshid': {
+                id: 'jamshid',
+                category: 'hero',
+                badge: 'Mythical King of the Golden Age',
+                title: 'Shah Jamshid',
+                subtitle: 'Bringer of Civilization & The Cup of Divination',
+                domain: 'Kingship, Craftsmanship & Cosmic Vision',
+                symbol: 'Jam-e Jam (Seven-Ringed Cup) & Jewelled Throne',
+                era: 'Pishdadian Dynasty Myth',
+                summary: 'Legendary ruler who ushered in a golden age free of winter, disease, and death.',
+                fullLore: 'Fourth king of the mythical Pishdadian dynasty, Jamshid taught humanity weaving, metallurgy, medicine, and architecture, establishing the vernal equinox celebration of Nowruz. Possessing the mystical Cup of Jamshid (Jam-e Jam) that reflected all seven heavens, his golden reign lasted centuries until pride caused his royal glory (Khvarenah) to depart.'
+            },
+            'kaveh': {
+                id: 'kaveh',
+                category: 'hero',
+                badge: 'Banner of Freedom',
+                title: 'Kaveh the Blacksmith',
+                subtitle: 'Champion of the People Against Tyranny',
+                domain: 'Justice, Rebellion & Popular Liberty',
+                symbol: 'Derafsh Kaviani (The Leather Apron Banner)',
+                era: 'The Shahnameh',
+                summary: 'Humble blacksmith who raised his leather apron as a war banner to topple Zahhak.',
+                fullLore: 'When the serpent-shouldered tyrant Zahhak demanded Kaveh’s last surviving son, Kaveh tore up the tyrant’s false proclamation in the royal court, affixed his blacksmith’s leather apron to a spear, and rallied the people of Iran. Adorned with jewels by future kings, his apron became the Derafsh Kaviani—the sacred royal standard of Persia.'
+            },
+            'faravahar': {
+                id: 'faravahar',
+                category: 'realm',
+                badge: 'Sacred Emblem',
+                title: 'The Faravahar',
+                subtitle: 'Guardian Spirit & Path of Righteousness',
+                domain: 'Humata, Hukhta, Huvarshta',
+                symbol: 'Three-Tiered Wings & Ring of Covenant',
+                era: 'Achaemenid & Zoroastrian Tradition',
+                summary: 'Ancient winged symbol depicting the human soul’s ascent toward divine truth.',
+                fullLore: 'Every detail of the Faravahar carries profound philosophical meaning: the three rows of feathers on its wings represent Good Thoughts (Humata), Good Words (Hukhta), and Good Deeds (Huvarshta); the central ring symbolizes the eternal cycle of the soul and loyalty to covenants; and the upward-pointing hand reminds humanity to always strive toward the light.'
+            },
+            'eternal-flame': {
+                id: 'eternal-flame',
+                category: 'realm',
+                badge: 'Sacred Element',
+                title: 'Atash Behram (Eternal Flame)',
+                subtitle: 'The Consecrated Fire of Victory',
+                domain: 'Purification & Divine Presence',
+                symbol: 'Bronze Afarganyu (Fire Urn)',
+                era: 'Ancient Fire Temples',
+                summary: 'The supreme sacred fire tended continuously for centuries in Persian fire temples.',
+                fullLore: 'In Zoroastrian tradition, fire is never worshipped as an idol, but revered as the purest physical manifestation of Ahura Mazda’s divine light and wisdom. An Atash Behram requires the gathering and purification of sixteen distinct kinds of fire—including fire from lightning—united into a single undying flame.'
+            },
+            'damavand': {
+                id: 'damavand',
+                category: 'realm',
+                badge: 'Sacred Geography',
+                title: 'Mount Damavand',
+                subtitle: 'The Volcanic Peak of Mythic Triumph',
+                domain: 'Endurance, Sovereignty & Containment of Chaos',
+                symbol: 'Snow-Crowned Alborz Summit',
+                era: 'Avestan & Epic Geography',
+                summary: 'Highest peak in Iran and legendary prison of the three-headed dragon Zahhak.',
+                fullLore: 'Rising majestically above the Alborz range, Mount Damavand stands at the center of Persian mythic geography. Here Fereydun chained the tyrant Zahhak deep within the mountain’s cavern, and here the legendary archer Arash the Arrow-Swift loosed the arrow that defined the borders of Iran.'
+            },
+            'chinvat': {
+                id: 'chinvat',
+                category: 'realm',
+                badge: 'Cosmic Threshold',
+                title: 'The Chinvat Bridge',
+                subtitle: 'Bridge of the Requiter',
+                domain: 'Moral Judgment & Transition of the Soul',
+                symbol: 'Span Over the Abyss of Druj',
+                era: 'Zoroastrian Eschatology',
+                summary: 'The cosmic bridge every soul must cross after death to reach the House of Song.',
+                fullLore: 'Guarded by Mithra, Sraosha, and Rashnu, the Chinvat Bridge tests the sum of every soul’s life. A soul guided by Asha sees the bridge widen into a luminous pathway escorted by Daena (its own virtuous conscience) toward Garodman, the House of Song, while deceitful souls find it narrower than a blade.'
+            }
+        };
 
+        /* ==========================================================================
+           2. HEROES TABBED SHOWCASE DATA
+           ========================================================================== */
+        const heroDetails = {
+            rostam: {
+                name: 'Rostam, Champion of Zabulistan',
+                epithet: 'Peerless Warrior of the Shahnameh & Conqueror of the Seven Labors',
+                stats: [
+                    { label: 'Legendary Steed', value: 'Rakhsh (Lightning-Swift & Lion-Hearted)' },
+                    { label: 'Sacred Armor', value: 'Babr-e Bayan (Fire- & Water-Proof Tiger Pelt)' },
+                    { label: 'Greatest Trial', value: 'Haft Khan (The Seven Labors of Mazandaran)' }
+                ],
+                story: 'Born to Zal and Rudabeh with the intervention of the Simurgh, Rostam stood unmatched among mortals. Across centuries of epic verse in Ferdowsi’s Shahnameh, he repeatedly saved the Iranian throne from demons, dragons, and invading armies—driven by unwavering devotion to his homeland even through tragic personal sacrifice.',
+                loreId: 'rostam'
+            },
+            zal: {
+                name: 'Zal of the Snow-White Hair',
+                epithet: 'Nurtured by the Simurgh atop Mount Alborz',
+                stats: [
+                    { label: 'Guardian Spirit', value: 'The Immortal Simurgh' },
+                    { label: 'Relic of Power', value: 'Three Iridescent Simurgh Feathers' },
+                    { label: 'Lineage', value: 'Son of Sam, Father of Rostam' }
+                ],
+                story: 'Cast out into the wilderness as an infant because of his pure white hair, Zal was rescued by the majestic Simurgh, who taught him the language of birds and the wisdom of ages. When he returned to human civilization, he became Iran’s most revered sage and strategist.',
+                loreId: 'zal'
+            },
+            jamshid: {
+                name: 'Shah Jamshid of the Golden Age',
+                epithet: 'Architect of Civilization & Bearer of the World-Seeing Cup',
+                stats: [
+                    { label: 'Divine Relic', value: 'Jam-e Jam (Seven-Ringed Cup of Divination)' },
+                    { label: 'Sacred Legacy', value: 'Founder of Nowruz (Vernal Equinox)' },
+                    { label: 'Mythic Era', value: 'The Three-Hundred-Year Golden Age' }
+                ],
+                story: 'Endowed with supreme Khvarenah (Divine Glory), Jamshid banished frost, illness, and sorrow from the earth, teaching humanity metallurgy, medicine, and architecture. Yet when hubris led him to claim divinity for himself, the golden aura fled his throne, paving the way for Zahhak’s dark usurpation.',
+                loreId: 'jamshid'
+            },
+            kaveh: {
+                name: 'Kaveh the Blacksmith',
+                epithet: 'Bearer of the Derafsh Kaviani & Champion of Justice',
+                stats: [
+                    { label: 'Iconic Standard', value: 'Derafsh Kaviani (Blacksmith’s Apron)' },
+                    { label: 'Sworn Adversary', value: 'Zahhak, the Serpent-Shouldered Tyrant' },
+                    { label: 'Allied Sovereign', value: 'Fereydun, Heir of the Royal Line' }
+                ],
+                story: 'A humble ironworker whose sons were claimed by the tyrant Zahhak’s shoulder-serpents, Kaveh defied fear in the royal court, raised his leather blacksmith’s apron atop a spear, and sparked a nationwide uprising that toppled tyranny and restored righteous kingship.',
+                loreId: 'kaveh'
+            }
+        };
 
+        /* ==========================================================================
+           3. INTERACTIVE QUIZ DATA (5 Mythological Questions)
+           ========================================================================== */
+        const quizQuestions = [
+            {
+                question: 'In Zoroastrian cosmology, what term represents cosmic truth, light, and divine order?',
+                options: ['Druj', 'Asha', 'Chinvat', 'Div'],
+                answer: 1,
+                explanation: 'Asha represents cosmic truth, righteousness, and divine order upheld by Ahura Mazda against Druj (deceit and chaos).'
+            },
+            {
+                question: 'Which immortal winged guardian rescued the infant Zal on Mount Alborz and gifted him three healing feathers?',
+                options: ['The Huma', 'The Manticore', 'The Simurgh', 'Azhi Dahaka'],
+                answer: 2,
+                explanation: 'The Simurgh raised Zal in her nest atop Mount Alborz and gave him feathers to burn whenever he or Rostam needed her aid.'
+            },
+            {
+                question: 'What did Kaveh the Blacksmith raise on a spear to rally the people of Iran against the tyrant Zahhak?',
+                options: ['A golden shield', 'His leather blacksmith’s apron', 'A torch from Atash Behram', 'The Cup of Jamshid'],
+                answer: 1,
+                explanation: 'Kaveh raised his leather apron—later jeweled and revered as the Derafsh Kaviani, the sacred royal banner of Persia.'
+            },
+            {
+                question: 'Which Yazata (divine spirit) rides a golden chariot drawn by four immortal white horses to uphold oaths and herald the dawn?',
+                options: ['Mithra', 'Atar', 'Anahita', 'Rashnu'],
+                answer: 0,
+                explanation: 'Mithra is the all-seeing guardian of sacred covenants, truth, and the rising sun.'
+            },
+            {
+                question: 'Inside which sacred volcanic peak was the three-headed dragon tyrant Zahhak bound in chains by Fereydun?',
+                options: ['Mount Hara', 'Mount Hukairya', 'Mount Damavand', 'Mount Qaf'],
+                answer: 2,
+                explanation: 'Mount Damavand, Iran’s highest peak, serves as the mythic prison where Zahhak remains bound until the end of time.'
+            }
+        ];
 
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
 
+        /* ==========================================================================
+           4. RENDERING & INTERACTION LOGIC
+           ========================================================================== */
 
+        // Render Hero Tab Showcase
+        function selectHero(heroKey) {
+            const data = heroDetails[heroKey];
+            if (!data) return;
 
+            // Update active button styles
+            document.querySelectorAll('.hero-tab').forEach(btn => {
+                btn.classList.remove('bg-goldAntique', 'text-lapis', 'font-bold', 'shadow-md');
+                btn.classList.add('bg-indigoRoyal', 'text-parchment', 'border', 'border-goldAntique/40');
+            });
+            const activeBtn = document.getElementById(`tab-${heroKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-indigoRoyal', 'text-parchment', 'border', 'border-goldAntique/40');
+                activeBtn.classList.add('bg-goldAntique', 'text-lapis', 'font-bold', 'shadow-md');
+            }
 
+            const showcase = document.getElementById('hero-showcase');
+            showcase.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-turquoiseAccent/20 border border-turquoiseAccent/40 text-turquoiseAccent text-xs uppercase tracking-widest font-semibold">
+                            Shahnameh Chronicle
+                        </span>
+                        <h3 class="font-decorative text-2xl sm:text-4xl font-bold text-goldLight">${data.name}</h3>
+                        <p class="font-serifMyth text-xl italic text-goldAntique">${data.epithet}</p>
+                        <p class="text-parchmentMuted leading-relaxed text-base">${data.story}</p>
+                        <div class="pt-3">
+                            <button onclick="openLoreModal('${data.loreId}')" class="px-6 py-3 rounded-xl bg-goldAntique text-lapis font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition shadow-lg">
+                                Read Full Mythic Chronicle
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-3 bg-lapis/80 p-6 rounded-2xl border border-goldAntique/30">
+                        <h4 class="font-decorative text-sm uppercase tracking-widest text-goldAntique border-b border-goldAntique/20 pb-2 mb-3">Sacred Attributes</h4>
+                        ${data.stats.map(stat => `
+                            <div class="p-3 rounded-xl bg-indigoRoyal/70 border border-goldAntique/15">
+                                <span class="text-[11px] uppercase tracking-wider text-turquoiseAccent block font-semibold">${stat.label}</span>
+                                <span class="text-sm text-parchment font-medium">${stat.value}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
 
+        // Render Filterable Mythology Archive
+        function filterArchive(category) {
+            // Update filter button state
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-goldAntique', 'text-lapis', 'font-bold');
+                btn.classList.add('bg-indigoRoyal', 'text-parchment', 'border', 'border-goldAntique/30');
+            });
+            event.target.classList.remove('bg-indigoRoyal', 'text-parchment', 'border', 'border-goldAntique/30');
+            event.target.classList.add('bg-goldAntique', 'text-lapis', 'font-bold');
 
+            renderArchiveCards(category);
+        }
 
+        function renderArchiveCards(category = 'all') {
+            const grid = document.getElementById('archive-grid');
+            const entries = Object.values(mythCodex).filter(item => category === 'all' || item.category === category);
 
+            grid.innerHTML = entries.map(item => `
+                <div class="rounded-2xl bg-indigoRoyal/85 border border-goldAntique/30 p-6 flex flex-col justify-between hover:border-goldAntique transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider bg-lapis border border-turquoiseAccent/40 text-turquoiseAccent font-semibold">
+                                ${item.badge}
+                            </span>
+                            <span class="text-[11px] text-parchmentMuted">${item.era}</span>
+                        </div>
+                        <h3 class="font-decorative text-xl font-bold text-goldLight mb-1">${item.title}</h3>
+                        <p class="text-xs text-goldAntique italic mb-3">${item.subtitle}</p>
+                        <p class="text-sm text-parchmentMuted leading-relaxed mb-4">${item.summary}</p>
+                    </div>
+                    <button onclick="openLoreModal('${item.id}')" class="w-full py-2.5 rounded-lg bg-lapis hover:bg-goldAntique text-goldLight hover:text-lapis border border-goldAntique/40 text-xs font-bold uppercase tracking-wider transition">
+                        Inspect Codex Entry
+                    </button>
+                </div>
+            `).join('');
+        }
 
+        // Lore Modal Controls
+        function openLoreModal(id) {
+            const entry = mythCodex[id];
+            if (!entry) return;
 
+            const modal = document.getElementById('lore-modal');
+            const content = document.getElementById('modal-content');
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+            content.innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-turquoiseAccent/20 border border-turquoiseAccent/40 text-turquoiseAccent text-xs uppercase tracking-widest font-semibold mb-3">
+                    ${entry.badge} &bull; ${entry.era}
+                </span>
+                <h3 class="font-decorative text-2xl sm:text-3xl font-bold text-goldLight mb-1">${entry.title}</h3>
+                <p class="font-serifMyth text-xl italic text-goldAntique mb-5">${entry.subtitle}</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <div class="p-3.5 rounded-xl bg-lapis border border-goldAntique/25">
+                        <span class="text-[11px] uppercase tracking-wider text-turquoiseAccent block font-semibold">Mythic Domain</span>
+                        <span class="text-sm text-parchment">${entry.domain}</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-lapis border border-goldAntique/25">
+                        <span class="text-[11px] uppercase tracking-wider text-turquoiseAccent block font-semibold">Sacred Symbol</span>
+                        <span class="text-sm text-parchment">${entry.symbol}</span>
+                    </div>
+                </div>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
+                <div class="p-5 rounded-2xl bg-lapis/70 border border-goldAntique/20">
+                    <h4 class="font-decorative text-xs uppercase tracking-widest text-goldAntique mb-2">Sacred Chronicle</h4>
+                    <p class="text-parchment leading-relaxed text-sm sm:text-base">${entry.fullLore}</p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLoreModal() {
+            const modal = document.getElementById('lore-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById('lore-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'lore-modal') closeLoreModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLoreModal();
+        });
+
+        // Interactive Quiz Renderer
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (currentQuizIndex >= quizQuestions.length) {
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-goldAntique/20 border-2 border-goldAntique flex items-center justify-center text-goldLight text-2xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-decorative text-2xl sm:text-3xl font-bold text-goldLight">Trial Complete!</h3>
+                        <p class="text-lg text-parchment">
+                            You illuminated <span class="text-goldAntique font-bold">${quizScore}</span> out of <span class="text-goldAntique font-bold">${quizQuestions.length}</span> sacred riddles.
+                        </p>
+                        <p class="font-serifMyth text-xl italic text-turquoiseAccent">
+                            ${quizScore === 5 ? '"Keeper of the Eternal Flame — Your wisdom rivals the ancient Magi!"' : '"Walk the path of Asha and explore the Codex to deepen your mythic lore."'}
+                        </p>
+                        <button onclick="resetQuiz()" class="px-7 py-3 rounded-xl bg-goldAntique text-lapis font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition">
+                            Attempt Trial Again
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            answeredCurrent = false;
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs uppercase tracking-wider text-parchmentMuted border-b border-goldAntique/20 pb-3">
+                    <span>Riddle ${currentQuizIndex + 1} of ${quizQuestions.length}</span>
+                    <span class="text-goldAntique font-semibold">Wisdom Score: ${quizScore}</span>
+                </div>
+                <h3 class="font-serifMyth text-2xl sm:text-3xl text-parchment font-semibold leading-snug">${q.question}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="quiz-options">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="selectQuizAnswer(${idx})" id="opt-${idx}" class="text-left p-4 rounded-xl bg-lapis border border-goldAntique/35 hover:border-goldAntique text-parchment text-sm font-medium transition-all">
+                            <span class="text-goldAntique font-bold mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quiz-feedback" class="hidden p-4 rounded-xl bg-lapis/90 border border-turquoiseAccent/40 text-sm text-parchmentMuted"></div>
+                <div class="flex justify-end">
+                    <button id="next-question-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-goldAntique text-lapis font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition">
+                        Next Riddle &rarr;
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectQuizAnswer(selectedIdx) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore++;
+
+            // Style buttons
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.remove('bg-lapis', 'border-goldAntique/35');
+                    btn.classList.add('bg-turquoiseAccent/25', 'border-turquoiseAccent', 'text-parchment');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('bg-lapis', 'border-goldAntique/35');
+                    btn.classList.add('bg-red-500/25', 'border-red-400', 'text-red-200');
+                }
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.innerHTML = `<strong class="${isCorrect ? 'text-turquoiseAccent' : 'text-amber-300'}">${isCorrect ? 'Asha Prevails!' : 'Seek Further Light:'}</strong> ${q.explanation}`;
+            feedback.classList.remove('hidden');
+
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        /* ==========================================================================
+           5. HERO CELESTIAL STARS & SACRED EMBERS PARTICLE CANVAS
+           ========================================================================== */
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+
+            class EmberParticle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = -(Math.random() * 0.45 + 0.15);
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.alpha = Math.random() * 0.7 + 0.2;
+                    this.isTurquoise = Math.random() > 0.78;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) {
+                        this.y = height + 10;
+                        this.x = Math.random() * width;
                     }
-                };
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isTurquoise
+                        ? `rgba(42, 168, 155, ${this.alpha})`
+                        : `rgba(212, 175, 55, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+            function setup() {
+                resize();
+                particles = Array.from({ length: 75 }, () => new EmberParticle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
                 });
-            </script>
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            setup();
+            animate();
+        }
+
+        // Initialize Page Components
+        window.onload = function () {
+            initHeroCanvas();
+            selectHero('rostam');
+            renderArchiveCards('all');
+            renderQuiz();
+        };
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
