@@ -1,365 +1,1036 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Epic Bites — Bharat Mythology</title>
+  
+   	 		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+  
+  <!-- Google Fonts: Cinzel, Lora, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0D17',
+            obsidian: '#121629',
+            templeGold: '#D4AF37',
+            templeGoldLight: '#F3D778',
+            saffron: '#E05A2B',
+            vermilion: '#C83E1D',
+            parchment: '#F4EFE6',
+            bronze: '#8C6239',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serifBody: ['Lora', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom Celestial & Sacred Temple Styling */
+    body {
+      background-color: #0B0D17;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
+    /* Subtle Mandala Rotation */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.04); }
+    }
 
+    .mandala-spin {
+      animation: spinSlow 90s linear infinite;
+    }
+    .mandala-spin-reverse {
+      animation: spinReverseSlow 120s linear infinite;
+    }
+    .aura-pulse {
+      animation: pulseAura 6s ease-in-out infinite;
+    }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+    /* Sacred Temple Card Frame */
+    .temple-card {
+      background: linear-gradient(165deg, rgba(22, 27, 48, 0.92) 0%, rgba(11, 13, 23, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.85);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .temple-card::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: 0.65rem;
+      pointer-events: none;
+      transition: border-color 0.4s ease;
+    }
+    .temple-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.75);
+      box-shadow: 0 20px 40px -12px rgba(212, 175, 55, 0.22), 0 0 25px rgba(224, 90, 43, 0.14);
+    }
+    .temple-card:hover::before {
+      border-color: rgba(212, 175, 55, 0.35);
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    /* Ornamental Gold Text Gradient */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3D778 0%, #D4AF37 50%, #B38728 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
+    /* Parchment Modal Surface */
+    .parchment-theme {
+      background: radial-gradient(circle at top right, #FAF6EE 0%, #F4EFE6 55%, #E8DEC8 100%);
+      color: #1F1A14;
+      border: 2px solid #8C6239;
+    }
+    .dark-temple-theme {
+      background: linear-gradient(180deg, #13182B 0%, #0B0D17 100%);
+      color: #F4EFE6;
+      border: 2px solid #D4AF37;
+    }
 
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C6239;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-templeGold selection:text-midnight">
 
+  <!-- Sacred Sanskrit Invocation Banner -->
+  <div id="sanskritBanner" class="bg-gradient-to-r from-midnight via-[#1C1628] to-midnight border-b border-templeGold/25 py-2 px-4 text-center text-xs sm:text-sm tracking-wide text-templeGoldLight/90 transition-all duration-300">
+    <span class="font-serifBody italic">“सत्यमेव जयते नानृतम् — Truth Alone Triumphs, Never Falsehood”</span>
+    <span class="hidden sm:inline text-parchment/60 ml-2">• Mundaka Upanishad 3.1.6</span>
+  </div>
 
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-midnight/85 backdrop-blur-md border-b border-templeGold/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo & Title -->
+        <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-templeGold to-bronze p-0.5 shadow-md group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-midnight flex items-center justify-center">
+              <!-- Sacred Lotus / Chakra Mini SVG -->
+              <svg class="w-6 h-6 text-templeGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="block font-display text-base sm:text-lg font-bold tracking-wider gold-gradient-text leading-tight">
+              RKG Epic Bites
             </span>
+            <span class="block text-[11px] uppercase tracking-[0.22em] text-parchment/70">
+              Bharat Mythology
+            </span>
+          </div>
         </a>
 
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+          <a href="#overview" class="text-parchment/85 hover:text-templeGold transition-colors">Overview</a>
+          <a href="#pantheon" class="text-parchment/85 hover:text-templeGold transition-colors">Pantheons & Epics</a>
+          <a href="#realms" class="text-parchment/85 hover:text-templeGold transition-colors">Sacred Realms</a>
+          <a href="#chronicles" class="text-parchment/85 hover:text-templeGold transition-colors">Chronicles</a>
+        </nav>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+        <!-- Sacred Mantra / Ambient Resonance Toggle & Mobile Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="mantraToggleBtn" type="button" onclick="cycleSanskritVerse()" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-templeGold/40 bg-obsidian/80 hover:bg-templeGold/15 text-xs font-medium text-templeGoldLight transition-all cursor-pointer" title="Cycle Sacred Sanskrit Shloka">
+            <svg class="w-4 h-4 text-saffron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <span class="hidden sm:inline">Sacred Shloka</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation" class="md:hidden p-2.5 rounded-lg border border-templeGold/30 text-templeGold hover:bg-templeGold/10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
+      </div>
     </div>
-</nav>
 
-    <!-- Indian Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Indian Mythology</h1>
-
-
-                <p class="lead mt-3">Indian mythology, predominantly Hindu mythology, is a vast collection of narratives, deities, and philosophical concepts, primarily found in the Vedas, the Itihasas (Epics), and the Puranas.</p>
-
-               
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/2yz49n3Qpj4" style="color: cyan; text-decoration: none;">
-                            <img src="images\tenavatarsofvishnu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Ten Avatars of Vishnu</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/MQDSGv9PylQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\descentoftheganga.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Descent of the Ganga</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Mt1mR1m92To" style="color: cyan; text-decoration: none;">
-                            <img src="images\samudramanthan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Churning of the Ocean (Samudra Manthan)</p>
-                    </div></a>
-
-                </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/CxC3TcPcg_o" style="color: cyan; text-decoration: none;">
-                            <img src="images\birthofganesha.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Birth of Ganesha</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/1zZboUOYnW0" style="color: cyan; text-decoration: none;">
-                            <img src="images\kartikeya.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kartikeya (Murugan/Skanda)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/fm8QifcTU8w" style="color: cyan; text-decoration: none;">
-                            <img src="images\hanuman.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hanuman</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/9crPB7qZgEw" style="color: cyan; text-decoration: none;">
-                            <img src="images\ganesha.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ganesha</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/wUQtHNljSgc" style="color: cyan; text-decoration: none;">
-                            <img src="images\matsyaandkurma.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Matsya (The Fish) and Kurma (The Tortoise)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/a6piZTIhX4M" style="color: cyan; text-decoration: none;">
-                            <img src="images\vamana.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Vamana</p>
-                    </div></a>
-
-                </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LtZMOAPD2xA" style="color: cyan; text-decoration: none;">
-                            <img src="images\narasimha.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Narasimha</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/X-k0n_fzMPU" style="color: cyan; text-decoration: none;">
-                            <img src="images\krishna.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Krishna</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/bdu6s2XhOME" style="color: cyan; text-decoration: none;">
-                            <img src="images\rama.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Rama</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ZSljtijab2g" style="color: cyan; text-decoration: none;">
-                            <img src="images\dashavatara.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Dashavatara</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/DuZ1TmuRBow" style="color: cyan; text-decoration: none;">
-                            <img src="images\kali.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kali</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/C2w4-1h7ZH4" style="color: cyan; text-decoration: none;">
-                            <img src="images\durga.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Durga</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/V7kZclipwkw" style="color: cyan; text-decoration: none;">
-                            <img src="images\parvati.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Parvati</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/cSb1rGJVqvQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\lakshmi.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Lakshmi</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/EWz8qThTc28" style="color: cyan; text-decoration: none;">
-                            <img src="images\saraswati.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Saraswati</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/-vSyNFOQh4A" style="color: cyan; text-decoration: none;">
-                            <img src="images\tridevi.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Female Trinity (Tridevi)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/jWYvg0wlt8k" style="color: cyan; text-decoration: none;">
-                            <img src="images\shiva.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Shiva</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/-lWHLguiA4E" style="color: cyan; text-decoration: none;">
-                            <img src="images\vishnu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Vishnu</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/JFynV44fGmQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\brahma.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Brahma</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/5WYXvaWQc_Q" style="color: cyan; text-decoration: none;">
-                            <img src="images\trimurti.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Trinity (Trimurti)</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/iGvCAFN1dyM" style="color: cyan; text-decoration: none;">
-                            <img src="images\puranas.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Puranas</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/L_exu2Cid9E" style="color: cyan; text-decoration: none;">
-                            <img src="images\mahabharata.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Mahabharata</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LwhCXUe4irg" style="color: cyan; text-decoration: none;">
-                            <img src="images\ramayana.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Ramayana</p>
-                    </div></a>
-
-
-                 </div>   
-
-
-    </section>
-
-   
-
-    <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
-
-
-    <!-- Footer -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
-
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-obsidian border-t border-templeGold/25 px-4 pt-3 pb-5 space-y-2">
+      <a href="#overview" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-parchment hover:bg-templeGold/10 hover:text-templeGold font-medium">Overview & Cosmic Order</a>
+      <a href="#pantheon" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-parchment hover:bg-templeGold/10 hover:text-templeGold font-medium">Pantheons & Epics</a>
+      <a href="#realms" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-parchment hover:bg-templeGold/10 hover:text-templeGold font-medium">Sacred Realms (Lokas)</a>
+      <a href="#chronicles" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg text-parchment hover:bg-templeGold/10 hover:text-templeGold font-medium">Chronicles & About</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative min-h-[84vh] flex items-center justify-center overflow-hidden border-b border-templeGold/30">
+    <!-- Celestial Background Gradient & Sacred Geometry Watermark -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1D2342_0%,_#0B0D17_75%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,_rgba(224,90,43,0.16),_transparent_55%)]"></div>
+
+    <!-- Rotating Background Mandala SVG -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+      <svg class="w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] text-templeGold mandala-spin" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="200" cy="200" r="190" stroke-dasharray="4 4" />
+        <circle cx="200" cy="200" r="165" />
+        <circle cx="200" cy="200" r="130" stroke-dasharray="8 4" />
+        <circle cx="200" cy="200" r="90" />
+        <polygon points="200,15 360,290 40,290" />
+        <polygon points="200,385 360,110 40,110" />
+        <polygon points="15,200 290,40 290,360" />
+        <polygon points="385,200 110,40 110,360" />
+        <circle cx="200" cy="200" r="35" />
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-templeGold/40 bg-midnight/75 backdrop-blur-sm mb-6">
+        <span class="w-2 h-2 rounded-full bg-saffron animate-ping"></span>
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-templeGoldLight font-semibold">
+          Itihasa • Puranas • Vedic Lore
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6">
+        <span class="block text-parchment">Timeless Legends of</span>
+        <span class="block gold-gradient-text mt-1">Ancient Bharat</span>
+      </h1>
+
+      <p class="font-serifBody text-base sm:text-xl text-parchment/85 max-w-3xl mx-auto leading-relaxed mb-10">
+        Journey across cosmic Yugas, celestial realms, and sacred battlefields. Explore the eternal wisdom of the Trimurti, the grand epics of the Ramayana and Mahabharata, divine incarnations, and mythic astras forged in cosmic fire.
+      </p>
+
+      <!-- Hero CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pantheon" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-templeGold via-[#E2BE48] to-bronze text-midnight font-display font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:shadow-[0_0_35px_rgba(212,175,55,0.65)] hover:-translate-y-0.5 transition-all">
+          Explore the Pantheon
+        </a>
+        <a href="#overview" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-templeGold/50 bg-obsidian/70 hover:bg-templeGold/15 text-parchment font-display font-semibold text-sm sm:text-base tracking-wider uppercase transition-all">
+          Read the Cosmic Cycles
+        </a>
+      </div>
+
+      <!-- Lotus Ornament Divider -->
+      <div class="mt-16 flex items-center justify-center gap-4 opacity-80">
+        <div class="h-px w-20 sm:w-36 bg-gradient-to-r from-transparent to-templeGold"></div>
+        <svg class="w-8 h-8 text-templeGold" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 4c-2.5 4.5-4 8.5-4 12 0 2.8 1.8 5 4 5s4-2.2 4-5c0-3.5-1.5-7.5-4-12zm-7.5 6c-1.2 3.8-1 7.2.8 9.8 1.4 2 3.7 2.7 5.4 1.8-1.8-2.4-3.7-6.3-6.2-11.6zm15 0c-2.5 5.3-4.4 9.2-6.2 11.6 1.7.9 4 .2 5.4-1.8 1.8-2.6 2-6 .8-9.8zM4 17c1.8 3.2 4.5 5.3 7.5 6 1.8.4 3.5-.3 4.2-1.5-3.2-.6-7.1-2.1-11.7-4.5zm24 0c-4.6 2.4-8.5 3.9-11.7 4.5.7 1.2 2.4 1.9 4.2 1.5 3-.7 5.7-2.8 7.5-6z"/>
+        </svg>
+        <div class="h-px w-20 sm:w-36 bg-gradient-to-l from-transparent to-templeGold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Cultural & Mythological Overview Section (2-Column Layout) -->
+  <section id="overview" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left Column: Cosmic Philosophy (Dharma, Karma, Yugas, Trimurti) -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-block px-3 py-1 rounded-md bg-saffron/15 border border-saffron/40 text-saffron text-xs font-bold uppercase tracking-widest">
+          Sanatana Cosmology
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment leading-tight">
+          The Eternal Rhythm of <span class="gold-gradient-text">Rta & Dharma</span>
+        </h2>
+        <p class="font-serifBody text-parchment/85 text-base sm:text-lg leading-relaxed">
+          In ancient Indian mythology, the universe is not linear—it is a vast, breathing cycle of creation, preservation, and dissolution governed by <strong class="text-templeGoldLight">Rta</strong> (cosmic order) and <strong class="text-templeGoldLight">Dharma</strong> (righteous duty).
+        </p>
+        <p class="font-serifBody text-parchment/80 text-base leading-relaxed">
+          Across countless Kalpas (cosmic eons), divine forces incarnate whenever unrighteousness (<em class="text-saffron">Adharma</em>) threatens the equilibrium of the three worlds. Through devotion (<em class="text-templeGoldLight">Bhakti</em>), sacred wisdom (<em class="text-templeGoldLight">Jnana</em>), and selfless action (<em class="text-templeGoldLight">Karma</em>), mortals and deities alike participate in this grand cosmic tapestry.
+        </p>
+
+        <!-- Key Pillars Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+          <div class="p-4 rounded-xl bg-obsidian/90 border border-templeGold/25">
+            <h3 class="font-display text-base font-bold text-templeGold mb-1">Dharma (धर्म)</h3>
+            <p class="text-xs sm:text-sm text-parchment/75 leading-relaxed">
+              The moral and cosmic law sustaining harmony across heavens, earth, and the hearts of beings.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/90 border border-templeGold/25">
+            <h3 class="font-display text-base font-bold text-templeGold mb-1">Karma (कर्म)</h3>
+            <p class="text-xs sm:text-sm text-parchment/75 leading-relaxed">
+              The sacred law of cause and consequence binding every thought, vow, and heroic deed across lifetimes.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/90 border border-templeGold/25">
+            <h3 class="font-display text-base font-bold text-templeGold mb-1">Trimurti (त्रिमूर्ति)</h3>
+            <p class="text-xs sm:text-sm text-parchment/75 leading-relaxed">
+              The supreme triad of Brahma the Creator, Vishnu the Preserver, and Shiva the Transformer.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/90 border border-templeGold/25">
+            <h3 class="font-display text-base font-bold text-templeGold mb-1">Moksha (मोक्ष)</h3>
+            <p class="text-xs sm:text-sm text-parchment/75 leading-relaxed">
+              Transcendence from the wheel of Samsara into infinite consciousness and celestial liberation.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Cosmic Yuga Cycle Breakdown -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl bg-gradient-to-b from-obsidian to-midnight border border-templeGold/35 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-templeGold font-semibold">Chaturyuga Cycle</span>
+              <h3 class="font-display text-2xl font-bold text-parchment mt-0.5">The Four Cosmic Ages</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-templeGold/15 border border-templeGold/30 text-xs font-serifBody text-templeGoldLight">
+              4,320,000 Years
+            </span>
+          </div>
+
+          <!-- Interactive Yuga Selector Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6" role="tablist" aria-label="Cosmic Yugas">
+            <button type="button" onclick="selectYuga(0)" id="yuga-tab-0" class="yuga-tab active px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold bg-templeGold text-midnight transition-all cursor-pointer">
+              Satya Yuga
+            </button>
+            <button type="button" onclick="selectYuga(1)" id="yuga-tab-1" class="yuga-tab px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold/30 bg-midnight/60 text-parchment/80 hover:border-templeGold/70 transition-all cursor-pointer">
+              Treta Yuga
+            </button>
+            <button type="button" onclick="selectYuga(2)" id="yuga-tab-2" class="yuga-tab px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold/30 bg-midnight/60 text-parchment/80 hover:border-templeGold/70 transition-all cursor-pointer">
+              Dvapara Yuga
+            </button>
+            <button type="button" onclick="selectYuga(3)" id="yuga-tab-3" class="yuga-tab px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold/30 bg-midnight/60 text-parchment/80 hover:border-templeGold/70 transition-all cursor-pointer">
+              Kali Yuga
+            </button>
+          </div>
+
+          <!-- Dynamic Yuga Details Display -->
+          <div id="yugaDisplay" class="rounded-xl bg-midnight/85 border border-templeGold/25 p-5 sm:p-6 space-y-4 transition-all">
+            <!-- Populated via JS on load -->
+          </div>
+
+          <!-- Dharma Bull Visual Meter -->
+          <div class="mt-6 pt-5 border-t border-templeGold/20">
+            <div class="flex items-center justify-between text-xs text-parchment/75 mb-2">
+              <span>Pillars of Dharma Standing</span>
+              <span id="dharmaPillarLabel" class="font-bold text-templeGoldLight">4 of 4 Pillars (100% Truth)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-midnight border border-templeGold/25 overflow-hidden">
+              <div id="dharmaProgressBar" class="h-full bg-gradient-to-r from-templeGold via-templeGoldLight to-saffron transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Main Showcase Grid (Filterable Cards — Strict Mythology Focus) -->
+  <section id="pantheon" class="py-20 bg-gradient-to-b from-midnight via-[#0F1324] to-midnight border-y border-templeGold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-saffron font-bold">Sacred Archives</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-parchment mt-2 mb-4">
+          Pantheons, Epics & <span class="gold-gradient-text">Celestial Relics</span>
+        </h2>
+        <p class="font-serifBody text-parchment/80 text-base sm:text-lg">
+          Explore the sovereign deities, monumental Sanskrit epics, divine avatars, and cosmic weapons that shape the sacred heritage of Bharat.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" role="group" aria-label="Filter Mythological Legends">
+        <button type="button" onclick="filterCards('all', this)" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold bg-templeGold text-midnight shadow-md transition-all cursor-pointer">
+          All Legends
+        </button>
+        <button type="button" onclick="filterCards('trimurti', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold/35 bg-obsidian/80 text-parchment/85 hover:border-templeGold transition-all cursor-pointer">
+          The Trimurti & Devas
+        </button>
+        <button type="button" onclick="filterCards('epics', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold/35 bg-obsidian/80 text-parchment/85 hover:border-templeGold transition-all cursor-pointer">
+          Great Epics
+        </button>
+        <button type="button" onclick="filterCards('avatars', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold/35 bg-obsidian/80 text-parchment/85 hover:border-templeGold transition-all cursor-pointer">
+          Divine Avatars
+        </button>
+        <button type="button" onclick="filterCards('relics', this)" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold/35 bg-obsidian/80 text-parchment/85 hover:border-templeGold transition-all cursor-pointer">
+          Celestial Beasts & Weapons
+        </button>
+      </div>
+
+      <!-- 8 Mythological Cards Grid -->
+      <div id="legendsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <!-- Cards rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Interactive Mythological Realm Explorer (Trailokya — The Three Worlds) -->
+  <section id="realms" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs uppercase tracking-[0.25em] text-templeGold font-bold">Trailokya Cosmography</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment mt-2 mb-4">
+        Realms of the <span class="gold-gradient-text">Vedic Cosmos</span>
+      </h2>
+      <p class="font-serifBody text-parchment/80 text-base sm:text-lg">
+        According to Puranic cosmology, the universe is structured into celestial heavens, the earthly plane of mortal endeavor, and subterranean realms of mystics and Nagas.
+      </p>
+    </div>
+
+    <!-- Realm Selector Tabs -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Svarga Loka -->
+      <div class="temple-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-templeGold/15 border border-templeGold/40 text-templeGoldLight text-xs font-bold uppercase tracking-wider">
+              Upper Celestial Realm
+            </span>
+            <span class="font-serifBody text-sm text-templeGold">स्वर्ग लोक</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-parchment mb-2">Svarga Loka</h3>
+          <p class="text-xs uppercase tracking-widest text-saffron font-semibold mb-4">
+            Mount Meru • Amaravati • Indra's Court
+          </p>
+          <p class="font-serifBody text-sm text-parchment/80 leading-relaxed mb-5">
+            Situated atop the golden axis of Mount Meru, Svarga is the luminous abode of the Devas ruled by Indra, Lord of Thunder. Here Gandharvas weave celestial harmonies, Apsaras dance in starlit courts, and the wish-fulfilling Kalpavriksha tree blooms eternally.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-templeGold/20 text-xs text-parchment/70 space-y-1.5">
+          <div><strong class="text-templeGoldLight">Sovereign:</strong> Indra & Shachi</div>
+          <div><strong class="text-templeGoldLight">Sacred Guardians:</strong> Dikpalas (Guardians of Directions)</div>
+        </div>
+      </div>
+
+      <!-- Bhuloka -->
+      <div class="temple-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-templeGold/60">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-saffron/20 border border-saffron/50 text-saffron text-xs font-bold uppercase tracking-wider">
+              Mortal & Karmic Plane
+            </span>
+            <span class="font-serifBody text-sm text-templeGold">भूलोक</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-parchment mb-2">Bhuloka (Jambudvipa)</h3>
+          <p class="text-xs uppercase tracking-widest text-templeGoldLight font-semibold mb-4">
+            Bharata Varsha • Sacred Rivers • Kurukshetra
+          </p>
+          <p class="font-serifBody text-sm text-parchment/80 leading-relaxed mb-5">
+            The terrestrial realm where souls forge destiny through Karma and Dharma. Framed by the Himalayas and nourished by the celestial Ganga, Bhuloka is the sacred stage where avatars descend to walk among sages, warriors, and seekers of truth.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-templeGold/20 text-xs text-parchment/70 space-y-1.5">
+          <div><strong class="text-templeGoldLight">Sacred Axis:</strong> Mount Kailash & River Ganga</div>
+          <div><strong class="text-templeGoldLight">Significance:</strong> Karma-Bhumi (Realm of Action)</div>
+        </div>
+      </div>
+
+      <!-- Patala Loka -->
+      <div class="temple-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full bg-templeGold/15 border border-templeGold/40 text-templeGoldLight text-xs font-bold uppercase tracking-wider">
+              Subterranean Jewel Realms
+            </span>
+            <span class="font-serifBody text-sm text-templeGold">पाताल लोक</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-parchment mb-2">Patala & Nagaloka</h3>
+          <p class="text-xs uppercase tracking-widest text-saffron font-semibold mb-4">
+            Bhogavati • Vasuki's Domain • Mystic Caverns
+          </p>
+          <p class="font-serifBody text-sm text-parchment/80 leading-relaxed mb-5">
+            Far from a realm of gloom, Patala comprises seven radiant subterranean spheres illuminated by the blazing crown-jewels of the Nagas. Ruled by Vasuki and Shesha—the cosmic serpent upon whom Lord Vishnu reclines—it is a domain of ancient sorcery and hidden wisdom.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-templeGold/20 text-xs text-parchment/70 space-y-1.5">
+          <div><strong class="text-templeGoldLight">Sovereigns:</strong> Vasuki, Shesha & Bali</div>
+          <div><strong class="text-templeGoldLight">Capital:</strong> Bhogavati (City of Gems)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Chronicles / About Section & Footer -->
+  <footer id="chronicles" class="bg-[#070910] border-t border-templeGold/35 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-templeGold/20">
+        <!-- Brand & Project Attribution -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full border border-templeGold flex items-center justify-center text-templeGold font-display font-bold">
+              ॐ
+            </div>
+            <span class="font-display text-xl font-bold gold-gradient-text">
+              RKG Epic Bites — Bharat Mythology
+            </span>
+          </div>
+          <p class="font-serifBody text-sm text-parchment/75 max-w-lg leading-relaxed">
+            A dedicated mythological archive celebrating the sacred Itihasa, Puranic pantheons, celestial astras, and timeless philosophical heritage of ancient India. Crafted with reverence for classical temple artistry and epic storytelling.
+          </p>
+        </div>
+
+        <!-- Navigation Anchors -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-templeGold">Sacred Navigation</h4>
+          <ul class="space-y-2 text-sm text-parchment/75">
+            <li><a href="#top" class="hover:text-templeGold transition-colors">Sanctuary Entrance</a></li>
+            <li><a href="#overview" class="hover:text-templeGold transition-colors">Dharma & Chaturyuga</a></li>
+            <li><a href="#pantheon" class="hover:text-templeGold transition-colors">Pantheons & Epics</a></li>
+            <li><a href="#realms" class="hover:text-templeGold transition-colors">Trailokya Realms</a></li>
+          </ul>
+        </div>
+
+        <!-- Sacred Epics Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-templeGold">Featured Chronicles</h4>
+          <ul class="space-y-2 text-sm text-parchment/75">
+            <li><button type="button" onclick="openLegendModalById('trimurti')" class="hover:text-templeGold transition-colors cursor-pointer">The Supreme Trimurti</button></li>
+            <li><button type="button" onclick="openLegendModalById('ramayana')" class="hover:text-templeGold transition-colors cursor-pointer">Valmiki's Ramayana</button></li>
+            <li><button type="button" onclick="openLegendModalById('mahabharata')" class="hover:text-templeGold transition-colors cursor-pointer">The Mahabharata & Gita</button></li>
+            <li><button type="button" onclick="openLegendModalById('samudra')" class="hover:text-templeGold transition-colors cursor-pointer">Samudra Manthan</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Sacred Motif -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchment/60">
+        <p>© 2026 RKG Epic Bites — Bharat Mythology Edition. All Sacred Lore Preserved.</p>
+        <p class="font-serifBody italic text-templeGoldLight/80">
+          “लोकाः समस्ताः सुखिनो भवन्तु — May All Beings Across All Realms Dwell in Peace”
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Section 5: Interactive "Sacred Lore & Legend Reader" Modal -->
+  <div id="legendModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalContainer" class="parchment-theme relative w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-auto transition-all duration-300">
+      <!-- Modal Top Ornate Header Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-bronze/30 bg-black/5">
+        <div class="flex items-center gap-2.5">
+          <span id="modalCategoryBadge" class="px-3 py-1 rounded-full text-xs font-display font-bold uppercase tracking-wider bg-saffron text-white">
+            Category
+          </span>
+          <span id="modalEraBadge" class="text-xs font-semibold uppercase tracking-widest opacity-75">
+            Era / Realm
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Toggle Parchment vs Dark Temple Reading Mode -->
+          <button type="button" onclick="toggleModalTheme()" id="modalThemeToggle" class="px-3 py-1.5 rounded-lg border border-bronze/40 text-xs font-semibold hover:bg-bronze/10 transition-colors cursor-pointer" title="Switch Reading Surface">
+            Dark Temple Mode
+          </button>
+          <button type="button" onclick="closeLegendModal()" aria-label="Close modal" class="p-2 rounded-lg hover:bg-black/10 transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 sm:p-8 max-h-[78vh] overflow-y-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div id="modalEmblem" class="w-20 h-20 rounded-2xl bg-midnight border-2 border-templeGold flex items-center justify-center shrink-0 shadow-lg">
+            <!-- SVG injected dynamically -->
+          </div>
+          <div>
+            <p id="modalSanskrit" class="font-serifBody italic text-sm sm:text-base text-saffron font-semibold">
+              Sanskrit Title
+            </p>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mt-0.5">
+              Legend Title
+            </h3>
+            <p id="modalSubtitle" class="text-xs sm:text-sm uppercase tracking-wider opacity-75 mt-1">
+              Subtitle
+            </p>
+          </div>
+        </div>
+
+        <!-- Sacred Shloka Callout Box -->
+        <div class="p-4 sm:p-5 rounded-xl border-l-4 border-saffron bg-bronze/10">
+          <p id="modalShloka" class="font-serifBody italic text-base sm:text-lg font-medium mb-1">
+            “Sacred Sanskrit Verse”
+          </p>
+          <p id="modalShlokaMeaning" class="text-xs sm:text-sm opacity-85">
+            Translation of the verse.
+          </p>
+        </div>
+
+        <!-- Full Mythological Narrative -->
+        <div class="space-y-4 font-serifBody text-base leading-relaxed">
+          <p id="modalNarrative1"></p>
+          <p id="modalNarrative2"></p>
+        </div>
+
+        <!-- Key Figures & Sacred Symbolism Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-4 rounded-xl border border-bronze/30 bg-black/5">
+            <h4 class="font-display text-xs font-bold uppercase tracking-widest text-saffron mb-2">Key Figures & Deities</h4>
+            <p id="modalFigures" class="text-sm leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl border border-bronze/30 bg-black/5">
+            <h4 class="font-display text-xs font-bold uppercase tracking-widest text-saffron mb-2">Sacred Symbolism</h4>
+            <p id="modalSymbolism" class="text-sm leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JavaScript for Interactive Lore, Yuga Cycles, Filtering, and Modal Reader -->
+  <script>
+    // 1. Sacred Sanskrit Shlokas for Top Banner
+    const sanskritVerses = [
+      {
+        text: '“सत्यमेव जयते नानृतम् — Truth Alone Triumphs, Never Falsehood”',
+        source: '• Mundaka Upanishad 3.1.6'
+      },
+      {
+        text: '“यदा यदा हि धर्मस्य ग्लानिर्भवति भारत — Whenever Dharma Declines, I Manifest Myself”',
+        source: '• Bhagavad Gita 4.7'
+      },
+      {
+        text: '“असतो मा सद्गमय तमसो मा ज्योतिर्गमय — Lead Me From Unreal to Real, Darkness to Light”',
+        source: '• Brihadaranyaka Upanishad 1.3.28'
+      },
+      {
+        text: '“वसुधैव कुटुम्बकम् — The Entire Cosmos Is One Sacred Family”',
+        source: '• Maha Upanishad 6.71'
+      }
+    ];
+    let currentVerseIndex = 0;
+
+    function cycleSanskritVerse() {
+      currentVerseIndex = (currentVerseIndex + 1) % sanskritVerses.length;
+      const banner = document.getElementById('sanskritBanner');
+      const v = sanskritVerses[currentVerseIndex];
+      banner.style.opacity = '0.3';
+      setTimeout(() => {
+        banner.innerHTML = `<span class="font-serifBody italic">${v.text}</span> <span class="hidden sm:inline text-parchment/60 ml-2">${v.source}</span>`;
+        banner.style.opacity = '1';
+      }, 180);
+    }
+
+    // 2. Cosmic Yuga Cycle Data
+    const yugaData = [
+      {
+        name: 'Satya Yuga (Krita Yuga)',
+        sanskrit: 'सत्य युग • The Golden Age of Truth',
+        duration: '1,728,000 Human Years',
+        pillars: '4 of 4 Pillars (100% Dharma)',
+        width: '100%',
+        avatar: 'Matsya, Kurma, Varaha & Narasimha',
+        description: 'An era of pure luminosity, meditative wisdom, and effortless harmony. Humanity lives in direct communion with cosmic truth, free from malice, deceit, or spiritual ignorance.'
+      },
+      {
+        name: 'Treta Yuga',
+        sanskrit: 'त्रेता युग • The Silver Age of Sacred Rituals',
+        duration: '1,296,000 Human Years',
+        pillars: '3 of 4 Pillars (75% Dharma)',
+        width: '75%',
+        avatar: 'Vamana, Parashurama & Sri Rama',
+        description: 'Virtue diminishes by a quarter, giving rise to great kingdoms, Vedic yajnas, and heroic vows. It is the illustrious epoch of the Ramayana, where Prince Rama upholds ideal Dharma against Ravana.'
+      },
+      {
+        name: 'Dvapara Yuga',
+        sanskrit: 'द्वापर युग • The Bronze Age of Heroic Conflict',
+        duration: '864,000 Human Years',
+        pillars: '2 of 4 Pillars (50% Dharma)',
+        width: '50%',
+        avatar: 'Sri Krishna & Balarama',
+        description: 'Dharma and Adharma stand evenly balanced. Sage Vyasa divides the Vedas into four sacred texts, and the cataclysmic Kurukshetra war of the Mahabharata unfolds alongside the revelation of the Bhagavad Gita.'
+      },
+      {
+        name: 'Kali Yuga',
+        sanskrit: 'कलि युग • The Iron Age of Awakening',
+        duration: '432,000 Human Years',
+        pillars: '1 of 4 Pillars (25% Dharma)',
+        width: '25%',
+        avatar: 'Kalki (The Prophesied Redeemer)',
+        description: 'An age of spiritual forgetfulness and discord, yet uniquely blessed: sincere devotion and remembrance of the Divine swiftly liberate the soul. At its twilight, Kalki rides forth on a white steed to restore Satya Yuga.'
+      }
+    ];
+
+    function selectYuga(index) {
+      const yuga = yugaData[index];
+      const display = document.getElementById('yugaDisplay');
+      const label = document.getElementById('dharmaPillarLabel');
+      const bar = document.getElementById('dharmaProgressBar');
+
+      // Update Tab Active States
+      document.querySelectorAll('.yuga-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = 'yuga-tab active px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold bg-templeGold text-midnight transition-all cursor-pointer';
+        } else {
+          btn.className = 'yuga-tab px-3 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider border border-templeGold/30 bg-midnight/60 text-parchment/80 hover:border-templeGold/70 transition-all cursor-pointer';
+        }
+      });
+
+      display.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-serifBody italic text-xs text-saffron">${yuga.sanskrit}</p>
+            <h4 class="font-display text-xl font-bold text-templeGoldLight">${yuga.name}</h4>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-templeGold/10 border border-templeGold/30 text-xs text-parchment/90">
+            ${yuga.duration}
+          </span>
+        </div>
+        <p class="font-serifBody text-sm text-parchment/85 leading-relaxed">
+          ${yuga.description}
+        </p>
+        <div class="pt-2 text-xs text-parchment/75">
+          <strong class="text-templeGold">Key Divine Manifestations:</strong> ${yuga.avatar}
+        </div>
+      `;
+
+      label.textContent = yuga.pillars;
+      bar.style.width = yuga.width;
+    }
+
+    // 3. Complete Mythological Dataset (8 Cards — Zero Food References)
+    const legendsData = [
+      {
+        id: 'trimurti',
+        category: 'trimurti',
+        categoryLabel: 'Trimurti & Devas',
+        era: 'Eternal Cosmic Cycle',
+        sanskrit: 'त्रिमूर्ति • ब्रह्मा विष्णु महेश्वर',
+        title: 'Brahma, Vishnu & Shiva',
+        subtitle: 'Creation, Preservation & Transformation',
+        summary: 'The supreme cosmic triad governing the eternal rhythm of the universe—birthing galaxies, sustaining Dharma, and dissolving illusion for renewal.',
+        shloka: '“एकं सद्विप्रा बहुधा वदन्ति — Truth Is One, Though Sages Call It By Many Names.”',
+        shlokaMeaning: 'Rigveda 1.164.46 — Celebrating the unified divinity underlying cosmic functions.',
+        narrative1: 'In Hindu cosmology, the infinite Absolute (Brahman) manifests through three primary cosmic forces known as the Trimurti. Lord Brahma, seated upon a celestial lotus emerging from Vishnu’s navel, weaves the architecture of time, space, and sacred knowledge with his four heads facing the cardinal directions.',
+        narrative2: 'Lord Vishnu, reclining upon the thousand-headed serpent Ananta Shesha in the Ocean of Milk, preserves universal equilibrium and descends as avatars whenever chaos rises. Lord Shiva, the ascetic sovereign of Mount Kailash, performs the cosmic Tandava dance—dissolving decayed universes so creation may blossom anew.',
+        figures: 'Brahma (Creator), Vishnu (Preserver), Shiva (Transformer), Saraswati, Lakshmi, Parvati',
+        symbolism: 'The Lotus of Creation, the Sudarshana Discus of Order, and the Trishula (Trident) transcending the three Gunas.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M24 6v36M14 12c0 8 4 12 10 12s10-4 10-12" />
+                <circle cx="24" cy="24" r="16" stroke-dasharray="3 3" />
+                <path d="M18 34c2-3 10-3 12 0" />
+              </svg>`
+      },
+      {
+        id: 'ramayana',
+        category: 'epics',
+        categoryLabel: 'Great Epics',
+        era: 'Treta Yuga • Ayodhya & Lanka',
+        sanskrit: 'रामायणम् • आदिकाव्य',
+        title: 'The Ramayana',
+        subtitle: 'Prince Rama, Hanuman & The Battle of Lanka',
+        summary: 'Valmiki’s immortal epic chronicling Prince Rama’s fourteen-year exile, Sita’s unwavering grace, Hanuman’s devotion, and the triumph over Ravana.',
+        shloka: '“रामो विग्रहवान् धर्मः — Rama Is Dharma Embodied in Living Form.”',
+        shlokaMeaning: 'Valmiki Ramayana, Aranya Kanda 3.37.13',
+        narrative1: 'Composed by Maharishi Valmiki, the Ramayana follows Rama, the noble crown prince of Ayodhya and seventh avatar of Vishnu. To honor his father King Dasharatha’s sacred vow, Rama willingly embraces fourteen years of forest exile alongside his devoted consort Sita and loyal brother Lakshmana.',
+        narrative2: 'When the ten-headed demon king Ravana abducts Sita to the golden island fortress of Lanka, Rama forges an alliance with the Vanara host led by the mighty Hanuman. Bridging the ocean with floating stones inscribed with Rama’s name, they vanquish Ravana’s armies and restore righteous rule (Rama Rajya).',
+        figures: 'Sri Rama, Devi Sita, Lakshmana, Hanuman, King Sugriva, Ravana, Vibhishana',
+        symbolism: 'The Kodanda Bow of unwavering righteousness, the Setu bridge of devotion, and selflessness over royal ambition.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 8c14 6 14 26 0 32" />
+                <line x1="14" y1="8" x2="14" y2="40" />
+                <line x1="8" y1="24" x2="40" y2="24" />
+                <polyline points="34,19 40,24 34,29" />
+              </svg>`
+      },
+      {
+        id: 'mahabharata',
+        category: 'epics',
+        categoryLabel: 'Great Epics',
+        era: 'Dvapara Yuga • Kurukshetra',
+        sanskrit: 'महाभारतम् • श्रीमद्भगवद्गीता',
+        title: 'Mahabharata & Gita',
+        subtitle: 'Kurukshetra War & Krishna’s Cosmic Wisdom',
+        summary: 'The grandest epic ever told, culminating on the battlefield of Kurukshetra where Lord Krishna reveals the eternal philosophy of the Bhagavad Gita.',
+        shloka: '“कर्मण्येवाधिकारस्ते मा फलेषु कदाचन — You Have Right to Action Alone, Never Its Fruits.”',
+        shlokaMeaning: 'Bhagavad Gita 2.47 — Krishna’s timeless counsel to Arjuna on Nishkama Karma.',
+        narrative1: 'Spanning over one hundred thousand verses attributed to Sage Vyasa, the Mahabharata chronicles the dynastic struggle between the virtuous Pandavas and their ambitious cousins, the Kauravas, for the throne of Hastinapura.',
+        narrative2: 'At the brink of the eighteen-day Kurukshetra war, the peerless archer Arjuna hesitates to fight his own kinsmen. His charioteer, Lord Krishna, imparts the Bhagavad Gita—illuminating the immortality of the soul (Atman), selfless duty, and revealing his awe-inspiring Vishvarupa (Universal Cosmic Form).',
+        figures: 'Lord Krishna, Arjuna, Yudhishthira, Bhima, Draupadi, Bhishma, Karna, Duryodhana',
+        symbolism: 'The Panchajanya Conch heralding Dharma, the Chariot of the Mind and Senses, and the Eternal Song of Yoga.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="24" cy="24" r="15" />
+                <circle cx="24" cy="24" r="4" />
+                <path d="M24 9v30M9 24h30M13.4 13.4l21.2 21.2M34.6 13.4L13.4 34.6" />
+              </svg>`
+      },
+      {
+        id: 'durga',
+        category: 'trimurti',
+        categoryLabel: 'Trimurti & Devas',
+        era: 'Devi Mahatmyam • Celestial Battle',
+        sanskrit: 'दुर्गा शक्ति • महिषासुरमर्दिनी',
+        title: 'Durga & Mahishasura',
+        subtitle: 'The Invincible Warrior Goddess of Shakti',
+        summary: 'Born from the combined celestial radiance of all Devas, ten-armed Goddess Durga rides her lion into battle to vanquish the shapeshifting buffalo demon.',
+        shloka: '“या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता — Salutations to the Goddess Abiding in All as Cosmic Power.”',
+        shlokaMeaning: 'Devi Mahatmyam (Durga Saptashati) 5.32',
+        narrative1: 'When the formidable demon Mahishasura conquered Svarga and displaced the Devas through an invincibility boon, the combined wrath and luminous energy of Brahma, Vishnu, Shiva, and the celestial host coalesced into a dazzling feminine form: Goddess Durga.',
+        narrative2: 'Armed with divine weapons gifted by every deity—Shiva’s trident, Vishnu’s discus, Indra’s thunderbolt—and mounted upon a fierce Himalayan lion, Durga battled Mahishasura across nine nights (Navaratri), piercing his demon form on Vijayadashami to restore cosmic peace.',
+        figures: 'Goddess Durga (Adi Shakti), Mahishasura, Simha (Divine Lion), Chamunda',
+        symbolism: 'Ten arms symbolizing protection across all directions and mastery over the ten senses; triumph of inner Shakti over ego.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="24,7 41,37 7,37" />
+                <polygon points="24,41 41,11 7,11" />
+                <circle cx="24" cy="24" r="4" />
+              </svg>`
+      },
+      {
+        id: 'dashavatara',
+        category: 'avatars',
+        categoryLabel: 'Divine Avatars',
+        era: 'Across All Four Yugas',
+        sanskrit: 'दशावतार • विष्णोः अवताराः',
+        title: 'The Dashavatara',
+        subtitle: 'Ten Terrestrial Incarnations of Lord Vishnu',
+        summary: 'From the primordial cosmic deluge to the prophesied dawn of a new golden age, Vishnu descends ten times to safeguard cosmic balance.',
+        shloka: '“परित्राणाय साधूनां विनाशाय च दुष्कृताम् — For the Protection of the Virtuous and Destruction of Evil.”',
+        shlokaMeaning: 'Bhagavad Gita 4.8 — The sacred purpose of every divine descent.',
+        narrative1: 'Whenever cosmic equilibrium falters, Lord Vishnu steps down from Vaikuntha into mortal history through ten primary incarnations (Dashavatara): Matsya (the cosmic fish saving the Vedas), Kurma (the tortoise supporting Mount Mandara), Varaha (the boar lifting Earth from cosmic waters), and Narasimha (the fierce man-lion protecting Prahlada).',
+        narrative2: 'They continue through Vamana (the dwarf who measured the cosmos in three strides), Parashurama, Sri Rama, Sri Krishna, Buddha (or Balarama in regional traditions), and Kalki—the future rider who will end the darkness of Kali Yuga.',
+        figures: 'Matsya, Kurma, Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna, Buddha, Kalki',
+        symbolism: 'The sacred evolution of consciousness and divine intervention tailored to the spiritual needs of each cosmic age.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M10 24c6-10 22-10 28 0-6 10-22 10-28 0z" />
+                <circle cx="24" cy="24" r="5" />
+                <path d="M24 6v5M24 37v5M6 24h5M37 24h5" />
+              </svg>`
+      },
+      {
+        id: 'vahanas',
+        category: 'relics',
+        categoryLabel: 'Celestial Beasts & Weapons',
+        era: 'Svarga & Vaikuntha',
+        sanskrit: 'गरुडः च ऐरावतः च • दिव्यवाहनानि',
+        title: 'Garuda & Airavata',
+        subtitle: 'Sovereign Celestial Steeds of the Devas',
+        summary: 'Garuda, the golden-winged king of birds who liberated the Amrita, and Airavata, the four-tusked white elephant born from the Churning Ocean.',
+        shloka: '“सुपर्णं वस्ते मृत्योः पाशान्मुञ्चति — He Who Invokes Suparna (Garuda) Breaks All Bonds.”',
+        shlokaMeaning: 'Rigvedic Hymn to Suparna — Celebrating Garuda’s solar majesty.',
+        narrative1: 'Garuda, the radiant eagle-deity and Vahana of Lord Vishnu, possesses wings whose beat echoes the chants of the Sama Veda. To free his mother Vinata from bondage, Garuda stormed Svarga, defeated the guardians of heaven, and retrieved the pot of Amrita without tasting a single drop—earning Vishnu’s eternal friendship.',
+        narrative2: 'Airavata, the majestic snow-white elephant with four tusks and seven trunks, emerged from the Churning of the Cosmic Ocean. Serving as the celestial mount of Indra, Airavata reaches his trunk into the subterranean waters to draw up clouds and bless the earth with life-giving monsoon rains.',
+        figures: 'Garuda (King of Birds), Airavata (Cloud-Weaver), Lord Vishnu, Indra',
+        symbolism: 'Solar speed, sovereign loyalty, and the sacred bridge between celestial thunderclouds and earthly abundance.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 22c8-8 14-4 18 2 4-6 10-10 18-2-6 8-12 10-18 14-6-4-12-6-18-14z" />
+                <path d="M24 12v24" />
+              </svg>`
+      },
+      {
+        id: 'astras',
+        category: 'relics',
+        categoryLabel: 'Celestial Beasts & Weapons',
+        era: 'Vedic & Itihasa Arsenal',
+        sanskrit: 'सुदर्शनचक्रम् च ब्रह्मास्त्रम्',
+        title: 'Sudarshana & Brahmastra',
+        subtitle: 'Celestial Astras of Cosmic Order',
+        summary: 'Invoked through sacred mantras and pure spiritual discipline, these divine weapons wield the primordial forces of time, fire, and creation.',
+        shloka: '“सुदर्शन महाज्वाल कोटिसूर्यसमप्रभ — O Sudarshana, Blazing With the Radiance of Ten Million Suns.”',
+        shlokaMeaning: 'Sudarshana Ashtakam — Hymn to Vishnu’s invincible spinning discus.',
+        narrative1: 'In ancient Indian epics, an Astra is far more than physical steel—it is a celestial energy summoned by a warrior through rigorous Tapasya (austerity) and secret Vedic mantras. The Sudarshana Chakra, wielded by Lord Vishnu and Krishna, is an ever-spinning discus of 108 serrated flames representing the wheel of cosmic time that slices through illusion.',
+        narrative2: 'The Brahmastra, imbued with the creative potency of Lord Brahma, unleashes star-like brilliance capable of reducing entire armies to ash. Bound by strict warrior ethics (Kshatriya Dharma), it could never be unleashed lightly without risking ecological and cosmic devastation.',
+        figures: 'Vishnu, Krishna, Brahma, Arjuna, Ashwatthama, Sage Vishwamitra',
+        symbolism: 'Moral responsibility accompanying supreme power, the unstoppable rotation of Time (Kala), and disciplined mastery.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="24" cy="24" r="12" />
+                <circle cx="24" cy="24" r="5" />
+                <path d="M24 4l3 6h-6l3-6zM24 44l3-6h-6l3 6zM4 24l6-3v6l-6-3zM44 24l-6-3v6l6-3zM10 10l6 2-4 4-2-6zM38 38l-6-2 4-4 2 6zM38 10l-2 6-4-4 6-2zM10 38l2-6 4 4-6 2z" />
+              </svg>`
+      },
+      {
+        id: 'samudra',
+        category: 'avatars',
+        categoryLabel: 'Divine Avatars',
+        era: 'Satya Yuga • Kshira Sagara',
+        sanskrit: 'समुद्रमन्थनम् • अमृतप्राप्तिः',
+        title: 'Samudra Manthan',
+        subtitle: 'Churning of the Cosmic Ocean of Milk',
+        summary: 'Devas and Asuras unite to churn the primordial ocean using Mount Mandara and Vasuki, yielding fourteen celestial treasures and the nectar of immortality.',
+        shloka: '“मथ्यमाने तदा तस्मिन् क्षीरोदे सागरोत्तमे — As the Supreme Ocean of Milk Was Churned...”',
+        shlokaMeaning: 'Mahabharata, Adi Parva — The cosmic alliance for Amrita.',
+        narrative1: 'Stripped of their vitality by Sage Durvasa’s curse, the Devas forged a temporary truce with their eternal rivals, the Asuras, to churn the Kshira Sagara (Cosmic Ocean of Milk) for Amrita, the nectar of immortality. They uprooted golden Mount Mandara as the churning rod and coiled the great serpent Vasuki around it as the rope.',
+        narrative2: 'As the mountain began to sink, Lord Vishnu incarnated as Kurma, the giant cosmic tortoise, supporting Mandara on his shell. First emerged the lethal Halahala poison—which Lord Shiva swallowed to save creation, turning his throat blue (Neelakantha)—followed by Goddess Lakshmi, the Kaustubha gem, Dhanvantari, and the pot of Amrita.',
+        figures: 'Kurma (Vishnu), Lord Shiva (Neelakantha), Vasuki, Goddess Lakshmi, Indra, Rahu & Ketu',
+        symbolism: 'Churning the ocean of human consciousness—enduring inner poison before uncovering spiritual immortality.',
+        svg: `<svg class="w-11 h-11 text-templeGold" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0" />
+                <path d="M6 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0" />
+                <polygon points="24,8 34,28 14,28" />
+                <path d="M12 20c8 4 16 4 24 0" />
+              </svg>`
+      }
+    ];
+
+    // 4. Render Mythological Cards Grid
+    function renderCards(filter = 'all') {
+      const grid = document.getElementById('legendsGrid');
+      const filtered = filter === 'all'
+        ? legendsData
+        : legendsData.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="temple-card rounded-2xl p-6 flex flex-col justify-between group">
+          <div>
+            <!-- Top Badge & Sanskrit Label -->
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-templeGold/15 border border-templeGold/30 text-[11px] font-display font-bold uppercase tracking-wider text-templeGoldLight">
+                ${item.categoryLabel}
+              </span>
+              <span class="text-[11px] text-parchment/60 font-medium text-right">
+                ${item.era.split('•')[0]}
+              </span>
+            </div>
+
+            <!-- Custom Sacred SVG Emblem -->
+            <div class="w-16 h-16 rounded-2xl bg-midnight/90 border border-templeGold/40 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:border-templeGold transition-all shadow-inner">
+              ${item.svg}
+            </div>
+
+            <!-- Titles & Summary -->
+            <p class="font-serifBody italic text-xs text-saffron font-medium mb-1">
+              ${item.sanskrit}
+            </p>
+            <h3 class="font-display text-xl font-bold text-parchment group-hover:text-templeGoldLight transition-colors mb-1.5">
+              ${item.title}
+            </h3>
+            <p class="text-xs font-medium text-parchment/65 mb-3">
+              ${item.subtitle}
+            </p>
+            <p class="font-serifBody text-sm text-parchment/80 leading-relaxed mb-6">
+              ${item.summary}
+            </p>
+          </div>
+
+          <!-- Read Full Legend Modal Trigger -->
+          <button type="button" onclick="openLegendModalById('${item.id}')" class="w-full py-3 px-4 rounded-xl border border-templeGold/45 bg-midnight/80 hover:bg-templeGold hover:text-midnight text-templeGoldLight font-display text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <span>Read Full Legend</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    // 5. Filter Buttons Logic
+    function filterCards(category, clickedBtn) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold/35 bg-obsidian/80 text-parchment/85 hover:border-templeGold transition-all cursor-pointer';
+      });
+      clickedBtn.className = 'filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold tracking-wider uppercase border border-templeGold bg-templeGold text-midnight shadow-md transition-all cursor-pointer';
+      renderCards(category);
+    }
+
+    // 6. Sacred Lore & Legend Reader Modal Logic
+    let isDarkTempleModal = false;
+
+    function openLegendModalById(id) {
+      const item = legendsData.find(l => l.id === id);
+      if (!item) return;
+
+      document.getElementById('modalCategoryBadge').textContent = item.categoryLabel;
+      document.getElementById('modalEraBadge').textContent = item.era;
+      document.getElementById('modalEmblem').innerHTML = item.svg;
+      document.getElementById('modalSanskrit').textContent = item.sanskrit;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.subtitle;
+      document.getElementById('modalShloka').textContent = item.shloka;
+      document.getElementById('modalShlokaMeaning').textContent = item.shlokaMeaning;
+      document.getElementById('modalNarrative1').textContent = item.narrative1;
+      document.getElementById('modalNarrative2').textContent = item.narrative2;
+      document.getElementById('modalFigures').textContent = item.figures;
+      document.getElementById('modalSymbolism').textContent = item.symbolism;
+
+      const modal = document.getElementById('legendModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLegendModal() {
+      const modal = document.getElementById('legendModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleModalTheme() {
+      const container = document.getElementById('modalContainer');
+      const toggleBtn = document.getElementById('modalThemeToggle');
+      isDarkTempleModal = !isDarkTempleModal;
+
+      if (isDarkTempleModal) {
+        container.classList.remove('parchment-theme');
+        container.classList.add('dark-temple-theme');
+        toggleBtn.textContent = 'Parchment Mode';
+      } else {
+        container.classList.remove('dark-temple-theme');
+        container.classList.add('parchment-theme');
+        toggleBtn.textContent = 'Dark Temple Mode';
+      }
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('legendModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeLegendModal();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLegendModal();
+      }
+    });
+
+    // 7. Mobile Navigation Drawer Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Initialize Page Content on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectYuga(0);
+      renderCards('all');
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
