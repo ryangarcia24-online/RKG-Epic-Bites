@@ -1,246 +1,978 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maya Mythology | RKG Epic Bites</title>
+	
+		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Google Fonts: Cinzel & Cinzel Decorative for carved temple inscriptions, Plus Jakarta Sans for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F0E',
+                        jungle: '#141C1A',
+                        jade: {
+                            DEFAULT: '#10B981',
+                            dark: '#064E3B',
+                            glow: '#34D399'
+                        },
+                        gold: {
+                            DEFAULT: '#D97706',
+                            amber: '#F59E0B',
+                            light: '#FCD34D'
+                        },
+                        terracotta: {
+                            DEFAULT: '#991B1B',
+                            light: '#DC2626'
+                        },
+                        limestone: '#E7E5E4'
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'temple-gradient': 'radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(217, 119, 6, 0.08) 45%, rgba(11, 15, 14, 1) 85%)',
+                        'card-stone': 'linear-gradient(145deg, rgba(20, 28, 26, 0.95) 0%, rgba(11, 15, 14, 0.98) 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Mesoamerican / Maya Carved Stone & Geometric Styling */
+        body {
+            background-color: #0B0F0E;
+            color: #E7E5E4;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
+        /* Subtle Carved Stone Grain Overlay */
+        .stone-texture {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
 
+        /* Mayan Step-Fret (Greca) Repeating SVG Divider */
+        .greca-divider {
+            height: 18px;
+            width: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='18' viewBox='0 0 60 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16H14V4H28V12H20V8H24M30 16H44V4H58V12H50V8H54' stroke='%23D97706' stroke-opacity='0.45' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        /* Jade & Gold Glowing Card Hover */
+        .deity-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(217, 119, 6, 0.22);
+        }
+        .deity-card:hover {
+            transform: translateY(-6px);
+            border-color: #10B981;
+            box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.25), 0 0 15px rgba(217, 119, 6, 0.15);
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        /* Scrollbar Customization */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064E3B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
 
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
+        /* Modal Backdrop Blur */
+        .codex-backdrop {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
 </head>
+<body class="stone-texture selection:bg-jade selection:text-obsidian">
 
+    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Emblem -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-jade-dark to-obsidian border border-gold/50 flex items-center justify-center shadow-lg group-hover:border-jade transition-colors">
+                        <!-- Carved Maya Sun/Step Glyph SVG -->
+                        <svg class="w-7 h-7 text-gold-amber group-hover:text-jade-glow transition-colors" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M18 8L24 14H12L18 8Z" fill="currentColor"/>
+                            <rect x="10" y="16" width="16" height="4" rx="1" fill="currentColor"/>
+                            <rect x="8" y="22" width="20" height="4" rx="1" fill="currentColor"/>
+                            <circle cx="18" cy="18" r="2.5" fill="#0B0F0E"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-limestone block leading-none">
+                            RKG <span class="text-gold-amber">Epic Bites</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-jade font-semibold">Mythos Archive</span>
+                    </div>
+                </a>
 
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
+                <!-- Desktop Pantheon Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#top" class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-gold-amber hover:bg-jungle transition-colors">Home</a>
+                    <a href="#pantheon-hub" onclick="showArchiveNotice('Greek Pantheon')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-gold-amber hover:bg-jungle transition-colors">Greek</a>
+                    <a href="#pantheon-hub" onclick="showArchiveNotice('Norse Pantheon')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-gold-amber hover:bg-jungle transition-colors">Norse</a>
+                    <a href="#pantheon-hub" onclick="showArchiveNotice('Egyptian Pantheon')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-stone-300 hover:text-gold-amber hover:bg-jungle transition-colors">Egyptian</a>
+                    <!-- Active Maya Link -->
+                    <a href="#top" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-serif font-bold text-obsidian bg-gradient-to-r from-jade to-jade-glow shadow-md shadow-jade/20 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-obsidian"></span>
+                        Maya
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                </nav>
+
+                <!-- Sacred Codex / Search Trigger & Mobile Menu Button -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openCodexList()" class="px-3.5 py-2 rounded-xl bg-jungle border border-gold/40 hover:border-jade text-xs sm:text-sm font-serif font-semibold text-gold-light hover:text-jade-glow transition-all flex items-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 text-jade" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span>Sacred Codex</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-jungle border border-gold/30 text-limestone hover:text-jade">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-jungle border-b border-gold/30 px-4 pt-2 pb-5 space-y-1.5">
+            <a href="#top" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-obsidian">Home</a>
+            <a href="#pantheon-hub" onclick="showArchiveNotice('Greek Pantheon')" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-obsidian">Greek Mythology</a>
+            <a href="#pantheon-hub" onclick="showArchiveNotice('Norse Pantheon')" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-obsidian">Norse Mythology</a>
+            <a href="#pantheon-hub" onclick="showArchiveNotice('Egyptian Pantheon')" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-obsidian">Egyptian Mythology</a>
+            <a href="#top" class="block px-4 py-2.5 rounded-lg text-sm font-serif font-bold bg-jade/20 border border-jade text-jade-glow">Maya Mythology (Active)</a>
+        </div>
+    </header>
+
+    <!-- Pantheon Switch Notification Banner (Non-intrusive replacement for alerts) -->
+    <div id="archive-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-jungle border border-gold/60 text-limestone px-5 py-4 rounded-2xl shadow-2xl transition-all">
+        <div class="flex items-start gap-3">
+            <span class="text-gold-amber text-xl">❖</span>
+            <div>
+                <h4 id="toast-title" class="font-serif font-bold text-sm text-gold-light">Archive Navigation</h4>
+                <p id="toast-desc" class="text-xs text-stone-300 mt-1">You are currently viewing the Maya Mythology chapter of the RKG Epic Bites Archive.</p>
+            </div>
+            <button onclick="document.getElementById('archive-toast').classList.add('hidden')" class="text-stone-400 hover:text-white text-sm font-bold ml-2">✕</button>
         </div>
     </div>
-</nav>
 
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="top" class="relative overflow-hidden bg-temple-gradient pt-16 pb-24 sm:pt-24 sm:pb-32 border-b border-gold/20">
+        <!-- Decorative SVG Step-Pyramid Silhouette Backdrop -->
+        <div class="absolute inset-x-0 bottom-0 pointer-events-none opacity-20 flex justify-center">
+            <svg class="w-full max-w-5xl h-auto text-jade-dark" viewBox="0 0 1000 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Temple Summit Sanctuary -->
+                <rect x="430" y="30" width="140" height="45" fill="currentColor" stroke="#D97706" stroke-width="1.5"/>
+                <rect x="475" y="45" width="50" height="30" fill="#0B0F0E"/>
+                <!-- Stepped Pyramid Tiers -->
+                <rect x="370" y="75" width="260" height="35" fill="currentColor" stroke="#10B981" stroke-width="1"/>
+                <rect x="300" y="110" width="400" height="40" fill="currentColor" stroke="#10B981" stroke-width="1"/>
+                <rect x="220" y="150" width="560" height="45" fill="currentColor" stroke="#10B981" stroke-width="1"/>
+                <rect x="130" y="195" width="740" height="55" fill="currentColor" stroke="#10B981" stroke-width="1"/>
+                <rect x="40" y="250" width="920" height="70" fill="currentColor" stroke="#D97706" stroke-width="1"/>
+                <!-- Central Grand Stairway -->
+                <polygon points="465,75 535,75 585,320 415,320" fill="#0B0F0E" fill-opacity="0.7" stroke="#D97706" stroke-width="1.5"/>
+            </svg>
+        </div>
 
-    <!-- Maya Mythology-->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Subtitle Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-jungle/90 border border-gold/40 text-gold-light text-xs sm:text-sm font-serif tracking-[0.2em] uppercase mb-6 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-jade animate-pulse"></span>
+                Mesoamerican Pantheon • The Popol Vuh
+                <span class="w-2 h-2 rounded-full bg-jade animate-pulse"></span>
+            </div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+            <!-- Main Title -->
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-limestone via-stone-200 to-gold-amber drop-shadow-sm mb-6">
+                MAYA MYTHOLOGY
+            </h1>
 
-        <div class="container">
-            <div class="text-center">
+            <!-- Decorative Glyph Divider -->
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold"></span>
+                <svg class="w-7 h-7 text-jade" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
 
+            <!-- Intro Paragraph -->
+            <p class="max-w-3xl mx-auto text-base sm:text-lg lg:text-xl text-stone-300 leading-relaxed mb-10 font-normal">
+                Journey into the sacred cosmology of ancient Mesoamerica. Rooted in the monumental stone cities of the Yucatán and the highland chronicles of the <em class="text-gold-light font-serif not-italic">Popol Vuh</em>, Maya mythology envisions a living universe bound by cyclical time, celestial alignments, and the eternal balance between the <strong class="text-jade-glow font-semibold">Thirteen Heavens</strong>, the <strong class="text-gold-amber font-semibold">Middleworld</strong>, and the subterranean depths of <strong class="text-red-400 font-semibold">Xibalba</strong>.
+            </p>
 
-                <h1 class="display-4 fw-bold">Maya Mythology</h1>
+            <!-- Action CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#deities-section" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-jade-dark via-jade to-jade-dark hover:from-jade hover:to-jade-glow text-obsidian font-serif font-bold tracking-wider uppercase text-sm shadow-lg shadow-jade/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>Explore the Deities</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+                <a href="#cosmology-section" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-jungle/90 hover:bg-jungle border border-gold/50 hover:border-gold-amber text-gold-light font-serif font-bold tracking-wider uppercase text-sm transition-all flex items-center justify-center gap-2">
+                    <span>Read Creation Myth</span>
+                </a>
+            </div>
 
-
-                <p class="lead mt-3">Maya mythology is a vibrant tapestry of cosmic battles, clever twins, and a deep reverence for the natural world. It’s less of a single "book" and more of a collection of oral traditions and codices, with the Popol Vuh (the "Book of the People") being the most vital source.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/arpBFkFHN1k" style="color: cyan; text-decoration: none;">
-                            <img src="images\yellow_corn.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Yellow Corn</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/vgfEQN8xzFs" style="color: cyan; text-decoration: none;">
-                            <img src="images\world_tree.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The World Tree</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/bvApG0-mYUI" style="color: cyan; text-decoration: none;">
-                            <img src="images\xibalba.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Xibalba</p>
-                    </div></a>
-
+            <!-- Quick Cosmological Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl bg-jungle/70 border border-gold/20">
+                    <div class="font-display text-2xl font-bold text-jade-glow">13</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Celestial Heavens</div>
                 </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/PChKB8d8pbs" style="color: cyan; text-decoration: none;">
-                            <img src="images\seven_macaw.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Seven Macaw</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/IWxUOXKf64I" style="color: cyan; text-decoration: none;">
-                            <img src="images\camazotz.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Camazotz</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/mRGzaGvZkxQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\ix_chel.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ix Chel (Lady Rainbow)</p>
-                    </div></a>
-
+                <div class="p-4 rounded-2xl bg-jungle/70 border border-gold/20">
+                    <div class="font-display text-2xl font-bold text-gold-amber">9</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Levels of Xibalba</div>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/7hYmUI5XFOg" style="color: cyan; text-decoration: none;">
-                            <img src="images\chaac.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Chaac (The Rain God)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/77TiqXTdd1I" style="color: cyan; text-decoration: none;">
-                            <img src="images\itzamná.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Itzamná (The Supreme Creator)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/AOj_OzwpJvY" style="color: cyan; text-decoration: none;">
-                            <img src="images\kukulkan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kukulkan (The Feathered Serpent)</p>
-                    </div></a>
-
+                <div class="p-4 rounded-2xl bg-jungle/70 border border-gold/20">
+                    <div class="font-display text-2xl font-bold text-limestone">260</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Tzolk'in Sacred Days</div>
                 </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/_a7wJSQ1tQY" style="color: cyan; text-decoration: none;">
-                            <img src="images\hero_twins.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Hero Twins: Hunahpu and Xbalanque</p>
-                    </div></a>
-
-
-                   
-
-                 </div>   
-
-
+                <div class="p-4 rounded-2xl bg-jungle/70 border border-gold/20">
+                    <div class="font-display text-2xl font-bold text-red-400">4</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Cardinal Bacabs</div>
+                </div>
+            </div>
+        </div>
     </section>
 
-   
+    <div class="greca-divider"></div>
 
- <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+    <!-- ==================== 3. CORE DEITIES / PANTHEON GRID ==================== -->
+    <section id="deities-section" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-jade font-bold">Divine Guardians of the Cosmos</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-limestone mt-2 mb-4">
+                Gods & Deities of the Maya
+            </h2>
+            <p class="text-stone-400 text-sm sm:text-base">
+                Filter by celestial domain or select any deity inscription to examine their sacred symbols, cosmic realms, and mythological chronicles.
+            </p>
+        </div>
 
+        <!-- Interactive Filter Tabs & Search Bar -->
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-12 bg-jungle/80 p-4 rounded-2xl border border-gold/25 reveal">
+            <!-- Domain Filter Buttons -->
+            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2 w-full lg:w-auto">
+                <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-bold tracking-wide bg-jade text-obsidian shadow-md transition-all">
+                    All Deities (8)
+                </button>
+                <button data-filter="sky" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-semibold tracking-wide bg-obsidian/70 text-stone-300 hover:text-gold-amber border border-gold/20 transition-all">
+                    Sky & Creation
+                </button>
+                <button data-filter="nature" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-semibold tracking-wide bg-obsidian/70 text-stone-300 hover:text-gold-amber border border-gold/20 transition-all">
+                    Sun, Moon & Rain
+                </button>
+                <button data-filter="underworld" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-serif font-semibold tracking-wide bg-obsidian/70 text-stone-300 hover:text-gold-amber border border-gold/20 transition-all">
+                    Underworld & Heroes
+                </button>
+            </div>
 
-    <!-- Footer -->
+            <!-- Search Input -->
+            <div class="relative w-full lg:w-80">
+                <input
+                    type="text"
+                    id="deity-search"
+                    placeholder="Search deity, title, or symbol..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border border-gold/30 focus:border-jade focus:outline-none text-sm text-limestone placeholder-stone-500 transition-colors"
+                >
+                <svg class="w-4 h-4 text-gold-amber absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+        <!-- Deities Grid Container (Populated by JavaScript) -->
+        <div id="deities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Cards injected dynamically -->
+        </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+        <!-- Empty State for Search -->
+        <div id="empty-search" class="hidden text-center py-16 bg-jungle/40 rounded-2xl border border-gold/20">
+            <p class="font-serif text-lg text-gold-light">No inscriptions match your search.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-jade text-obsidian font-serif font-bold text-xs uppercase tracking-wider">
+                Reset Pantheon Filter
+            </button>
+        </div>
+    </section>
 
+    <div class="greca-divider"></div>
 
+    <!-- ==================== 4. SACRED COSMOLOGY & CREATION LORE ==================== -->
+    <section id="cosmology-section" class="py-20 sm:py-28 bg-jungle/40 border-y border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-serif uppercase tracking-[0.25em] text-gold-amber font-bold">Structure of the Universe</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-limestone mt-2 mb-4">
+                    The Three Realms & The Popol Vuh
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base">
+                    In Maya cosmology, existence is vertically aligned along the axis of the sacred World Tree, connecting the celestial heavens, the earthly plane, and the underworld.
+                </p>
+            </div>
 
+            <!-- Three Realms Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20 reveal">
+                <!-- Realm 1: Oxlahuntiku -->
+                <div class="p-8 rounded-2xl bg-card-stone border border-jade/30 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-jade/10 rounded-bl-full"></div>
+                    <div class="w-12 h-12 rounded-xl bg-jade-dark/60 border border-jade flex items-center justify-center text-jade-glow font-display font-bold text-xl mb-6">
+                        XIII
+                    </div>
+                    <span class="text-xs font-serif uppercase tracking-widest text-jade">Celestial Plane</span>
+                    <h3 class="font-serif text-2xl font-bold text-limestone mt-1 mb-3">The Thirteen Heavens</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                        Known as <strong class="text-jade-glow">Oxlahuntiku</strong>, the upper realm consists of thirteen layered heavens ruled by thirteen celestial deities. It is the domain of the sun, moon, Venus, stars, and cosmic order, presided over by the supreme sky deity Itzamná.
+                    </p>
+                    <div class="pt-4 border-t border-stone-800 text-xs text-gold-light font-serif">
+                        Sacred Emblem: Two-Headed Celestial Serpent
+                    </div>
+                </div>
 
+                <!-- Realm 2: Kab -->
+                <div class="p-8 rounded-2xl bg-card-stone border border-gold/40 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gold/10 rounded-bl-full"></div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-950/80 border border-gold flex items-center justify-center text-gold-amber font-display font-bold text-xl mb-6">
+                        IV
+                    </div>
+                    <span class="text-xs font-serif uppercase tracking-widest text-gold-amber">Earthly Plane</span>
+                    <h3 class="font-serif text-2xl font-bold text-limestone mt-1 mb-3">The Middleworld (Kab)</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                        Envisioned as a vast quadrilateral resting upon the back of a primordial cosmic crocodile floating in the primordial sea. Four giant deities—the <strong class="text-gold-amber">Bacabs</strong>—stand at the cardinal directions holding up the sky, anchored at the center by the great Ceiba tree.
+                    </p>
+                    <div class="pt-4 border-t border-stone-800 text-xs text-jade-glow font-serif">
+                        Sacred Emblem: Wakah Chan (The World Tree)
+                    </div>
+                </div>
 
+                <!-- Realm 3: Xibalba -->
+                <div class="p-8 rounded-2xl bg-card-stone border border-terracotta/50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-terracotta/15 rounded-bl-full"></div>
+                    <div class="w-12 h-12 rounded-xl bg-red-950/80 border border-terracotta-light flex items-center justify-center text-red-400 font-display font-bold text-xl mb-6">
+                        IX
+                    </div>
+                    <span class="text-xs font-serif uppercase tracking-widest text-red-400">Subterranean Plane</span>
+                    <h3 class="font-serif text-2xl font-bold text-limestone mt-1 mb-3">Xibalba (The Underworld)</h3>
+                    <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                        Translated as the <em>"Place of Fright,"</em> <strong class="text-red-400">Xibalba</strong> comprises nine subterranean levels ruled by the twelve Lords of Death, led by Hun-Came and Vucub-Came. Souls and mythic heroes must pass perilous trials—rivers of blood, razor houses, and jaguar chambers—to attain rebirth.
+                    </p>
+                    <div class="pt-4 border-t border-stone-800 text-xs text-red-300 font-serif">
+                        Sacred Emblem: Owl Messengers & Obsidian Blades
+                    </div>
+                </div>
+            </div>
 
+            <!-- Interactive Creation of Humanity Accordion / Stages (Purely Spiritual & Cosmological) -->
+            <div class="max-w-4xl mx-auto bg-obsidian/90 border border-gold/30 rounded-3xl p-6 sm:p-10 shadow-2xl reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gold/20 mb-8">
+                    <div>
+                        <span class="text-xs font-serif uppercase tracking-[0.2em] text-jade">Chronicles of the Popol Vuh</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-limestone mt-1">
+                            The Three Cycles of Creation
+                        </h3>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-lg bg-jungle border border-gold/30 text-xs font-serif text-gold-light self-start sm:self-center">
+                        Tepeu & Gucumatz
+                    </span>
+                </div>
 
+                <p class="text-sm text-stone-300 leading-relaxed mb-6">
+                    Before dawn first illuminated the earth, the Creator Deities—<strong>Tepeu</strong> (the Maker) and <strong>Gucumatz</strong> (the Feathered Serpent), united with <strong>Huracan</strong> (Heart of Sky)—spoke the mountains and valleys into existence. To honor the cosmos and keep sacred time, they forged humanity across three distinct spiritual ages:
+                </p>
 
+                <!-- Interactive Creation Tabs -->
+                <div class="space-y-4" id="creation-accordion">
+                    <!-- Stage 1 -->
+                    <div class="rounded-2xl border border-gold/25 bg-jungle/60 overflow-hidden">
+                        <button onclick="toggleAccordion(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-jungle transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-obsidian border border-gold/40 flex items-center justify-center font-serif font-bold text-gold-amber text-sm">I</span>
+                                <span class="font-serif font-bold text-base sm:text-lg text-limestone">The First Age: Beings of Earth and Clay</span>
+                            </div>
+                            <span id="acc-icon-1" class="text-gold-amber font-bold text-xl transition-transform">+</span>
+                        </button>
+                        <div id="acc-body-1" class="hidden px-6 pb-5 pt-1 text-sm text-stone-300 leading-relaxed border-t border-gold/10">
+                            The gods first shaped vessels from damp earth and river clay. Though these forms stood upright, they lacked structural strength, wisdom, and awareness. Their speech was incoherent, and when the celestial rains descended, their forms dissolved back into the earth. Seeing they could neither remember their creators nor honor the cycles of the sky, the gods unmade them.
+                        </div>
+                    </div>
 
+                    <!-- Stage 2 -->
+                    <div class="rounded-2xl border border-gold/25 bg-jungle/60 overflow-hidden">
+                        <button onclick="toggleAccordion(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-jungle transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-obsidian border border-gold/40 flex items-center justify-center font-serif font-bold text-gold-amber text-sm">II</span>
+                                <span class="font-serif font-bold text-base sm:text-lg text-limestone">The Second Age: The Carved Wood Effigies</span>
+                            </div>
+                            <span id="acc-icon-2" class="text-gold-amber font-bold text-xl transition-transform">+</span>
+                        </button>
+                        <div id="acc-body-2" class="hidden px-6 pb-5 pt-1 text-sm text-stone-300 leading-relaxed border-t border-gold/10">
+                            Next, the creators carved figures from sacred coral wood and reeds. These beings multiplied and walked across the Middleworld, yet they possessed hollow hearts, dry bloodless limbs, and no memory of Heart of Sky. Because they walked without reverence or spiritual consciousness, Huracan unleashed a great deluge from the heavens to sweep away the age of wood.
+                        </div>
+                    </div>
 
+                    <!-- Stage 3 -->
+                    <div class="rounded-2xl border border-jade/40 bg-jungle/90 overflow-hidden">
+                        <button onclick="toggleAccordion(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-jungle transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-jade text-obsidian flex items-center justify-center font-serif font-bold text-sm">III</span>
+                                <span class="font-serif font-bold text-base sm:text-lg text-jade-glow">The Third Age: The Four Jaguar Ancestors of Dawn</span>
+                            </div>
+                            <span id="acc-icon-3" class="text-jade font-bold text-xl transition-transform">−</span>
+                        </button>
+                        <div id="acc-body-3" class="px-6 pb-5 pt-2 text-sm text-stone-200 leading-relaxed border-t border-jade/20">
+                            At the mountain sanctuary of Paxil, the gods breathed life into the first four enlightened ancestors—<strong>Balam-Quitze</strong>, <strong>Balam-Acab</strong>, <strong>Mahucutah</strong>, and <strong>Iqui-Balam</strong>. Endowed with profound sight that could perceive the farthest corners of the heavens and earth, they immediately gave thanks to their creators. To preserve cosmic humility, Heart of Sky veiled their vision like breath upon a mirror, establishing the enduring lineage of humanity and the first rising of the sun.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ==================== 5. SACRED RELICS, SYMBOLS & COSMIC CYCLES ==================== -->
+    <section id="symbols-section" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <span class="text-xs font-serif uppercase tracking-[0.25em] text-jade font-bold">Iconography & Sacred Time</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-limestone mt-2 mb-4">
+                Sacred Symbols & Cosmic Cycles
+            </h2>
+            <p class="text-stone-400 text-sm sm:text-base">
+                Every Maya temple, stele, and codex encodes sacred geometry uniting astronomy, ritual ballgames, and divine lineage.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+            <!-- Symbol 1 -->
+            <div class="p-6 rounded-2xl bg-jungle border border-gold/25 hover:border-jade transition-all">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-jade/40 flex items-center justify-center text-jade mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m0-18c-3 3-6 4-9 4m9-4c3 3 6 4 9 4m-9 6c-4 0-7 2-8 5m8-5c4 0 7 2 8 5"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-gold-light mb-2">Wakah Chan (World Tree)</h3>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    The cosmic Ceiba tree standing at the axis mundi. Its roots plunge into the waters of Xibalba while its branches pierce the Thirteen Heavens, serving as the conduit for celestial energy.
+                </p>
+            </div>
 
+            <!-- Symbol 2 -->
+            <div class="p-6 rounded-2xl bg-jungle border border-gold/25 hover:border-jade transition-all">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold-amber mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                        <circle cx="12" cy="12" r="4" stroke-width="1.8"/>
+                        <path stroke-linecap="round" stroke-width="1.8" d="M12 3v5m0 8v5M3 12h5m8 0h5"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-gold-light mb-2">The Tzolk'in Calendar</h3>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    The 260-day sacred divinatory cycle interlocking 20 day-glyphs with 13 galactic numbers. Priests used this spiritual wheel to align ceremonies with the movements of Venus and the Sun.
+                </p>
+            </div>
 
+            <!-- Symbol 3 -->
+            <div class="p-6 rounded-2xl bg-jungle border border-gold/25 hover:border-jade transition-all">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-terracotta/50 flex items-center justify-center text-red-400 mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 19h16M6 19V7l4-2v14m8 0V7l-4-2v14"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-gold-light mb-2">Pok-A-Tok Sacred Court</h3>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    More than a contest, the sacred stone ballcourt represented a portal to Xibalba—reenacting the Hero Twins' cosmic victory over the Lords of Death to ensure the sun's daily rebirth.
+                </p>
+            </div>
 
+            <!-- Symbol 4 -->
+            <div class="p-6 rounded-2xl bg-jungle border border-gold/25 hover:border-jade transition-all">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-jade/40 flex items-center justify-center text-jade-glow mb-5">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 14c3-6 7-6 10 0s7 6 6-2M8 9l2-2m4 8l2-2"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-gold-light mb-2">The Vision Serpent</h3>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    A mystical manifestation bridging the physical and spirit realms. Through sacred temple rituals, Maya rulers communed with ancestors emerging from the jaws of the celestial serpent.
+                </p>
+            </div>
+        </div>
+    </section>
 
+    <div class="greca-divider"></div>
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer id="pantheon-hub" class="bg-obsidian pt-16 pb-12 border-t border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-800">
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-jade-dark/60 border border-gold/40 flex items-center justify-center text-gold-amber font-display font-bold">
+                            ❖
+                        </div>
+                        <span class="font-display text-lg font-bold tracking-wider text-limestone">
+                            RKG <span class="text-gold-amber">Epic Bites</span>
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-sm">
+                        An educational mythological archive dedicated to preserving the sacred narratives, cosmologies, and ancient pantheons of world civilizations.
+                    </p>
+                </div>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+                <!-- Pantheon Hub Links (Preserving Multi-Page Structure) -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold uppercase tracking-widest text-gold-light mb-4">World Pantheons</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><a href="#top" class="hover:text-jade-glow transition-colors">Archive Home</a></li>
+                        <li><a href="#pantheon-hub" onclick="showArchiveNotice('Greek Pantheon')" class="hover:text-jade-glow transition-colors">Greek Mythology</a></li>
+                        <li><a href="#pantheon-hub" onclick="showArchiveNotice('Norse Pantheon')" class="hover:text-jade-glow transition-colors">Norse Mythology</a></li>
+                        <li><a href="#pantheon-hub" onclick="showArchiveNotice('Egyptian Pantheon')" class="hover:text-jade-glow transition-colors">Egyptian Mythology</a></li>
+                        <li><a href="#top" class="text-jade font-semibold">Maya Mythology (Current)</a></li>
+                    </ul>
+                </div>
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+                <!-- Maya Chapter Quick Jump -->
+                <div>
+                    <h4 class="font-serif text-sm font-bold uppercase tracking-widest text-gold-light mb-4">Maya Codex Sections</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><a href="#deities-section" class="hover:text-gold-amber transition-colors">Gods & Deities Grid</a></li>
+                        <li><a href="#cosmology-section" class="hover:text-gold-amber transition-colors">The Three Realms</a></li>
+                        <li><a href="#creation-accordion" class="hover:text-gold-amber transition-colors">Popol Vuh Creation Cycles</a></li>
+                        <li><a href="#symbols-section" class="hover:text-gold-amber transition-colors">Sacred Symbols & Calendar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <p>© 2026 RKG Epic Bites • Maya Mythology Sacred Archive. All cosmological lore preserved.</p>
+                <p class="font-serif text-gold/70 tracking-widest uppercase">In Lak'ech Ala K'in</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SACRED CODEX DEITY DETAIL MODAL ==================== -->
+    <div id="codex-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 codex-backdrop">
+        <div class="relative w-full max-w-2xl bg-jungle border-2 border-gold/50 rounded-3xl shadow-2xl overflow-hidden animate-[fadeIn_0.25s_ease-out]">
+            <!-- Modal Top Carved Banner -->
+            <div class="bg-gradient-to-r from-jade-dark/80 via-obsidian to-amber-950/60 px-6 py-5 border-b border-gold/30 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modal-glyph" class="text-2xl text-gold-amber">❖</span>
+                    <div>
+                        <span id="modal-domain-badge" class="text-[11px] font-serif uppercase tracking-[0.2em] text-jade-glow font-bold block">Domain</span>
+                        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-limestone">Deity Name</h3>
+                    </div>
+                </div>
+                <button onclick="closeCodexModal()" aria-label="Close Modal" class="w-10 h-10 rounded-xl bg-obsidian/80 border border-gold/30 hover:border-jade text-stone-300 hover:text-white flex items-center justify-center transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-6">
+                <!-- Subtitle / Epithet -->
+                <p id="modal-epithet" class="font-serif italic text-gold-light text-base border-l-2 border-jade pl-4">
+                    Epithet
+                </p>
+
+                <!-- Lore Narrative -->
+                <div>
+                    <h4 class="text-xs font-serif uppercase tracking-widest text-stone-400 mb-2">Mythological Chronicle</h4>
+                    <p id="modal-lore" class="text-sm sm:text-base text-stone-200 leading-relaxed">
+                        Lore description goes here.
+                    </p>
+                </div>
+
+                <!-- Attributes Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-gold/20">
+                        <span class="text-[11px] font-serif uppercase tracking-widest text-jade block mb-1">Sacred Symbols</span>
+                        <p id="modal-symbols" class="text-sm text-limestone font-medium">Symbols</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-gold/20">
+                        <span class="text-[11px] font-serif uppercase tracking-widest text-gold-amber block mb-1">Cosmic Realm</span>
+                        <p id="modal-realm" class="text-sm text-limestone font-medium">Realm</p>
+                    </div>
+                </div>
+
+                <!-- Famous Myth Highlight -->
+                <div class="p-4 rounded-2xl bg-jade-dark/20 border border-jade/30">
+                    <span class="text-[11px] font-serif uppercase tracking-widest text-jade-glow block mb-1">Notable Mythic Deed</span>
+                    <p id="modal-myth" class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                        Mythic deed details.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-obsidian border-t border-gold/20 flex justify-between items-center">
+                <span class="text-xs font-serif text-stone-500">Popol Vuh & Codex Dresden Archive</span>
+                <button onclick="closeCodexModal()" class="px-5 py-2 rounded-xl bg-jade text-obsidian font-serif font-bold text-xs uppercase tracking-wider hover:bg-jade-glow transition-colors">
+                    Close Inscription
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Complete Pure-Mythology Dataset of Maya Deities (Zero Culinary/Food References)
+        const mayaDeities = [
+            {
+                id: 'itzamna',
+                name: 'Itzamná',
+                epithet: 'Supreme Creator Deity, Lord of the Heavens, Day & Night',
+                category: 'sky',
+                categoryLabel: 'Sky & Creation',
+                glyph: '☀',
+                accent: 'jade',
+                shortDesc: 'Ruler of the Thirteen Heavens, primordial creator god, and divine patron of hieroglyphic writing, astronomy, and the sacred calendar.',
+                lore: 'Venerated as the supreme ruler of the celestial realm, Itzamná embodies the cosmic duality of day and night, sky and earth. According to ancient Yucatec tradition, he bestowed upon humanity the sacred arts of hieroglyphic writing, calendrical astronomy, and temple ritual, guiding civilization into harmony with cosmic cycles.',
+                symbols: 'Two-Headed Celestial Serpent, Priestly Headdress, Star Glyphs',
+                realm: 'Oxlahuntiku (The Thirteen Heavens)',
+                myth: 'Presiding from the highest celestial throne, Itzamná regulated the rhythmic alternation of light and darkness and forged the spiritual bond between human priests and the stars.'
+            },
+            {
+                id: 'kukulkan',
+                name: 'Kukulkan',
+                epithet: 'The Feathered Serpent, Sovereign of Wind, Rain & Renewal',
+                category: 'sky',
+                categoryLabel: 'Sky & Creation',
+                glyph: '🐉',
+                accent: 'gold',
+                shortDesc: 'The majestic plumed serpent deity uniting earth and sky, bringer of sacred winds, divine law, and cosmic resurrection.',
+                lore: 'Known as Gucumatz in the K’iche’ Popol Vuh and Kukulkan across the Yucatán, the Feathered Serpent is a primary creator god who emerged from the primordial waters to shape the world alongside Tepeu and Huracan. At the equinoxes, his serpentine shadow descends the grand pyramid of Chichén Itzá, symbolizing the union of heaven and earth.',
+                symbols: 'Quetzal Plumes, Coiled Serpent, Equinox Shadow, Wind Conch',
+                realm: 'Sky & Middleworld Horizon',
+                myth: 'Together with Tepeu, Kukulkan meditated in the primordial stillness before creation, speaking the mountains, forests, and oceans into existence.'
+            },
+            {
+                id: 'chaac',
+                name: 'Chaac',
+                epithet: 'Lord of Rain, Thunder & Lightning',
+                category: 'nature',
+                categoryLabel: 'Sun, Moon & Rain',
+                glyph: '⚡',
+                accent: 'jade',
+                shortDesc: 'Wielder of the jade lightning axe who strikes the clouds to summon thunder, life-giving storms, and sacred waters.',
+                lore: 'Depicted with distinctive reptilian scales, curved fangs, and a protruding snout, Chaac is one of the most widely revered deities across Maya temple architecture. Divided into four cardinal aspects corresponding to the four directions, he inhabits deep limestone caves and cenotes—the sacred portals connecting earth to the underworld waters.',
+                symbols: 'Jade Lightning Axe, Serpent Torch, Cenote Waters',
+                realm: 'Sky Clouds & Sacred Cenotes',
+                myth: 'Using his blazing lightning axe, Chaac split open the primordial cosmic stone to release the life-sustaining waters that awakened the sleeping earth.'
+            },
+            {
+                id: 'kinich-ahau',
+                name: 'Kinich Ahau',
+                epithet: 'The Sun-Faced Lord, Radiant Ruler of Daylight',
+                category: 'nature',
+                categoryLabel: 'Sun, Moon & Rain',
+                glyph: '🔆',
+                accent: 'gold',
+                shortDesc: 'Fierce solar deity who blazes across the heavens by day and transforms into the Jaguar God of the Underworld by night.',
+                lore: 'Kinich Ahau is recognized by his large square eyes, filed incisors, and the sacred Kin (sun) glyph inscribed upon his brow. As the patron of royal dynasties, he represents solar authority, light, and eternal vigilance. Each dusk, as he sinks below the western horizon, he sheds his radiant form to walk the dark paths of Xibalba as the Night Jaguar.',
+                symbols: 'Four-Petaled Sun Glyph, Solar Shield, Nocturnal Jaguar',
+                realm: 'Celestial Zenith (Day) & Xibalba (Night)',
+                myth: 'Every twenty-four hours, Kinich Ahau endures a perilous nocturnal voyage through the nine levels of Xibalba, conquering the shadows to rise reborn at dawn.'
+            },
+            {
+                id: 'ixchel',
+                name: 'Ixchel',
+                epithet: 'Goddess of the Moon, Medicine, Weaving & Cosmic Tides',
+                category: 'nature',
+                categoryLabel: 'Sun, Moon & Rain',
+                glyph: '🌙',
+                accent: 'jade',
+                shortDesc: 'Luminous lunar goddess governing sacred cycles of time, healing arts, celestial weaving, and the waters of life.',
+                lore: 'Often depicted seated within a crescent moon or crowned with a knotted serpent headdress, Ixchel embodies the ever-changing phases of the lunar cycle—appearing both as a radiant maiden of the waxing moon and a wise grandmother deity of the waning sky. She is the celestial patroness of healers, midwives, and sacred loom weavers.',
+                symbols: 'Crescent Moon, Serpent Headdress, Sacred Loom, Water Vessel',
+                realm: 'The Lunar Heavens',
+                myth: 'At the dawn of each cycle, Ixchel overturns her celestial water vessel across the heavens, sending purifying rains to renew the Middleworld.'
+            },
+            {
+                id: 'ah-puch',
+                name: 'Ah Puch',
+                epithet: 'Sovereign of Xibalba, Lord of Death & Darkness',
+                category: 'underworld',
+                categoryLabel: 'Underworld & Heroes',
+                glyph: '💀',
+                accent: 'terracotta',
+                shortDesc: 'Skeletal ruler of the lowest level of Xibalba, adorned with owl feathers and death bells, presiding over the realm of departed souls.',
+                lore: 'Also known as Kisin or Hun-Came, Ah Puch rules Metnal, the ninth and deepest cavern of Xibalba. Portrayed with exposed ribs, a skeletal visage, and a collar of eyeless sockets, he stands in eternal cosmic opposition to Itzamná—representing the necessary cycle of decay that precedes spiritual renewal.',
+                symbols: 'Skeletal Mask, Screech Owl, Dismembered Bells, Obsidian Knife',
+                realm: 'Metnal (Ninth Level of Xibalba)',
+                myth: 'Ah Puch commanded the Owl Messengers of Xibalba to summon mortal heroes to the subterranean ballcourt, only to be outwitted by the Hero Twins.'
+            },
+            {
+                id: 'hero-twins',
+                name: 'Hunahpu & Xbalanque',
+                epithet: 'The Twin Champions of the Popol Vuh',
+                category: 'underworld',
+                categoryLabel: 'Underworld & Heroes',
+                glyph: '♊',
+                accent: 'gold',
+                shortDesc: 'The legendary twin demigods who defeated the Lords of Death in the sacred ballgame and ascended to become the Sun and Moon.',
+                lore: 'Born of the maiden Xquic and the spirit of Hun-Hunahpu, the Hero Twins are the central protagonists of the Popol Vuh. Armed with blowguns, cunning wisdom, and mastery of the sacred ballgame, they avenged their father’s defeat by enduring every lethal trap in Xibalba—from the House of Bats to the House of Jaguars.',
+                symbols: 'Sacred Rubber Ball, Blowguns, Twin Headbands, Sun & Moon',
+                realm: 'Middleworld, Xibalba & Celestial Sky',
+                myth: 'After triumphing over Hun-Came and Vucub-Came through a daring ritual of self-sacrifice and resurrection, the twins ascended into the sky as the Sun and the Full Moon.'
+            },
+            {
+                id: 'huracan',
+                name: 'Huracan',
+                epithet: 'Heart of Sky, Sovereign of Wind, Storm & Primordial Fire',
+                category: 'sky',
+                categoryLabel: 'Sky & Creation',
+                glyph: '🌪',
+                accent: 'terracotta',
+                shortDesc: 'The one-legged storm deity whose breath stirred the primordial sea and ignited the first spark of cosmic creation.',
+                lore: 'Known in the Popol Vuh as U K’ux Kaj ("Heart of Sky"), Huracan manifests as a triadic force of lightning: Caculha Huracan (Lightning Bolt), Chipi-Caculha (Little Lightning), and Raxa-Caculha (Green Lightning). His name is the linguistic root of the modern word "hurricane," reflecting his dominion over tempestuous winds and cosmic upheaval.',
+                symbols: 'Swirling Tempest, One-Legged Serpent, Triadic Lightning',
+                realm: 'Heart of Sky (Upper Celestial Void)',
+                myth: 'When the wooden beings of the Second Age forgot their creators, Huracan unleashed a torrential black rain and devastating tempest to reshape the world.'
+            }
+        ];
+
+        // Render Deity Cards
+        function renderDeities(filter = 'all', query = '') {
+            const grid = document.getElementById('deities-grid');
+            const emptyState = document.getElementById('empty-search');
+            grid.innerHTML = '';
+
+            const normalizedQuery = query.trim().toLowerCase();
+
+            const filtered = mayaDeities.filter(deity => {
+                const matchesCategory = filter === 'all' || deity.category === filter;
+                const matchesQuery =
+                    deity.name.toLowerCase().includes(normalizedQuery) ||
+                    deity.epithet.toLowerCase().includes(normalizedQuery) ||
+                    deity.symbols.toLowerCase().includes(normalizedQuery) ||
+                    deity.shortDesc.toLowerCase().includes(normalizedQuery);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(deity => {
+                const badgeColor =
+                    deity.accent === 'jade'
+                        ? 'text-jade-glow bg-jade-dark/40 border-jade/40'
+                        : deity.accent === 'terracotta'
+                        ? 'text-red-300 bg-red-950/60 border-terracotta/50'
+                        : 'text-gold-light bg-amber-950/60 border-gold/40';
+
+                const card = document.createElement('article');
+                card.className = 'deity-card bg-card-stone rounded-2xl p-6 flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => openCodexModal(deity.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3 py-1 rounded-lg text-[11px] font-serif uppercase tracking-wider border ${badgeColor}">
+                                ${deity.categoryLabel}
+                            </span>
+                            <span class="w-10 h-10 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:border-jade transition-all">
+                                ${deity.glyph}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-limestone group-hover:text-jade-glow transition-colors mb-1.5">
+                            ${deity.name}
+                        </h3>
+                        <p class="text-xs font-serif text-gold-amber mb-4 line-clamp-1">
+                            ${deity.epithet}
+                        </p>
+                        <p class="text-sm text-stone-300 leading-relaxed mb-6">
+                            ${deity.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-stone-800/90 flex items-center justify-between">
+                        <span class="text-[11px] text-stone-400 truncate max-w-[165px]">
+                            ${deity.symbols.split(',')[0]}
+                        </span>
+                        <span class="text-xs font-serif font-bold text-gold-light group-hover:text-jade-glow flex items-center gap-1 transition-colors">
+                            Read Lore
+                            <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Tab Click Handlers
+        let currentFilter = 'all';
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-jade', 'text-obsidian', 'shadow-md', 'font-bold');
+                    b.classList.add('bg-obsidian/70', 'text-stone-300', 'border', 'border-gold/20');
                 });
-            </script>
+                btn.classList.remove('bg-obsidian/70', 'text-stone-300', 'border', 'border-gold/20');
+                btn.classList.add('bg-jade', 'text-obsidian', 'shadow-md', 'font-bold');
+
+                currentFilter = btn.getAttribute('data-filter');
+                const searchVal = document.getElementById('deity-search').value;
+                renderDeities(currentFilter, searchVal);
+            });
+        });
+
+        // Search Input Handler
+        document.getElementById('deity-search').addEventListener('input', (e) => {
+            renderDeities(currentFilter, e.target.value);
+        });
+
+        function resetFilters() {
+            currentFilter = 'all';
+            document.getElementById('deity-search').value = '';
+            document.querySelector('[data-filter="all"]').click();
+        }
+
+        // Sacred Codex Modal Functions
+        function openCodexModal(deityId) {
+            const deity = mayaDeities.find(d => d.id === deityId);
+            if (!deity) return;
+
+            document.getElementById('modal-glyph').textContent = deity.glyph;
+            document.getElementById('modal-domain-badge').textContent = deity.categoryLabel;
+            document.getElementById('modal-title').textContent = deity.name;
+            document.getElementById('modal-epithet').textContent = deity.epithet;
+            document.getElementById('modal-lore').textContent = deity.lore;
+            document.getElementById('modal-symbols').textContent = deity.symbols;
+            document.getElementById('modal-realm').textContent = deity.realm;
+            document.getElementById('modal-myth').textContent = deity.myth;
+
+            const modal = document.getElementById('codex-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openCodexList() {
+            // Opens the supreme deity inscription by default as an entry into the Sacred Codex
+            openCodexModal('itzamna');
+        }
+
+        function closeCodexModal() {
+            const modal = document.getElementById('codex-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click or Escape key
+        document.getElementById('codex-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'codex-modal') closeCodexModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCodexModal();
+        });
+
+        // Creation of Humanity Accordion Toggle
+        function toggleAccordion(index) {
+            for (let i = 1; i <= 3; i++) {
+                const body = document.getElementById(`acc-body-${i}`);
+                const icon = document.getElementById(`acc-icon-${i}`);
+                if (i === index) {
+                    const isHidden = body.classList.contains('hidden');
+                    body.classList.toggle('hidden');
+                    icon.textContent = isHidden ? '−' : '+';
+                } else {
+                    body.classList.add('hidden');
+                    icon.textContent = '+';
+                }
+            }
+        }
+
+        // Mobile Navigation Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Archive Notice Banner for Sibling Pantheon Links
+        function showArchiveNotice(pantheonName) {
+            const toast = document.getElementById('archive-toast');
+            document.getElementById('toast-title').textContent = `${pantheonName} Archive`;
+            document.getElementById('toast-desc').textContent = `This single-page showcase presents the complete Maya Mythology chapter of the RKG Epic Bites hub.`;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+
+        // Scroll Reveal Observer
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            renderDeities();
+            initScrollReveal();
+        };
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-

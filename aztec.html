@@ -1,252 +1,1127 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Epic Bites — Sacred Mythology of the Aztec Empire</title>
+  
+  		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+  
+  <!-- Google Fonts: Monumental Display Serif (Cinzel & Marcellus) + Readable Body (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0E12',
+            basalt: '#161920',
+            basaltLight: '#1E222B',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#EED27B',
+              dark: '#9E7E1E',
+            },
+            jade: {
+              DEFAULT: '#1E847F',
+              light: '#2EB5AE',
+              dark: '#135754',
+            },
+            crimson: {
+              DEFAULT: '#9B2226',
+              light: '#C93439',
+              dark: '#691417',
+            },
+            parchment: '#E8DFCA',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            subheading: ['Marcellus', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'obsidian-radial': 'radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.12) 0%, rgba(30, 132, 127, 0.06) 40%, rgba(13, 14, 18, 1) 85%)',
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
+    /* Custom Aztec Architectural & Codex Styling */
+    body {
+      background-color: #0D0E12;
+      color: #E5E7EB;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
 
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0E12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2F3A;
+      border-radius: 4px;
+      border: 1px solid #D4AF3740;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+    /* Step-Fret (Xicalcoliuhqui) Border Pattern */
+    .aztec-fret-border {
+      height: 14px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='14' viewBox='0 0 48 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 13H12V3H22V9H16V6H19M24 13H36V3H46V9H40V6H43' stroke='%23D4AF37' stroke-opacity='0.45' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    /* Slow Sacred Sun Stone Rotation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-sun-slow {
+      animation: spinSlow 140s linear infinite;
+    }
+    .animate-sun-reverse {
+      animation: spinReverseSlow 95s linear infinite;
+    }
 
+    /* Carved Obsidian Card Elevation & Border Glow */
+    .codex-card {
+      background: linear-gradient(165deg, #191D26 0%, #12141A 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .codex-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 18px 38px -12px rgba(212, 175, 55, 0.16);
+    }
 
+    /* Step-Pyramid Tier Visual Styling */
+    .pyramid-tier {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .pyramid-tier:hover {
+      border-color: #D4AF37;
+      background-color: #1C2029;
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
 
-
-<body>
-
-
-
-          <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-gold/25">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between" aria-label="Primary Navigation">
+      
+      <!-- Brand Emblem -->
+      <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-lg bg-basalt border border-gold/50 flex items-center justify-center shadow-inner group-hover:border-gold transition-colors">
+          <!-- Custom Mini Ollin / Sun Glyph SVG -->
+          <svg class="w-6 h-6 text-gold" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="16" cy="16" r="12" />
+            <circle cx="16" cy="16" r="5" />
+            <path d="M16 1V6M16 26V31M1 16H6M26 16H31M5.5 5.5L9.5 9.5M22.5 22.5L26.5 26.5M26.5 5.5L22.5 9.5M9.5 22.5L5.5 26.5" />
+          </svg>
         </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-widest text-gold block leading-none">RKG Epic Bites</span>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-jade-light font-medium block mt-1">Aztec Sacred Archive</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#pantheon" class="hover:text-gold transition-colors py-1">Pantheon</a>
+        <a href="#five-suns" class="hover:text-gold transition-colors py-1">The Five Suns</a>
+        <a href="#cosmos" class="hover:text-gold transition-colors py-1">Three Realms</a>
+        <a href="#tonalpohualli" class="hover:text-gold transition-colors py-1">Sacred Calendar</a>
+        <button id="openGlossaryBtn" type="button" class="px-4 py-2 rounded-lg bg-basalt border border-jade/50 text-jade-light hover:bg-jade hover:text-white transition-all text-xs uppercase tracking-wider font-semibold">
+          Nahuatl Lexicon
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg bg-basalt border border-gold/30 text-gold hover:bg-basaltLight focus:outline-none" aria-label="Toggle Menu">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-basalt border-b border-gold/25 px-4 pt-2 pb-5 space-y-2">
+      <a href="#pantheon" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-gold font-medium">The Pantheon (Deities)</a>
+      <a href="#five-suns" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-gold font-medium">The Five Suns (Creation)</a>
+      <a href="#cosmos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-gold font-medium">Three Realms of the Cosmos</a>
+      <a href="#tonalpohualli" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-obsidian hover:text-gold font-medium">Tonalpohualli Day Signs</a>
+      <button id="mobileGlossaryBtn" type="button" class="w-full text-left px-3 py-2.5 rounded-lg bg-jade/20 border border-jade/40 text-jade-light font-semibold">
+        Open Nahuatl Mythic Lexicon
+      </button>
     </div>
-</nav>
+  </header>
 
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (MONUMENTAL SUN STONE & TEMPLO MAYOR INSPIRATION)     -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative overflow-hidden bg-obsidian-radial pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-gold/20">
+    
+    <!-- Radial Aztec Sun Stone SVG Watermark Background -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+      <svg class="w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] text-gold animate-sun-slow" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="192" stroke-width="1.2" stroke-dasharray="6 4" />
+        <circle cx="200" cy="200" r="175" stroke-width="2" />
+        <circle cx="200" cy="200" r="145" stroke-width="1.2" />
+        <circle cx="200" cy="200" r="110" stroke-width="1.8" />
+        <circle cx="200" cy="200" r="68" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="34" stroke-width="2" />
+        <!-- 8 Cardinal & Intercardinal Sun Rays -->
+        <polygon points="200,8 212,48 188,48" stroke-width="1.2" fill="rgba(212,175,55,0.08)" />
+        <polygon points="200,392 212,352 188,352" stroke-width="1.2" fill="rgba(212,175,55,0.08)" />
+        <polygon points="8,200 48,188 48,212" stroke-width="1.2" fill="rgba(212,175,55,0.08)" />
+        <polygon points="392,200 352,188 352,212" stroke-width="1.2" fill="rgba(212,175,55,0.08)" />
+        <polygon points="64,64 100,82 82,100" stroke-width="1.2" />
+        <polygon points="336,64 318,100 300,82" stroke-width="1.2" />
+        <polygon points="64,336 82,300 100,318" stroke-width="1.2" />
+        <polygon points="336,336 300,318 318,300" stroke-width="1.2" />
+        <!-- Nahui Ollin Central Cross -->
+        <rect x="148" y="148" width="44" height="44" rx="4" transform="rotate(-15 170 170)" stroke-width="1.2" />
+        <rect x="208" y="148" width="44" height="44" rx="4" transform="rotate(15 230 170)" stroke-width="1.2" />
+        <rect x="148" y="208" width="44" height="44" rx="4" transform="rotate(15 170 230)" stroke-width="1.2" />
+        <rect x="208" y="208" width="44" height="44" rx="4" transform="rotate(-15 230 230)" stroke-width="1.2" />
+      </svg>
+    </div>
 
-    <!-- Aztec Mythology-->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Era / Region Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-basalt/90 border border-gold/40 text-gold text-xs uppercase tracking-[0.22em] font-semibold mb-7 shadow-md">
+        <span class="w-2 h-2 rounded-full bg-crimson-light animate-pulse"></span>
+        <span>Valley of Anáhuac • Era of Nahui Ollin</span>
+      </div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+      <!-- Main Monumental Title -->
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+        Mythology of the <br class="hidden sm:inline" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-amber-500">
+          Fifth Sun &amp; Tenochtitlan
+        </span>
+      </h1>
 
-        <div class="container">
-            <div class="text-center">
+      <!-- Subtitle / Introduction -->
+      <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-300 leading-relaxed mb-10 font-normal">
+        Journey into the sacred codices of the Mexica civilization. Explore the primordial duality of <strong class="text-gold-light font-semibold">Ometeotl</strong>, the cosmic cycles of creation and destruction, the fierce deities of the <strong class="text-jade-light font-semibold">Templo Mayor</strong>, and the twenty sacred day signs of the <em class="text-gray-200">Tonalpohualli</em>.
+      </p>
 
+      <!-- Hero Call-to-Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pantheon" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-gold/20 hover:brightness-110 transition-all">
+          Explore the Pantheon
+        </a>
+        <a href="#five-suns" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-basalt/90 border border-gold/40 text-gold-light font-display font-semibold text-sm uppercase tracking-wider hover:bg-basaltLight hover:border-gold transition-all">
+          Chronicle of the Five Suns
+        </a>
+      </div>
 
-                <h1 class="display-4 fw-bold">Aztec Mythology</h1>
+      <!-- Key Mythological Pillars Summary Bar -->
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="bg-basalt/80 backdrop-blur-sm border border-gold/20 rounded-xl p-4">
+          <div class="font-display text-2xl font-bold text-gold">5 Suns</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Cosmic World Ages</div>
+        </div>
+        <div class="bg-basalt/80 backdrop-blur-sm border border-jade/25 rounded-xl p-4">
+          <div class="font-display text-2xl font-bold text-jade-light">13 Heavens</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Celestial Ilhuicac</div>
+        </div>
+        <div class="bg-basalt/80 backdrop-blur-sm border border-crimson/35 rounded-xl p-4">
+          <div class="font-display text-2xl font-bold text-crimson-light">9 Levels</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Underworld of Mictlan</div>
+        </div>
+        <div class="bg-basalt/80 backdrop-blur-sm border border-gold/20 rounded-xl p-4">
+          <div class="font-display text-2xl font-bold text-gold-light">260 Days</div>
+          <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Sacred Tonalpohualli</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Step-Fret Architectural Divider -->
+  <div class="aztec-fret-border opacity-70" aria-hidden="true"></div>
 
-                <p class="lead mt-3">The Aztec pantheon is a vibrant, often intense collection of deities who demanded as much as they gave. Their mythology is centered on the concept of Teotl—a sacred energy that permeates everything—and the constant struggle to keep the sun moving through the sky.</p>
+  <!-- ===================================================================== -->
+  <!-- 3. THE PANTHEON (DEITY SHOWCASE GRID + DOMAIN FILTER + CODEX MODAL)   -->
+  <!-- ===================================================================== -->
+  <section id="pantheon" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs uppercase tracking-[0.25em] text-jade-light font-semibold">Teotl • Sacred Forces of Nature &amp; Cosmos</span>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 mb-4">
+        The Aztec Pantheon
+      </h2>
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+        In Mexica theology, deities (<em class="text-gray-300">Teteoh</em>) embody the dynamic dualities of the universe—creation and destruction, light and obsidian shadow, rain and solar fire. Filter by cosmic aspect or inspect any codex entry.
+      </p>
+    </div>
 
-                
+    <!-- Domain Filter Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="tablist" aria-label="Filter Deities by Cosmic Domain">
+      <button type="button" data-filter="all" class="deity-filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-gold text-obsidian border border-gold transition-all">
+        All Deities (8)
+      </button>
+      <button type="button" data-filter="creation" class="deity-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basalt text-gray-300 border border-gold/25 hover:border-gold/60 transition-all">
+        Creation &amp; Sky
+      </button>
+      <button type="button" data-filter="war" class="deity-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basalt text-gray-300 border border-gold/25 hover:border-gold/60 transition-all">
+        Sun &amp; War
+      </button>
+      <button type="button" data-filter="water" class="deity-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basalt text-gray-300 border border-gold/25 hover:border-gold/60 transition-all">
+        Storm &amp; Waters
+      </button>
+      <button type="button" data-filter="underworld" class="deity-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basalt text-gray-300 border border-gold/25 hover:border-gold/60 transition-all">
+        Earth &amp; Mictlan
+      </button>
+    </div>
 
+    <!-- Deity Cards Grid -->
+    <div id="pantheonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated dynamically via clean JavaScript data array -->
+    </div>
+  </section>
 
-                <div class="row">
+  <!-- Step-Fret Architectural Divider -->
+  <div class="aztec-fret-border opacity-70" aria-hidden="true"></div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/tVYczOWKcnk" style="color: cyan; text-decoration: none;">
-                            <img src="images\creationofhumans.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Creation of Humans</p>
-                    </div></a>
+  <!-- ===================================================================== -->
+  <!-- 4. THE FIVE SUNS (COSMOLOGY & CREATION TIMELINE)                      -->
+  <!-- ===================================================================== -->
+  <section id="five-suns" class="py-20 sm:py-24 bg-basalt/55 border-y border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Leyenda de los Soles • Cosmic Cyclicality</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 mb-4">
+          The Legend of the Five Suns
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+          According to Aztec cosmology, the universe has undergone four previous creations and cataclysms, each governed by a presiding deity and destroyed by an elemental force before the birth of our current Fifth Sun at Teotihuacan.
+        </p>
+      </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/kk-7nL67lCU" style="color: cyan; text-decoration: none;">
-                            <img src="images\foundingoftenochtitlan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Founding of Tenochtitlan</p>
-                    </div></a>
+      <!-- Interactive Sun Selector Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8" id="sunTabsContainer">
+        <!-- Populated by JS -->
+      </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WViv0dRLoFM" style="color: cyan; text-decoration: none;">
-                            <img src="images\five_suns.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Five Suns</p>
-                    </div></a>
+      <!-- Active Sun Detailed Chronicle Panel -->
+      <div id="sunDetailPanel" class="codex-card rounded-2xl p-6 sm:p-10 border border-gold/40">
+        <!-- Populated by JS -->
+      </div>
 
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. THE THREE REALMS OF THE COSMOS (VERTICAL ARCHITECTURE)             -->
+  <!-- ===================================================================== -->
+  <section id="cosmos" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs uppercase tracking-[0.25em] text-jade-light font-semibold">Cemanahuac • Sacred Geography</span>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 mb-4">
+        The Three Realms of the Cosmos
+      </h2>
+      <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+        The Aztec cosmos was structured both horizontally into four cardinal quadrants radiating from Tenochtitlan and vertically across twenty-two metaphysical planes connecting the highest heaven to the deepest abyss.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+      
+      <!-- Realm 1: 13 Heavens (Ilhuicac) -->
+      <article class="codex-card rounded-2xl p-7 flex flex-col justify-between border-t-4 border-t-gold">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-md bg-gold/15 border border-gold/35 text-gold text-xs font-bold uppercase tracking-wider">Upper Realm</span>
+            <span class="font-display text-sm text-gold-light font-semibold">13 Celestial Tiers</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Ilhuicac — The Thirteen Heavens</h3>
+          <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Domain of Stars, Sun &amp; Primordial Duality</p>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">
+            Ascending above the clouds, the thirteen celestial layers house the Moon (<em class="text-gray-200">Metztli</em>), the path of the Sun (<em class="text-gray-200">Tonatiuh</em>), the stars (<em class="text-gray-200">Citlalmina</em>), comets, and the cosmic storms. At the summit lies <strong class="text-gold-light">Omeyocan</strong> ("Place of Duality"), where Ometecuhtli and Omecihuatl generate all life force.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-gold/15 space-y-2 text-xs text-gray-300">
+          <div class="flex justify-between"><span class="text-gray-400">13th Heaven:</span> <span class="text-gold-light font-medium">Omeyocan (Seat of Ometeotl)</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">6th–8th Heavens:</span> <span class="text-gray-200">Realms of Obsidian &amp; Storms</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">1st Heaven:</span> <span class="text-gray-200">Ilhuicatl-Meztli (Moon &amp; Clouds)</span></div>
+        </div>
+      </article>
+
+      <!-- Realm 2: Earthly Plane (Tlalticpac) -->
+      <article class="codex-card rounded-2xl p-7 flex flex-col justify-between border-t-4 border-t-jade">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-md bg-jade/20 border border-jade/45 text-jade-light text-xs font-bold uppercase tracking-wider">Middle Realm</span>
+            <span class="font-display text-sm text-jade-light font-semibold">4 Cardinal Directions</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Tlalticpac — The Earthly Realm</h3>
+          <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Cemanahuac • "The Land Surrounded by Water"</p>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">
+            Formed from the body of the primordial earth monster <strong class="text-jade-light">Cipactli</strong>, Tlalticpac is a sacred disk surrounded by celestial waters (<em class="text-gray-200">Ilhuicaatl</em>). At its exact center stands the <strong class="text-white">Templo Mayor</strong> of Tenochtitlan—the axis mundi where all cosmic planes intersect.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-jade/20 grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2 rounded bg-obsidian/70 border border-crimson/30">
+            <span class="text-crimson-light font-bold block">East (Tlapcopa)</span>
+            <span class="text-gray-400">Red • Light &amp; Rebirth</span>
+          </div>
+          <div class="p-2 rounded bg-obsidian/70 border border-gray-600/40">
+            <span class="text-gray-200 font-bold block">North (Mictlampa)</span>
+            <span class="text-gray-400">Black • Obsidian &amp; Night</span>
+          </div>
+          <div class="p-2 rounded bg-obsidian/70 border border-gold/30">
+            <span class="text-gold-light font-bold block">West (Cihuatlampa)</span>
+            <span class="text-gray-400">White • Setting Sun</span>
+          </div>
+          <div class="p-2 rounded bg-obsidian/70 border border-jade/30">
+            <span class="text-jade-light font-bold block">South (Huitztlampa)</span>
+            <span class="text-gray-400">Blue • Huitzilopochtli</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Realm 3: 9 Levels of Mictlan -->
+      <article class="codex-card rounded-2xl p-7 flex flex-col justify-between border-t-4 border-t-crimson">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="px-3 py-1 rounded-md bg-crimson/20 border border-crimson/45 text-crimson-light text-xs font-bold uppercase tracking-wider">Lower Realm</span>
+            <span class="font-display text-sm text-crimson-light font-semibold">9 Underworld Trials</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">Mictlan — The Nine Underworlds</h3>
+          <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Domain of Mictlantecuhtli &amp; Mictecacihuatl</p>
+          <p class="text-gray-300 text-sm leading-relaxed mb-6">
+            Souls who died of natural causes embarked on a perilous four-year journey downward through nine subterranean trials—crossing rushing rivers with the guide dog <strong class="text-crimson-light">Xolotl</strong>, clashing mountains, and obsidian-bladed winds—before attaining eternal rest in <strong class="text-white">Chicunamictlan</strong>.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-crimson/20 space-y-2 text-xs text-gray-300">
+          <div class="flex justify-between"><span class="text-gray-400">1st Level:</span> <span class="text-gray-200">Apanoayan (River Crossing)</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">4th Level:</span> <span class="text-gray-200">Itzehecayan (Obsidian Winds)</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">9th Level:</span> <span class="text-crimson-light font-medium">Chicunamictlan (Eternal Rest)</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Step-Fret Architectural Divider -->
+  <div class="aztec-fret-border opacity-70" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. INTERACTIVE TONALPOHUALLI (SACRED DAY SIGN EXPLORER)               -->
+  <!-- ===================================================================== -->
+  <section id="tonalpohualli" class="py-20 sm:py-24 bg-basalt/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Tonalamatl • Book of Sacred Days</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2 mb-4">
+          Tonalpohualli Day Sign Explorer
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+          The sacred 260-day ritual calendar combined 13 numbers with 20 sacred day signs (<em class="text-gray-300">Tonalli</em>). Select any day sign below to consult its patron deity, cardinal direction, and mythological omen.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left 7 Columns: Interactive 20 Day Signs Grid -->
+        <div class="lg:col-span-7 bg-obsidian/90 border border-gold/25 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-gold/15">
+            <span class="font-display text-sm uppercase tracking-wider text-gold">Select One of the 20 Sacred Signs</span>
+            <span class="text-xs text-gray-400">Click / Tap Glyph</span>
+          </div>
+          <div id="daySignsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Selected Day Sign Codex Reading -->
+        <div id="daySignDetailCard" class="lg:col-span-5 codex-card rounded-2xl p-6 sm:p-8 border border-gold/45 sticky top-24">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian border-t border-gold/25 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold/15">
+        
+        <!-- Brand & Summary -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-basalt border border-gold/50 flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="16" cy="16" r="12" />
+                <circle cx="16" cy="16" r="5" />
+                <path d="M16 1V6M16 26V31M1 16H6M26 16H31" />
+              </svg>
+            </div>
+            <span class="font-display font-bold text-lg tracking-widest text-gold">RKG Epic Bites</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            An educational mythological archive dedicated to the cosmology, deities, creation legends, and sacred calendar of the Mexica civilization of Tenochtitlan.
+          </p>
+        </div>
+
+        <!-- Archive Sections -->
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-gold-light mb-4">Sacred Chapters</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#pantheon" class="hover:text-gold transition-colors">The Aztec Pantheon (Teteoh)</a></li>
+            <li><a href="#five-suns" class="hover:text-gold transition-colors">Chronicle of the Five Suns</a></li>
+            <li><a href="#cosmos" class="hover:text-gold transition-colors">Ilhuicac, Tlalticpac &amp; Mictlan</a></li>
+            <li><a href="#tonalpohualli" class="hover:text-gold transition-colors">Tonalpohualli Day Sign Oracle</a></li>
+          </ul>
+        </div>
+
+        <!-- Primary Historical Codices Referenced -->
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-widest text-jade-light mb-4">Primary Ethnohistorical Sources</h4>
+          <ul class="space-y-2 text-xs text-gray-400 leading-relaxed">
+            <li>• <strong class="text-gray-300">Codex Borgia &amp; Codex Borbonicus</strong> — Ritual &amp; Tonalpohualli iconography</li>
+            <li>• <strong class="text-gray-300">Florentine Codex</strong> — Nahuatl cosmology &amp; deity attributes</li>
+            <li>• <strong class="text-gray-300">Leyenda de los Soles</strong> — Creation narrative of the Five World Ages</li>
+            <li>• <strong class="text-gray-300">Piedra del Sol</strong> — Monumental Mexica Sun Stone sculpture</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 RKG Epic Bites — Aztec Mythology &amp; Sacred Lore Archive. Strictly devoted to Mesoamerican mythology.</p>
+        <p class="text-gold/70 font-display tracking-wider">IN XOCHITL IN CUICATL • FLOWER AND SONG</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE DEITY CODEX MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="deityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalDeityName">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-basalt border-2 border-gold/50 rounded-2xl shadow-2xl p-6 sm:p-8 text-gray-200">
+      
+      <!-- Close Button -->
+      <button id="closeDeityModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian border border-gold/30 text-gray-400 hover:text-gold hover:border-gold transition-colors" aria-label="Close Codex Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Dynamic Content -->
+      <div id="deityModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE NAHUATL LEXICON MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-basalt border-2 border-jade/50 rounded-2xl shadow-2xl p-6 sm:p-8 text-gray-200">
+      <button id="closeGlossaryModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-lg bg-obsidian border border-jade/30 text-gray-400 hover:text-jade-light hover:border-jade transition-colors" aria-label="Close Lexicon Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-xs uppercase tracking-[0.25em] text-jade-light font-semibold">Sacred Terminology</span>
+      <h3 id="glossaryModalTitle" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 mb-5">Nahuatl Mythological Lexicon</h3>
+
+      <div class="space-y-4 text-sm">
+        <div class="p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+          <div class="font-display font-bold text-gold text-base">Teotl</div>
+          <p class="text-gray-300 mt-1">The sacred, dynamic, and ever-moving cosmic energy that permeates all of existence and manifests as individual deities.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+          <div class="font-display font-bold text-gold text-base">Nahui Ollin ("Four Movement")</div>
+          <p class="text-gray-300 mt-1">The sacred emblem at the center of the Aztec Sun Stone representing the Fifth Sun and the cosmic balance of motion and earthquakes.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+          <div class="font-display font-bold text-gold text-base">Nagual</div>
+          <p class="text-gray-300 mt-1">A guardian spirit or animal alter-ego into which powerful deities and legendary sorcerers could shapeshift (such as Tezcatlipoca's jaguar form).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+          <div class="font-display font-bold text-gold text-base">Xiuhcoatl ("Fire Serpent")</div>
+          <p class="text-gray-300 mt-1">The mythical blazing turquoise serpent wielded as a weapon by Huitzilopochtli to vanquish his adversaries upon Mount Coatepec.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-obsidian/80 border border-gold/20">
+          <div class="font-display font-bold text-gold text-base">In Xochitl In Cuicatl ("Flower and Song")</div>
+          <p class="text-gray-300 mt-1">The classical Nahuatl poetic difrasismo signifying sacred art, wisdom, philosophy, and spiritual truth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DATA & INTERACTIVITY                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. AZTEC PANTHEON DATA (100% MYTHOLOGY, ZERO FOOD REFERENCES)
+    // -----------------------------------------------------------------------
+    const DEITIES = [
+      {
+        id: 'quetzalcoatl',
+        name: 'Quetzalcoatl',
+        nahuatl: 'Feathered Serpent',
+        category: 'creation',
+        domainBadge: 'Wind, Wisdom & Creation',
+        accentColor: 'jade',
+        cardinal: 'West • White',
+        summary: 'Lord of wind, dawn, learning, and cosmic order; co-creator of humanity who descended into Mictlan to retrieve the sacred bones of past ages.',
+        sacredSymbols: ['Ehecacozcatl (Conch Wind Jewel)', 'Quetzal Plumes', 'Morning Star (Venus)'],
+        realm: 'Tlillan-Tlapallan & the Second Heaven',
+        mythLore: 'Quetzalcoatl journeyed into the treacherous depths of Mictlan to recover the bones of humanity from Mictlantecuhtli. Though pursued and tripped by quail, he gathered the fragments and mingled them with his own sacred blood at Tamoanchan, breathing life into the people of the Fifth Sun.'
+      },
+      {
+        id: 'huitzilopochtli',
+        name: 'Huitzilopochtli',
+        nahuatl: 'Hummingbird of the South',
+        category: 'war',
+        domainBadge: 'Sun, War & Patron of Tenochtitlan',
+        accentColor: 'crimson',
+        cardinal: 'South • Blue',
+        summary: 'Supreme solar deity and patron god of the Mexica who guided their migration from Aztlan to Lake Texcoco.',
+        sacredSymbols: ['Xiuhcoatl (Turquoise Fire Serpent)', 'Hummingbird Helm', 'Shield of Five Eagle Feathers'],
+        realm: 'Southern Shrine of the Templo Mayor',
+        mythLore: 'Born fully armed from Coatlicue atop Mount Coatepec, Huitzilopochtli wielded the blazing Xiuhcoatl to defeat Coyolxauhqui and the four hundred southern stars (Centzonhuitznahua), reenacting each dawn the triumph of the sun over night.'
+      },
+      {
+        id: 'tezcatlipoca',
+        name: 'Tezcatlipoca',
+        nahuatl: 'Smoking Mirror',
+        category: 'creation',
+        domainBadge: 'Night, Fate, Sorcery & Sovereignty',
+        accentColor: 'gold',
+        cardinal: 'North • Black',
+        summary: 'Omniscient lord of night, destiny, ancestral memory, and kingship, bearing a smoking obsidian mirror in place of his severed right foot.',
+        sacredSymbols: ['Obsidian Smoking Mirror', 'Jaguar Nagual (Tepeyollotl)', 'Flint Knife'],
+        realm: 'All Realms (Omnipresent Night Sky)',
+        mythLore: 'During the primordial creation, Tezcatlipoca used his own foot as bait to lure the earth monster Cipactli from the cosmic waters, allowing himself and Quetzalcoatl to tear the beast apart and shape the earth and heavens.'
+      },
+      {
+        id: 'tlaloc',
+        name: 'Tlaloc',
+        nahuatl: 'He Who Makes Things Sprout',
+        category: 'water',
+        domainBadge: 'Rain, Lightning & Mountain Springs',
+        accentColor: 'jade',
+        cardinal: 'East • Blue-Green',
+        summary: 'Ancient sovereign of rainstorms, thunderbolts, and sacred mountain peaks, presiding over the verdant paradise of Tlalocan.',
+        sacredSymbols: ['Goggled Jade Eyes', 'Serpent Lightning Bolt', 'Four Rain Pitchers'],
+        realm: 'Tlalocan (Fourth Heaven)',
+        mythLore: 'Dwelling atop high mountain peaks where clouds gather, Tlaloc commands four vessels of rain—some bringing life-giving mist, others frost, hail, or tempest. Those claimed by lightning or water enter his eternal spring paradise, Tlalocan.'
+      },
+      {
+        id: 'coatlicue',
+        name: 'Coatlicue',
+        nahuatl: 'She of the Serpent Skirt',
+        category: 'underworld',
+        domainBadge: 'Primordial Earth & Mother of Deities',
+        accentColor: 'crimson',
+        cardinal: 'Center • Earth Axis',
+        summary: 'Colossal earth mother embodying the fierce duality of creation and dissolution, adorned with a skirt of writhing rattlesnakes.',
+        sacredSymbols: ['Skirt of Intertwined Serpents', 'Twin Coral Snake Heads', 'Eagle Talons'],
+        realm: 'Mount Coatepec & Earthly Foundation',
+        mythLore: 'While sweeping the shrine atop Mount Coatepec, Coatlicue tucked a ball of luminous hummingbird feathers into her sash, miraculously conceiving Huitzilopochtli and sparking the celestial battle with her daughter Coyolxauhqui.'
+      },
+      {
+        id: 'mictlantecuhtli',
+        name: 'Mictlantecuhtli',
+        nahuatl: 'Lord of the Land of the Dead',
+        category: 'underworld',
+        domainBadge: 'Underworld & Ancestral Bones',
+        accentColor: 'crimson',
+        cardinal: 'North • Deepest Abyss',
+        summary: 'Skeletal sovereign who rules the ninth and deepest level of Mictlan alongside his consort Mictecacihuatl.',
+        sacredSymbols: ['Skeletal Crown of Star Eyes', 'Owl & Bat Totems', 'Spotted Obsidian Mantle'],
+        realm: 'Chicunamictlan (9th Underworld)',
+        mythLore: 'Guarding the precious bones of the ancients in his windowless palace, Mictlantecuhtli challenged Quetzalcoatl to blow a silent conch shell before reluctantly yielding the relics of humankind.'
+      },
+      {
+        id: 'xipe-totec',
+        name: 'Xipe Totec',
+        nahuatl: 'Our Lord of Renewal',
+        category: 'war',
+        domainBadge: 'Spring Renewal, Goldsmiths & East',
+        accentColor: 'gold',
+        cardinal: 'East • Red',
+        summary: 'Deity of seasonal regeneration, cosmic renewal, and the eastern dawn, symbolizing the shedding of old cycles for new life.',
+        sacredSymbols: ['Chicahuaztli (Rattle Staff)', 'Conical Crown (Yopitzontli)', 'Shield of Concentric Circles'],
+        realm: 'Eastern Horizon & Tlapcopa',
+        mythLore: 'Revered as the Red Tezcatlipoca, Xipe Totec represents the bursting forth of new life from its outer husk—a sacred metaphor for cosmic rebirth, solar radiance, and the craftsmanship of metalsmiths.'
+      },
+      {
+        id: 'chalchiuhtlicue',
+        name: 'Chalchiuhtlicue',
+        nahuatl: 'She of the Jade Skirt',
+        category: 'water',
+        domainBadge: 'Rivers, Lakes & Coastal Seas',
+        accentColor: 'jade',
+        cardinal: 'West / South • Turquoise',
+        summary: 'Goddess of terrestrial waters, springs, rivers, and waves, who presided as the radiant Fourth Sun (Nahui Atl).',
+        sacredSymbols: ['Turquoise Jade Skirt', 'Water Lily Headdress', 'Flowing Stream'],
+        realm: 'Lakes of Anáhuac & Ocean Waters',
+        mythLore: 'Beloved consort of Tlaloc and protector of navigators and newborn infants, Chalchiuhtlicue ruled the Fourth World Age with deep compassion until a great deluge transformed the world and ushered in the Fifth Sun.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. THE FIVE SUNS DATA
+    // -----------------------------------------------------------------------
+    const FIVE_SUNS = [
+      {
+        number: 'I',
+        nahuatl: 'Nahui Ocelotl',
+        english: 'Four Jaguar',
+        ruler: 'Tezcatlipoca (Smoking Mirror)',
+        element: 'Earth & Darkness',
+        duration: '676 Years (13 × 52-Year Cycles)',
+        cataclysm: 'Devoured by Giant Jaguars',
+        description: 'The first world age was illuminated only by a half-sun ruled by Tezcatlipoca and inhabited by colossal giants (Quinametzin). Growing jealous, Quetzalcoatl struck Tezcatlipoca from the sky with a staff; falling into the sea, Tezcatlipoca transformed into a massive jaguar and unleashed fierce jaguars that devoured the world.'
+      },
+      {
+        number: 'II',
+        nahuatl: 'Nahui Ehecatl',
+        english: 'Four Wind',
+        ruler: 'Quetzalcoatl (Feathered Serpent)',
+        element: 'Air & Hurricanes',
+        duration: '364 Years (7 × 52-Year Cycles)',
+        cataclysm: 'Swept Away by Cosmic Hurricanes',
+        description: 'Quetzalcoatl ascended as the Second Sun, ushering in an age of wisdom and harmony. However, humanity grew neglectful of sacred duties. Tezcatlipoca struck back, toppling Quetzalcoatl and unleashing ferocious hurricanes that swept across the earth, transforming survivors into monkeys clinging to the treetops.'
+      },
+      {
+        number: 'III',
+        nahuatl: 'Nahui Quiahuitl',
+        english: 'Four Rain',
+        ruler: 'Tlaloc (Lord of Storm & Lightning)',
+        element: 'Celestial Fire',
+        duration: '312 Years (6 × 52-Year Cycles)',
+        cataclysm: 'Consumed by Rain of Fire & Ash',
+        description: 'Tlaloc became the Third Sun until Tezcatlipoca abducted Tlaloc’s beloved consort, Xochiquetzal. Overwhelmed by grief, Tlaloc withheld all rain from the earth despite human prayers, finally unleashing a torrential rain of volcanic fire and glowing ash that turned the inhabitants into birds.'
+      },
+      {
+        number: 'IV',
+        nahuatl: 'Nahui Atl',
+        english: 'Four Water',
+        ruler: 'Chalchiuhtlicue (She of the Jade Skirt)',
+        element: 'Primordial Waters',
+        duration: '676 Years (13 × 52-Year Cycles)',
+        cataclysm: 'Submerged by the Great Flood',
+        description: 'Chosen by Quetzalcoatl, Chalchiuhtlicue shone as the Fourth Sun, ruling with gentleness and abundance. When Tezcatlipoca accused her of feigning virtue merely to win human praise, she wept tears of blood for fifty-two years, flooding the world until the sky collapsed and humanity became fish.'
+      },
+      {
+        number: 'V',
+        nahuatl: 'Nahui Ollin',
+        english: 'Four Movement (Current Age)',
+        ruler: 'Tonatiuh (Born of Nanahuatzin)',
+        element: 'Cosmic Motion & Earthquakes',
+        duration: 'Present World Age',
+        cataclysm: 'Prophesied Cataclysmic Earthquakes',
+        description: 'The gods assembled in darkness at Teotihuacan around a sacred bonfire. While the proud Tecuciztecatl hesitated four times, the humble, scarred god Nanahuatzin leaped fearlessly into the flames, rising as Tonatiuh, the Fifth Sun. To set the sun in motion across the sky, the gods offered their own sacred energy.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. TONALPOHUALLI 20 SACRED DAY SIGNS DATA
+    // -----------------------------------------------------------------------
+    const DAY_SIGNS = [
+      { num: 1, name: 'Cipactli', meaning: 'Crocodile / Earth Monster', patron: 'Tonacatecuhtli', direction: 'East', omen: 'Primordial foundation, creative vigor, and resolute strength in new beginnings.' },
+      { num: 2, name: 'Ehecatl', meaning: 'Wind', patron: 'Quetzalcoatl', direction: 'North', omen: 'Swift intellect, poetic inspiration, and restless movement across horizons.' },
+      { num: 3, name: 'Calli', meaning: 'House / Temple', patron: 'Tepeyollotl', direction: 'West', omen: 'Sanctuary, ancestral memory, introspection, and inner spiritual fortitude.' },
+      { num: 4, name: 'Cuetzpalin', meaning: 'Lizard', patron: 'Huehuecoyotl', direction: 'South', omen: 'Agility, vitality, resilience, and adaptability amid shifting fortunes.' },
+      { num: 5, name: 'Coatl', meaning: 'Serpent', patron: 'Chalchiuhtlicue', direction: 'East', omen: 'Transcendence, sacred transformation, and deep connection to earthly wisdom.' },
+      { num: 6, name: 'Miquiztli', meaning: 'Death / Ancestral Skull', patron: 'Tecciztecatl', direction: 'North', omen: 'Release of the past, spiritual rebirth, and reverence for ancestral lineage.' },
+      { num: 7, name: 'Mazatl', meaning: 'Deer', patron: 'Tlaloc', direction: 'West', omen: 'Grace, heightened perception, swiftness, and harmony with wilderness realms.' },
+      { num: 8, name: 'Tochtli', meaning: 'Rabbit', patron: 'Mayahuel', direction: 'South', omen: 'Lunar mystery, abundance, ingenuity, and cyclical renewal.' },
+      { num: 9, name: 'Atl', meaning: 'Water', patron: 'Xiuhtecuhtli', direction: 'East', omen: 'Purification, emotional depth, fluidity, and unstoppable persistence.' },
+      { num: 10, name: 'Itzcuintli', meaning: 'Dog (Xoloitzcuintli)', patron: 'Mictlantecuhtli', direction: 'North', omen: 'Unwavering loyalty, spiritual guidance across thresholds, and courage.' },
+      { num: 11, name: 'Ozomatli', meaning: 'Monkey', patron: 'Xochipilli', direction: 'West', omen: 'Artistry, sacred music, joy, eloquence, and celebratory spirit.' },
+      { num: 12, name: 'Malinalli', meaning: 'Twisted Grass', patron: 'Patecatl', direction: 'South', omen: 'Endurance through adversity, regeneration, and medicinal wisdom.' },
+      { num: 13, name: 'Acatl', meaning: 'Reed', patron: 'Tezcatlipoca', direction: 'East', omen: 'Just authority, straightness of purpose, clarity, and leadership.' },
+      { num: 14, name: 'Ocelotl', meaning: 'Jaguar', patron: 'Tlazolteotl', direction: 'North', omen: 'Nocturnal courage, warrior mastery, mystery, and commanding presence.' },
+      { num: 15, name: 'Quauhtli', meaning: 'Eagle', patron: 'Xipe Totec', direction: 'West', omen: 'Solar vision, fearlessness, nobility, and soaring ambition.' },
+      { num: 16, name: 'Cozcaquauhtli', meaning: 'King Vulture', patron: 'Itzpapalotl', direction: 'South', omen: 'Longevity, venerable wisdom, purification, and cosmic perspective.' },
+      { num: 17, name: 'Ollin', meaning: 'Movement / Earthquake', patron: 'Xolotl', direction: 'East', omen: 'Cosmic equilibrium, dynamic destiny, and profound pivotal change.' },
+      { num: 18, name: 'Tecpatl', meaning: 'Obsidian Flint Knife', patron: 'Chalchiuhtotolin', direction: 'North', omen: 'Incisive truth, discernment, ritual precision, and unyielding resolve.' },
+      { num: 19, name: 'Quiahuitl', meaning: 'Rain', patron: 'Tonatiuh', direction: 'West', omen: 'Nurturing renewal, storm energy, and spiritual awakening.' },
+      { num: 20, name: 'Xochitl', meaning: 'Flower', patron: 'Xochiquetzal', direction: 'South', omen: 'Sacred beauty, poetry ("Flower and Song"), craftsmanship, and enlightenment.' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // SVG GLYPH GENERATOR FOR DEITIES
+    // -----------------------------------------------------------------------
+    function getDeityGlyphSVG(id) {
+      const glyphs = {
+        quetzalcoatl: `<svg class="w-8 h-8 text-jade-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 4C11 4 6 9 6 16C6 23 12 28 18 28C23 28 27 24 27 19C27 15 24 12 20 12C17 12 15 14 15 17C15 19 17 21 19 21"/><path d="M27 7L32 4M29 11L34 10M24 5L26 2"/></svg>`,
+        huitzilopochtli: `<svg class="w-8 h-8 text-crimson-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="8"/><path d="M18 3V8M18 28V33M3 18H8M28 18H33M7.5 7.5L11 11M25 25L28.5 28.5M28.5 7.5L25 11M11 25L7.5 28.5"/></svg>`,
+        tezcatlipoca: `<svg class="w-8 h-8 text-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="11"/><circle cx="18" cy="18" r="6"/><path d="M12 6C10 3 13 2 15 4M24 6C26 3 23 2 21 4M18 29V34"/></svg>`,
+        tlaloc: `<svg class="w-8 h-8 text-jade-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="4.5"/><circle cx="24" cy="14" r="4.5"/><path d="M16.5 14H19.5M9 23H27M11 23V28M15.5 23V30M20.5 23V30M25 23V28"/></svg>`,
+        coatlicue: `<svg class="w-8 h-8 text-crimson-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 8L18 15L26 8M8 17H28M11 17L7 30H29L25 17"/><path d="M14 22V27M18 22V27M22 22V27"/></svg>`,
+        mictlantecuhtli: `<svg class="w-8 h-8 text-crimson-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 16C10 10 13.5 6 18 6C22.5 6 26 10 26 16C26 20 23.5 22 22 23V29H14V23C12.5 22 10 20 10 16Z"/><circle cx="14.5" cy="15.5" r="2"/><circle cx="21.5" cy="15.5" r="2"/><path d="M16 25V29M20 25V29"/></svg>`,
+        'xipe-totec': `<svg class="w-8 h-8 text-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="18,4 27,13 9,13"/><circle cx="18" cy="23" r="9"/><circle cx="18" cy="23" r="4"/></svg>`,
+        chalchiuhtlicue: `<svg class="w-8 h-8 text-jade-light" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 14C9 10 13 18 18 14C23 10 27 18 31 14"/><path d="M5 21C9 17 13 25 18 21C23 17 27 25 31 21"/><path d="M12 28H24"/></svg>`
+      };
+      return glyphs[id] || glyphs.quetzalcoatl;
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER PANTHEON CARDS & FILTERING
+    // -----------------------------------------------------------------------
+    const pantheonGrid = document.getElementById('pantheonGrid');
+    const filterButtons = document.querySelectorAll('.deity-filter-btn');
+
+    function renderPantheon(filter = 'all') {
+      const filtered = filter === 'all'
+        ? DEITIES
+        : DEITIES.filter(d => d.category === filter);
+
+      pantheonGrid.innerHTML = filtered.map(deity => {
+        const badgeStyles = {
+          gold: 'bg-gold/15 text-gold-light border-gold/35',
+          jade: 'bg-jade/20 text-jade-light border-jade/40',
+          crimson: 'bg-crimson/20 text-crimson-light border-crimson/40'
+        }[deity.accentColor];
+
+        return `
+          <article class="codex-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/30 flex items-center justify-center shrink-0">
+                  ${getDeityGlyphSVG(deity.id)}
                 </div>
+                <span class="px-2.5 py-1 rounded-md border text-[11px] font-semibold tracking-wide ${badgeStyles}">
+                  ${deity.cardinal}
+                </span>
+              </div>
 
+              <h3 class="font-display text-xl font-bold text-white tracking-wide">${deity.name}</h3>
+              <p class="text-xs italic text-gold-light/90 mb-3">"${deity.nahuatl}"</p>
 
+              <div class="inline-block px-2.5 py-1 rounded bg-obsidian/90 border border-white/10 text-[11px] text-gray-300 font-medium mb-3">
+                ${deity.domainBadge}
+              </div>
 
-                <div class="row">
+              <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                ${deity.summary}
+              </p>
+            </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/sNDKVJHyvp0" style="color: cyan; text-decoration: none;">
-                            <img src="images\mictecacihuatl.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Mictecacihuatl</p>
-                    </div></a>
+            <button
+              type="button"
+              onclick="openDeityModal('${deity.id}')"
+              class="w-full py-2.5 px-4 rounded-xl bg-obsidian border border-gold/35 text-gold-light hover:bg-gold hover:text-obsidian font-display font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+            >
+              <span>Read Codex Entry</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
 
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-gold', 'text-obsidian', 'border-gold');
+          b.classList.add('bg-basalt', 'text-gray-300', 'border-gold/25');
+        });
+        btn.classList.remove('bg-basalt', 'text-gray-300', 'border-gold/25');
+        btn.classList.add('bg-gold', 'text-obsidian', 'border-gold');
+        renderPantheon(btn.dataset.filter);
+      });
+    });
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/u2zpcFLbBEk" style="color: cyan; text-decoration: none;">
-                            <img src="images\coatlicue.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Coatlicue</p>
-                    </div></a>
+    // -----------------------------------------------------------------------
+    // RENDER FIVE SUNS TIMELINE
+    // -----------------------------------------------------------------------
+    const sunTabsContainer = document.getElementById('sunTabsContainer');
+    const sunDetailPanel = document.getElementById('sunDetailPanel');
+    let activeSunIndex = 4; // Default to Fifth Sun (Nahui Ollin)
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/nscLK9sGqfE" style="color: cyan; text-decoration: none;">
-                            <img src="images\chalchiuhtlicue.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Chalchiuhtlicue</p>
-                    </div></a>
+    function renderFiveSuns() {
+      sunTabsContainer.innerHTML = FIVE_SUNS.map((sun, idx) => {
+        const isActive = idx === activeSunIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectSun(${idx})"
+            class="p-3.5 rounded-xl border text-left transition-all ${
+              isActive
+                ? 'bg-gradient-to-br from-gold/25 to-basalt border-gold shadow-lg shadow-gold/10'
+                : 'bg-obsidian/80 border-gold/20 hover:border-gold/50'
+            }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-display text-xs uppercase tracking-widest ${isActive ? 'text-gold' : 'text-gray-400'}">Sun ${sun.number}</span>
+              ${idx === 4 ? '<span class="w-2 h-2 rounded-full bg-crimson-light"></span>' : ''}
+            </div>
+            <div class="font-display font-bold text-sm sm:text-base text-white mt-1">${sun.nahuatl}</div>
+            <div class="text-xs text-gray-400 truncate">${sun.english}</div>
+          </button>
+        `;
+      }).join('');
 
-                </div>
+      const sun = FIVE_SUNS[activeSunIndex];
+      sunDetailPanel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gold/15 border border-gold/35 text-gold text-xs font-bold uppercase tracking-widest mb-3">
+              World Age ${sun.number} • ${sun.english}
+            </div>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mb-2">${sun.nahuatl}</h3>
+            <p class="text-sm text-jade-light font-medium mb-5">Presiding Deity: ${sun.ruler}</p>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              ${sun.description}
+            </p>
+          </div>
 
-                <div class="row">
+          <div class="lg:col-span-4 bg-obsidian/90 border border-gold/25 rounded-xl p-5 space-y-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Governing Element</span>
+              <span class="font-display font-semibold text-gold-light text-sm">${sun.element}</span>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Mythic Duration</span>
+              <span class="font-medium text-gray-200 text-sm">${sun.duration}</span>
+            </div>
+            <div class="border-t border-white/10 pt-3">
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Cosmic Culmination</span>
+              <span class="font-medium text-crimson-light text-sm">${sun.cataclysm}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/KXkO0uU87q4" style="color: cyan; text-decoration: none;">
-                            <img src="images\tlaloc.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tlaloc</p>
-                    </div></a>
+    window.selectSun = function(index) {
+      activeSunIndex = index;
+      renderFiveSuns();
+    };
 
+    // -----------------------------------------------------------------------
+    // RENDER TONALPOHUALLI 20 DAY SIGNS EXPLORER
+    // -----------------------------------------------------------------------
+    const daySignsGrid = document.getElementById('daySignsGrid');
+    const daySignDetailCard = document.getElementById('daySignDetailCard');
+    let activeDayIndex = 0; // Cipactli default
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/6gJ_FLzv9dM" style="color: cyan; text-decoration: none;">
-                            <img src="images\xipe_totec.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Xipe Totec (East)</p>
-                    </div></a>
+    function renderDaySigns() {
+      daySignsGrid.innerHTML = DAY_SIGNS.map((sign, idx) => {
+        const isSelected = idx === activeDayIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectDaySign(${idx})"
+            class="p-3 rounded-xl border text-left transition-all ${
+              isSelected
+                ? 'bg-gold text-obsidian border-gold font-semibold shadow-md'
+                : 'bg-basalt/80 text-gray-200 border-gold/20 hover:border-gold/55'
+            }"
+          >
+            <div class="text-[10px] uppercase tracking-wider ${isSelected ? 'text-obsidian/80 font-bold' : 'text-gold'}">
+              #${sign.num}
+            </div>
+            <div class="font-display text-sm font-bold truncate mt-0.5">${sign.name}</div>
+            <div class="text-[11px] truncate ${isSelected ? 'text-obsidian/90' : 'text-gray-400'}">${sign.meaning}</div>
+          </button>
+        `;
+      }).join('');
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/tqrzN7UMuVY" style="color: cyan; text-decoration: none;">
-                            <img src="images\tezcatlipoca.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tezcatlipoca (North)</p>
-                    </div></a>
+      const sign = DAY_SIGNS[activeDayIndex];
+      daySignDetailCard.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 rounded-md bg-jade/20 border border-jade/40 text-jade-light text-xs font-bold uppercase tracking-widest">
+            Day Sign #${sign.num} of 20
+          </span>
+          <span class="text-xs font-semibold text-gold uppercase tracking-wider">
+            Direction: ${sign.direction}
+          </span>
+        </div>
 
-                </div>
+        <h3 class="font-display text-3xl font-bold text-white mb-1">${sign.name}</h3>
+        <p class="text-sm text-gold-light italic mb-6">${sign.meaning}</p>
 
-                 <div class="row">
+        <div class="p-4 rounded-xl bg-obsidian/90 border border-gold/25 mb-5">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block mb-1">Patron Deity of the Day Sign</span>
+          <span class="font-display text-lg font-bold text-gold">${sign.patron}</span>
+        </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/zKXooPFfqOU" style="color: cyan; text-decoration: none;">
-                            <img src="images\quetzalcoatl.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Quetzalcoatl (West)</p>
-                    </div></a>
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block mb-2">Tonalamatl Mythological Significance</span>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            ${sign.omen}
+          </p>
+        </div>
+      `;
+    }
 
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/vsrTIsK2_Gw" style="color: cyan; text-decoration: none;">
-                            <img src="images\huitzilopochtli.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Huitzilopochtli (South)</p>
-                    </div></a>
+    window.selectDaySign = function(index) {
+      activeDayIndex = index;
+      renderDaySigns();
+    };
 
+    // -----------------------------------------------------------------------
+    // DEITY MODAL & GLOSSARY MODAL LOGIC
+    // -----------------------------------------------------------------------
+    const deityModal = document.getElementById('deityModal');
+    const deityModalContent = document.getElementById('deityModalContent');
+    const closeDeityModalBtn = document.getElementById('closeDeityModalBtn');
 
-                   
+    window.openDeityModal = function(deityId) {
+      const deity = DEITIES.find(d => d.id === deityId);
+      if (!deity) return;
 
-                 </div>   
+      deityModalContent.innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-14 h-14 rounded-2xl bg-obsidian border border-gold/40 flex items-center justify-center shrink-0">
+            ${getDeityGlyphSVG(deity.id)}
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-jade-light font-semibold">${deity.domainBadge}</span>
+            <h3 id="modalDeityName" class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">${deity.name}</h3>
+            <p class="text-xs italic text-gold-light">"${deity.nahuatl}" • ${deity.cardinal}</p>
+          </div>
+        </div>
 
+        <div class="space-y-5 text-sm">
+          <div class="p-4 rounded-xl bg-obsidian/85 border border-gold/20">
+            <h4 class="font-display text-xs uppercase tracking-widest text-gold mb-2">Sacred Codex Chronicle</h4>
+            <p class="text-gray-300 leading-relaxed">${deity.mythLore}</p>
+          </div>
 
-    </section>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-obsidian/85 border border-jade/25">
+              <h4 class="font-display text-xs uppercase tracking-widest text-jade-light mb-2">Sacred Regalia &amp; Symbols</h4>
+              <ul class="space-y-1.5 text-gray-300 text-xs">
+                ${deity.sacredSymbols.map(sym => `<li>• ${sym}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian/85 border border-crimson/30">
+              <h4 class="font-display text-xs uppercase tracking-widest text-crimson-light mb-2">Cosmic Domain &amp; Shrine</h4>
+              <p class="text-gray-300 text-xs leading-relaxed">${deity.realm}</p>
+            </div>
+          </div>
+        </div>
+      `;
 
-   
+      deityModal.classList.remove('hidden');
+      deityModal.classList.add('flex');
+    };
 
- <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+    function closeDeityModal() {
+      deityModal.classList.add('hidden');
+      deityModal.classList.remove('flex');
+    }
 
+    closeDeityModalBtn.addEventListener('click', closeDeityModal);
+    deityModal.addEventListener('click', (e) => {
+      if (e.target === deityModal) closeDeityModal();
+    });
 
-    <!-- Footer -->
+    // Glossary Modal
+    const glossaryModal = document.getElementById('glossaryModal');
+    const openGlossaryBtn = document.getElementById('openGlossaryBtn');
+    const mobileGlossaryBtn = document.getElementById('mobileGlossaryBtn');
+    const closeGlossaryModalBtn = document.getElementById('closeGlossaryModalBtn');
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    function openGlossary() {
+      glossaryModal.classList.remove('hidden');
+      glossaryModal.classList.add('flex');
+    }
+    function closeGlossary() {
+      glossaryModal.classList.add('hidden');
+      glossaryModal.classList.remove('flex');
+    }
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+    openGlossaryBtn.addEventListener('click', openGlossary);
+    mobileGlossaryBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      openGlossary();
+    });
+    closeGlossaryModalBtn.addEventListener('click', closeGlossary);
+    glossaryModal.addEventListener('click', (e) => {
+      if (e.target === glossaryModal) closeGlossary();
+    });
 
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
 
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
 
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
 
+    // Escape Key Closes Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDeityModal();
+        closeGlossary();
+      }
+    });
 
-
-
-
-
-
-
-
-
-
-
-
-
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+    // Initialize All Interactive Sections
+    renderPantheon('all');
+    renderFiveSuns();
+    renderDaySigns();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
