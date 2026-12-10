@@ -1,377 +1,1066 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG's Epic Bites | Global Mythology</title>
+	
+	   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cinzel Decorative, Cormorant Garamond, and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#090A0F',
+                        basalt: '#11131C',
+                        basaltLight: '#181B28',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3D06B',
+                            pale: '#F8E6A0',
+                            dark: '#9A7B2C',
+                            bronze: '#7C5E24'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'Cinzel', 'serif'],
+                        serif: ['Cinzel', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'radial-gold': 'radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(9, 10, 15, 0) 70%)',
+                        'temple-gradient': 'linear-gradient(180deg, rgba(17, 19, 28, 0.85) 0%, rgba(9, 10, 15, 0.96) 100%)'
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 30px -5px rgba(212, 175, 55, 0.25)',
+                        'gold-card': '0 10px 40px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(212, 175, 55, 0.15)'
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Ancient Temple & Celestial Styling */
+        body {
+            background-color: #090A0F;
+            color: #EAE6DF;
+            overflow-x: hidden;
+        }
 
+        /* Subtle Stone Noise Texture Overlay */
+        .stone-texture {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG's Epic Bites</title>
+        /* Gold Foil Shimmer Text */
+        .gold-shimmer {
+            background: linear-gradient(
+                110deg,
+                #B89228 15%,
+                #F8E6A0 38%,
+                #D4AF37 52%,
+                #FFF3C4 68%,
+                #9A7B2C 88%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmerSweep 8s linear infinite;
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        @keyframes shimmerSweep {
+            to {
+                background-position: 220% center;
+            }
+        }
 
+        /* Ornate Mythology Card Frame */
+        .myth-card {
+            background: linear-gradient(155deg, rgba(24, 27, 40, 0.9) 0%, rgba(12, 14, 21, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
 
+        .myth-card::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 0.75rem;
+            pointer-events: none;
+            transition: border-color 0.45s ease;
+        }
+
+        .myth-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(243, 208, 107, 0.65);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.9), 0 0 28px -4px rgba(212, 175, 55, 0.24);
+        }
+
+        .myth-card:hover::before {
+            border-color: rgba(243, 208, 107, 0.32);
+        }
+
+        .myth-card:hover .sigil-wrapper {
+            transform: scale(1.08) rotate(2deg);
+            filter: drop-shadow(0 0 14px rgba(243, 208, 107, 0.45));
+        }
+
+        .sigil-wrapper {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+        }
+
+        /* Celestial Astrolabe Slow Spin */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverseSlow {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 90s linear infinite;
+        }
+        .animate-spin-reverse-slow {
+            animation: spinReverseSlow 120s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090A0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D3117;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
 </head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold-pale stone-texture relative">
 
+    <!-- Ambient Celestial Dust & Embers Canvas -->
+    <canvas id="celestial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
 
-<body>
-
-
-
-    <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="#Home">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#Home">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-
-    <!-- Home -->
-
-    <section id="Home" class="text-white py-5 mt-5">
-    <div class="container">
-        
-            
-            <div class="text-center">
-            <br>
-            <br>
-           
-<div class="row g-0 align-items-center justify-content-center">
-  <video autoplay muted loop playsinline style="width: 1000px; height: auto; object-fit: cover; display: block; border: 6px solid white; border-radius: 20px; box-shadow: 0px 4px 20px rgb(255, 0, 220);" class= "pulse-glow">
-    <source src="videos/epic.mp4" type="video/mp4">
-  </video>
-</div>
-
-<div class="text-center mt-5">
-
-            <h1 class="display-4 fw-bold">Welcome to RKG's Epic Bites</h1>
-            
-            <p class="lead mt-3">
-                You've found your new obsession. RKG's Epic Bites delivers powerful, snack-sized videos on global mythology. 
-                From the wildest myths of ancient India to the heroes of Mesoamerica.
-            </p>
-
-            <div class="mt-4">
-                <a href="https://www.youtube.com/@RKGsEpicBites/playlists" class="btn btn-lg px-5 fw-bold" 
-                   class="btn btn-lg px-5 fw-bold transition-all duration-300 hover:scale-105"
-   style="background-color: #ff00dc; color: white; border-radius: 50px; box-shadow: 0 0 15px rgba(255, 0, 220, 0.6);"
-   onmouseover="this.style.boxShadow='0 0 30px rgba(255, 0, 220, 1)'"
-   onmouseout="this.style.boxShadow='0 0 15px rgba(255, 0, 220, 0.6)'">
-   START WATCHING
+    <!-- =========================================================
+         1. HEADER / NAVIGATION BAR
+    ========================================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo + Name -->
+                <a href="#pantheon" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-basalt border border-gold/40 shadow-gold-glow group-hover:border-gold-light transition-colors">
+                        <!-- Bespoke Celestial Sun & Trident Emblem SVG -->
+                        <svg class="w-7 h-7 text-gold-light" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+                            <circle cx="32" cy="32" r="15" stroke="currentColor" stroke-width="1.5"/>
+                            <!-- Trident / Celestial Spire -->
+                            <path d="M32 10V54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M22 18C22 25 26 28 32 28C38 28 42 25 42 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M22 18L20 22M22 18L24.5 21.5M42 18L39.5 21.5M42 18L44 22M32 10L29.5 14.5M32 10L34.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Diamond Core -->
+                            <polygon points="32,27 36,32 32,37 28,32" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-gold-pale group-hover:text-white transition-colors">
+                            RKG Epic Bites
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.28em] text-gold/70 hidden sm:block">
+                            Chronicles of Myth
+                        </span>
+                    </div>
                 </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+                    <a href="#pantheon" class="nav-link relative py-2 font-serif text-sm uppercase tracking-[0.2em] text-stone-300 hover:text-gold-light transition-colors">
+                        Pantheon
+                    </a>
+                    <a href="#oracle" class="nav-link relative py-2 font-serif text-sm uppercase tracking-[0.2em] text-stone-300 hover:text-gold-light transition-colors">
+                        The Oracle
+                    </a>
+                    <a href="#summon" class="nav-link relative py-2 font-serif text-sm uppercase tracking-[0.2em] text-stone-300 hover:text-gold-light transition-colors">
+                        Summon Us
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border border-gold/30 bg-basalt text-gold-light hover:bg-basaltLight focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-basalt/95 backdrop-blur-xl border-b border-gold/25 px-6 pt-3 pb-6 space-y-3">
+            <a href="#pantheon" class="mobile-nav-link block py-2.5 px-3 rounded-lg font-serif text-sm uppercase tracking-[0.2em] text-stone-200 hover:text-gold-light hover:bg-obsidian/60">
+                Pantheon
+            </a>
+            <a href="#oracle" class="mobile-nav-link block py-2.5 px-3 rounded-lg font-serif text-sm uppercase tracking-[0.2em] text-stone-200 hover:text-gold-light hover:bg-obsidian/60">
+                The Oracle
+            </a>
+            <a href="#summon" class="mobile-nav-link block py-2.5 px-3 rounded-lg font-serif text-sm uppercase tracking-[0.2em] text-stone-200 hover:text-gold-light hover:bg-obsidian/60">
+                Summon Us
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- =========================================================
+             2. HERO SECTION (#pantheon)
+        ========================================================== -->
+        <section id="pantheon" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            
+            <!-- Radial Celestial Glow -->
+            <div class="absolute inset-0 bg-radial-gold pointer-events-none"></div>
+
+            <!-- Rotating Ancient Astrolabe Rings Background -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+                <svg class="w-[540px] h-[540px] sm:w-[760px] sm:h-[760px] text-gold animate-spin-slow" viewBox="0 0 400 400" fill="none">
+                    <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="0.8" stroke-dasharray="6 6"/>
+                    <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="0.6"/>
+                    <polygon points="200,15 212,45 188,45" fill="currentColor" opacity="0.6"/>
+                    <polygon points="200,385 212,355 188,355" fill="currentColor" opacity="0.6"/>
+                    <polygon points="15,200 45,212 45,188" fill="currentColor" opacity="0.6"/>
+                    <polygon points="385,200 355,212 355,188" fill="currentColor" opacity="0.6"/>
+                </svg>
+                <svg class="absolute w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] text-gold-light animate-spin-reverse-slow" viewBox="0 0 400 400" fill="none">
+                    <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 8"/>
+                    <rect x="94" y="94" width="212" height="212" stroke="currentColor" stroke-width="0.5" transform="rotate(45 200 200)"/>
+                </svg>
             </div>
 
-        </div>
-    </div>
-    
-</section>
-
-
-
-    <!-- Mythology Guide -->
-
-    <section id="Guide" class="text-white py-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Mythology Guide</h1>
-
-
-                <p class="lead mt-3">Since the first fires were lit, humanity has looked to the shadows and the stars to explain the inexplicable. 
-                Here, we peel back the veil of time to explore the pantheons that shaped civilizations. 
-                From the thunder-cracked peaks of Olympus to the Nine Realms held within the roots of Yggdrasil, discover the stories of gods, monsters, and the mortals brave enough to defy them.</p>
-
+            <!-- Hero Core Content -->
+            <div class="relative max-w-4xl mx-auto text-center z-10">
                 
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="chinese.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\china.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Chinese Mythology</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="japanese.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\japan.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Japanese Mythology</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="sumerian.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\sumeria.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Sumerian Mythology</p>
-                    </div></a>
-
+                <!-- Top Temple Divider Ornament -->
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold/70"></span>
+                    <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold/70"></span>
                 </div>
 
+                <!-- Exact Hero Heading -->
+                <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide leading-tight gold-shimmer drop-shadow-sm mb-7">
+                    Welcome to RKG's Epic Bites
+                </h1>
 
+                <!-- Exact Hero Subtext -->
+                <p class="font-editorial text-xl sm:text-2xl md:text-[26px] text-stone-200/95 leading-relaxed max-w-3xl mx-auto mb-11 font-normal">
+                    You've found your new obsession. RKG's Epic Bites delivers powerful, snack-sized videos on global mythology. From the wildest myths of ancient India to the heroes of Mesoamerica.
+                </p>
 
-                <div class="row">
+                <!-- Primary CTA Button: START WATCHING -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://www.youtube.com/@RKGsEpicBites" target="_blank" rel="noopener noreferrer"
+                       class="group relative inline-flex items-center justify-center gap-3 px-9 py-4 rounded-xl font-serif font-bold text-sm sm:text-base tracking-[0.22em] uppercase text-obsidian bg-gradient-to-r from-gold-dark via-gold-light to-gold shadow-gold-glow hover:brightness-110 transition-all duration-300 transform hover:-translate-y-0.5">
+                        <!-- Play Icon -->
+                        <svg class="w-5 h-5 fill-obsidian transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span>START WATCHING</span>
+                    </a>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="persian.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\persia.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Persian Mythology</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="maya.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\maya.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Maya Mythology</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="aztec.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\aztec.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Aztec Mythology</p>
-                    </div></a>
-
+                    <a href="#oracle"
+                       class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-serif text-xs sm:text-sm tracking-[0.2em] uppercase text-gold-pale border border-gold/35 bg-basalt/70 hover:bg-basaltLight hover:border-gold-light transition-all duration-300">
+                        <span>Explore 15 Pantheons</span>
+                        <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
                 </div>
 
-                <div class="row">
+                <!-- Bottom Classical Pillar Accent -->
+                <div class="mt-16 flex flex-col items-center opacity-60">
+                    <span class="text-[11px] font-serif uppercase tracking-[0.35em] text-gold/80 mb-2">Enter The Archive</span>
+                    <div class="w-px h-12 bg-gradient-to-b from-gold to-transparent"></div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="roman.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\rome.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Roman Mythology</p>
-                    </div></a>
+        <!-- =========================================================
+             3. MYTHOLOGY GUIDE SECTION (#oracle)
+        ========================================================== -->
+        <section id="oracle" class="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-gold/15 bg-gradient-to-b from-obsidian via-basalt/40 to-obsidian">
+            <div class="max-w-7xl mx-auto">
+                
+                <!-- Section Header -->
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/30 bg-basalt/80 mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-light animate-pulse"></span>
+                        <span class="font-serif text-xs uppercase tracking-[0.28em] text-gold-pale">The Oracle</span>
+                    </div>
 
+                    <!-- Exact Heading -->
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-gold-pale tracking-wide mb-6">
+                        Mythology Guide
+                    </h2>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="norse.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\norse.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Norse Mythology</p>
-                    </div></a>
+                    <!-- Ornamental Divider -->
+                    <div class="flex items-center justify-center gap-3 mb-8">
+                        <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold/60"></span>
+                        <div class="w-2.5 h-2.5 rotate-45 border border-gold-light bg-gold/20"></div>
+                        <span class="h-px w-16 bg-gradient-to-l from-transparent to-gold/60"></span>
+                    </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="egypt.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\egypt.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Egyptian Mythology</p>
-                    </div></a>
-
+                    <!-- Exact Intro Paragraph -->
+                    <p class="font-editorial text-xl sm:text-2xl text-stone-300 leading-relaxed">
+                        Since the first fires were lit, humanity has looked to the shadows and the stars to explain the inexplicable. Here, we peel back the veil of time to explore the pantheons that shaped civilizations. From the thunder-cracked peaks of Olympus to the Nine Realms held within the roots of Yggdrasil, discover the stories of gods, monsters, and the mortals brave enough to defy them.
+                    </p>
                 </div>
 
-                 <div class="row">
+                <!-- 15 Mythology Cards Grid (Strictly Preserved Exact Order) -->
+                <div id="mythology-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Cards are rendered cleanly via JavaScript using the exact 15 pantheons in order -->
+                </div>
+            </div>
+        </section>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="india.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\india.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Indian Mythology</p>
-                    </div></a>
+        <!-- =========================================================
+             4. CONTACT US SECTION (#summon)
+        ========================================================== -->
+        <section id="summon" class="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-gold/20 bg-basalt/60">
+            <div class="max-w-5xl mx-auto">
+                <div class="relative rounded-2xl border border-gold/30 bg-gradient-to-b from-basaltLight/90 to-obsidian/95 p-8 sm:p-12 lg:p-16 shadow-gold-card overflow-hidden">
+                    
+                    <!-- Corner Classical Filigree Accents -->
+                    <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-gold/50 rounded-tl-lg pointer-events-none"></div>
+                    <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-gold/50 rounded-tr-lg pointer-events-none"></div>
+                    <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-gold/50 rounded-bl-lg pointer-events-none"></div>
+                    <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-gold/50 rounded-br-lg pointer-events-none"></div>
 
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="font-serif text-xs uppercase tracking-[0.3em] text-gold/80 block mb-3">Summon Us</span>
+                        <!-- Exact Heading -->
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-gold-pale mb-3">
+                            Contact Us
+                        </h2>
+                        <!-- Exact Subheading -->
+                        <p class="font-serif text-lg sm:text-xl text-gold-light/90 tracking-widest uppercase">
+                            Get in Touch
+                        </p>
+                    </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="greek.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\greek.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Greek Mythology</p>
-                    </div></a>
+                    <!-- Contact & Social Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                        
+                        <!-- Direct Channels (Phone & Email) -->
+                        <div class="rounded-xl border border-gold/20 bg-obsidian/75 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                            <div>
+                                <h3 class="font-serif text-sm uppercase tracking-[0.22em] text-gold mb-6 flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rotate-45 bg-gold-light"></span>
+                                    <span>Direct Dispatch</span>
+                                </h3>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="vietnam.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\vietnam.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Vietnamese Mythology</p>
-                    </div></a>
+                                <div class="space-y-5">
+                                    <!-- Phone -->
+                                    <div class="group flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-xl bg-basalt border border-gold/30 flex items-center justify-center shrink-0 text-gold-light group-hover:border-gold-light transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="block text-xs uppercase tracking-widest text-stone-400 mb-1">Phone</span>
+                                            <a href="tel:+971501592590" class="font-sans text-base sm:text-lg text-stone-100 hover:text-gold-light transition-colors">
+                                                +971 50 159 2590
+                                            </a>
+                                        </div>
+                                    </div>
 
+                                    <!-- Email -->
+                                    <div class="group flex items-start gap-4">
+                                        <div class="w-11 h-11 rounded-xl bg-basalt border border-gold/30 flex items-center justify-center shrink-0 text-gold-light group-hover:border-gold-light transition-colors">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="min-w-0 flex-1">
+                                            <span class="block text-xs uppercase tracking-widest text-stone-400 mb-1">Email</span>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <a href="mailto:ryan.garcia24@gmail.com" class="font-sans text-base sm:text-lg text-stone-100 hover:text-gold-light transition-colors break-all">
+                                                    ryan.garcia24@gmail.com
+                                                </a>
+                                                <button id="copy-email-btn" type="button" title="Copy Email" class="px-2.5 py-1 text-[11px] font-serif uppercase tracking-wider rounded-md border border-gold/30 text-gold-pale hover:bg-gold/20 transition-colors">
+                                                    Copy
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gold/15 text-xs text-stone-400 font-editorial italic text-base">
+                                Reach out for mythological collaborations, lore inquiries, or epic storytelling.
+                            </div>
+                        </div>
+
+                        <!-- Follow Me Links -->
+                        <div class="rounded-xl border border-gold/20 bg-obsidian/75 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-sm uppercase tracking-[0.22em] text-gold mb-6 flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rotate-45 bg-gold-light"></span>
+                                    <span>Follow Me</span>
+                                </h3>
+
+                                <div class="space-y-3.5">
+                                    <!-- Facebook -->
+                                    <a href="https://www.facebook.com/rkg.epicbites/" target="_blank" rel="noopener noreferrer"
+                                       class="group flex items-center justify-between p-3.5 rounded-xl border border-gold/20 bg-basalt/80 hover:border-gold-light hover:bg-basaltLight transition-all">
+                                        <div class="flex items-center gap-3.5">
+                                            <span class="w-9 h-9 rounded-lg bg-obsidian border border-gold/25 flex items-center justify-center text-gold-light group-hover:scale-105 transition-transform">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                                </svg>
+                                            </span>
+                                            <span class="font-serif text-sm tracking-wider text-stone-100 group-hover:text-gold-pale">Facebook</span>
+                                        </div>
+                                        <svg class="w-4 h-4 text-gold/60 group-hover:text-gold-light group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                    </a>
+
+                                    <!-- YouTube -->
+                                    <a href="https://www.youtube.com/@RKGsEpicBites" target="_blank" rel="noopener noreferrer"
+                                       class="group flex items-center justify-between p-3.5 rounded-xl border border-gold/20 bg-basalt/80 hover:border-gold-light hover:bg-basaltLight transition-all">
+                                        <div class="flex items-center gap-3.5">
+                                            <span class="w-9 h-9 rounded-lg bg-obsidian border border-gold/25 flex items-center justify-center text-gold-light group-hover:scale-105 transition-transform">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                                </svg>
+                                            </span>
+                                            <span class="font-serif text-sm tracking-wider text-stone-100 group-hover:text-gold-pale">YouTube</span>
+                                        </div>
+                                        <svg class="w-4 h-4 text-gold/60 group-hover:text-gold-light group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                    </a>
+
+                                    <!-- Linktree -->
+                                    <a href="https://linktr.ee/ryangarcia24" target="_blank" rel="noopener noreferrer"
+                                       class="group flex items-center justify-between p-3.5 rounded-xl border border-gold/20 bg-basalt/80 hover:border-gold-light hover:bg-basaltLight transition-all">
+                                        <div class="flex items-center gap-3.5">
+                                            <span class="w-9 h-9 rounded-lg bg-obsidian border border-gold/25 flex items-center justify-center text-gold-light group-hover:scale-105 transition-transform">
+                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                                    <path d="M13.51 5.853l4.005-4.117 2.325 2.381-4.201 4.005h5.909v3.305h-5.937l4.229 4.108-2.325 2.334-5.741-5.769-5.741 5.769-2.325-2.334 4.229-4.108H2V8.122h5.909L3.708 4.117l2.325-2.381 4.005 4.117V0h3.472v5.853zM10.038 16.16h3.472v7.84h-3.472v-7.84z"/>
+                                                </svg>
+                                            </span>
+                                            <span class="font-serif text-sm tracking-wider text-stone-100 group-hover:text-gold-pale">Linktree</span>
+                                        </div>
+                                        <svg class="w-4 h-4 text-gold/60 group-hover:text-gold-light group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER (With Tasteful Butterfly Emblem Motif & Copyright)
+    ========================================================== -->
+    <footer class="relative z-10 border-t border-gold/20 bg-obsidian py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center space-y-5">
+            
+            <!-- Ornate Crest with Subtle Butterfly Emblem Motif -->
+            <div class="flex items-center gap-4">
+                <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold/50"></span>
+                <div class="w-10 h-10 rounded-full border border-gold/35 bg-basalt flex items-center justify-center shadow-gold-glow" title="Psyche / Transformation Emblem">
+                    <span class="text-lg leading-none select-none" role="img" aria-label="Butterfly Emblem">🦋</span>
+                </div>
+                <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold/50"></span>
+            </div>
+
+            <p class="font-serif text-xs sm:text-sm tracking-[0.2em] text-stone-400">
+                &copy; 2026 RKG's EPIC BITES. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         ORACLE SCROLL PREVIEW MODAL (Interactive Card Explorer)
+    ========================================================== -->
+    <div id="oracle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Backdrop -->
+        <div id="oracle-modal-backdrop" class="fixed inset-0 bg-obsidian/85 backdrop-blur-md transition-opacity"></div>
+
+        <!-- Modal Panel -->
+        <div class="relative z-10 w-full max-w-2xl rounded-2xl border border-gold/50 bg-gradient-to-b from-basaltLight to-obsidian p-6 sm:p-10 shadow-2xl overflow-hidden">
+            <!-- Top Glow Line -->
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold-light to-transparent"></div>
+
+            <!-- Close Button -->
+            <button id="close-modal-btn" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-xl border border-gold/30 bg-basalt/90 text-gold-pale hover:text-white hover:border-gold-light flex items-center justify-center transition-colors" aria-label="Close Oracle Scroll">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                <!-- Sigil Display -->
+                <div id="modal-sigil" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border border-gold/40 bg-obsidian/90 flex items-center justify-center shrink-0 p-4 shadow-gold-glow text-gold-light">
                 </div>
 
-                <div class="row">
+                <!-- Pantheon Details -->
+                <div class="text-center sm:text-left flex-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/25 bg-obsidian/70 mb-2">
+                        <span id="modal-index" class="font-serif text-[11px] uppercase tracking-[0.25em] text-gold-light">Archive I</span>
+                        <span class="text-gold/40">•</span>
+                        <span id="modal-route" class="font-mono text-[11px] text-stone-400">chinese.html</span>
+                    </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="thailand.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\thailand.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Thai Mythology</p>
-                    </div></a>
+                    <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-gold-pale mb-3">
+                        Chinese Mythology
+                    </h3>
 
+                    <p id="modal-lore" class="font-editorial text-lg sm:text-xl text-stone-200 leading-relaxed mb-5">
+                        Lore summary appears here.
+                    </p>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="indonesia.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\indonesia.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Indonesian Mythology</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="philippines.html" style="color: cyan; text-decoration: none;">
-                            <img src="images\philippines.png" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Filipino Mythology</p>
-                    </div></a>
-
-                </div>
-
-
-    </section>
-
-    <!-- Contact Us -->
-
-
-
-    <section id="Contact" class="text-white py-5">
-
-        <div class="container">
-
-            <div class="text-center">
-
-
-
-                <div class="row">
-
-                    <div class="col-md-6">
-
-
-                        <h1 class="display-4 fw-bold">Contact Us</h1>
-                        <h3 class="text-info">Get in Touch</h3>
-
-                        <br><br>
-
-                        <div class="contact-info">
-                            <p class="lead mt-3">
-                                <strong>Phone</strong><br>
-                                <a href="https://wa.me/00971501592590" target="_blank" style="color: cyan; text-decoration: none;">+971 50 159 2590</a>
-                            </p>
-
-                            <p class="lead mt-3">
-                                <strong>Email</strong><br>
-                                <a href="mailto:ryan.garcia24@gmail.com" target="_blank" style="color: cyan; text-decoration: none;">ryan.garcia24@gmail.com</a>
-                            </p>
-
-                            <p class="lead mt-3">
-                                <strong>Follow Me</strong><br>
-                                <a href="https://www.facebook.com/rkg.epicbites/" target="_blank" style="color: cyan; text-decoration: none;">
-                                <img src="images\facebook-icon-logo-svgrepo-com.svg" width="30" height="30"></a> &nbsp
-                                <a href="https://www.youtube.com/@RKGsEpicBites/playlists" target="_blank" style="color: cyan; text-decoration: none;">
-                                <img src="images\youtube-icon-svgrepo-com.svg" width="40" height="40"></a>
-                                <a href="https://linktr.ee/ryangarcia24" target="_blank" style="color: cyan; text-decoration: none;">
-                                <img src="images\linktree-seeklogo.svg" width="50" height="50"></a>
-
-                            </p>
+                    <!-- Key Figures Pills -->
+                    <div class="mb-6">
+                        <span class="block font-serif text-[11px] uppercase tracking-[0.22em] text-gold/80 mb-2">Key Figures & Motifs</span>
+                        <div id="modal-figures" class="flex flex-wrap justify-center sm:justify-start gap-2">
                         </div>
                     </div>
 
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2 border-t border-gold/15">
+                        <a id="modal-original-link" href="chinese.html"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-serif text-xs font-bold uppercase tracking-[0.18em] text-obsidian bg-gradient-to-r from-gold-dark via-gold-light to-gold hover:brightness-110 transition-all">
+                            <span>Open Pantheon Scroll</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@RKGsEpicBites" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-serif text-xs uppercase tracking-[0.18em] text-gold-pale border border-gold/35 bg-basalt hover:border-gold-light transition-colors">
+                            <span>Watch on YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                    <div class="col-md-6">
-                        <img src="images\contact_us.webp" width="400" style="border: 8px solid white; border-radius: 20px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" 
-                        class="img-fluid mb-5 float-animation" />
-                        
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl border border-gold/50 bg-basaltLight text-gold-pale shadow-gold-glow">
+            <span class="text-gold-light">✦</span>
+            <span id="toast-message" class="font-serif text-xs tracking-wider uppercase">Copied to clipboard</span>
+        </div>
+    </div>
 
+    <!-- =========================================================
+         JAVASCRIPT: 15 PANTHEONS DATA, MODAL, & CELESTIAL PARTICLES
+    ========================================================== -->
+    <script>
+        // Strictly preserved 15 Mythologies in exact order with bespoke vector sigils & lore
+        const MYTHOLOGIES = [
+            {
+                id: 1,
+                roman: 'I',
+                title: 'Chinese Mythology',
+                href: 'chinese.html',
+                subtitle: 'Celestial Bureaucracy & Cosmic Dragons',
+                aura: 'from-red-950/30 to-transparent',
+                lore: 'From Pangu separating heaven and earth to the Jade Emperor’s Celestial Court, Sun Wukong’s rebellion, and the elemental might of the Four Dragon Kings.',
+                figures: ['Jade Emperor', 'Sun Wukong', 'Nuwa', 'Four Dragon Kings'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="1.3" opacity="0.4"/>
+                    <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M32 14A9 9 0 0 1 32 32A9 9 0 0 0 32 50A18 18 0 0 1 32 14Z" fill="currentColor" opacity="0.85"/>
+                    <circle cx="32" cy="23" r="2.3" fill="#090A0F"/>
+                    <circle cx="32" cy="41" r="2.3" fill="currentColor"/>
+                    <path d="M10 32H14M50 32H54M32 10V14M32 50V54" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 2,
+                roman: 'II',
+                title: 'Japanese Mythology',
+                href: 'japanese.html',
+                subtitle: 'Kami, Shinto Gates & Yokai',
+                aura: 'from-rose-950/30 to-transparent',
+                lore: 'Born from the jeweled spear of Izanagi and Izanami, Japanese myth weaves the radiant sun goddess Amaterasu, storm-bringer Susanoo, and shape-shifting Kitsune.',
+                figures: ['Amaterasu', 'Susanoo', 'Tsukuyomi', 'Izanagi & Izanami'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="28" r="14" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+                    <path d="M12 18C22 21 42 21 52 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M16 25H48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M21 20V50M43 20V50" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 19V25" stroke="currentColor" stroke-width="2"/>
+                    <path d="M17 50H25M39 50H47" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 3,
+                roman: 'III',
+                title: 'Sumerian Mythology',
+                href: 'sumerian.html',
+                subtitle: 'Cradle of Civilization & The Anunnaki',
+                aura: 'from-amber-950/35 to-transparent',
+                lore: 'Inscribed on clay tablets in ancient Mesopotamia, discover Enki’s wisdom, Inanna’s descent into the underworld, and Gilgamesh’s quest for immortality.',
+                figures: ['Gilgamesh', 'Inanna', 'Enki', 'Anu'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>
+                    <polygon points="32,10 36,26 52,20 39,32 52,44 36,38 32,54 28,38 12,44 25,32 12,20 28,26" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.15"/>
+                    <circle cx="32" cy="32" r="5" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 4,
+                roman: 'IV',
+                title: 'Persian Mythology',
+                href: 'persian.html',
+                subtitle: 'Sacred Fire, Simurgh & Shahnameh',
+                aura: 'from-orange-950/30 to-transparent',
+                lore: 'The eternal cosmic struggle between Ahura Mazda’s light and Angra Mainyu’s shadow, guarded by the phoenix-like Simurgh and heroic Rostam.',
+                figures: ['Ahura Mazda', 'Simurgh', 'Rostam', 'Mithra'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="30" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M24 30C16 26 10 22 8 18C12 28 18 33 24 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M40 30C48 26 54 22 56 18C52 28 46 33 40 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M12 24C17 32 21 35 25 35M52 24C47 32 43 35 39 35" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M32 38L26 49H38L32 38Z" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M32 14V22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 5,
+                roman: 'V',
+                title: 'Maya Mythology',
+                href: 'maya.html',
+                subtitle: 'Popol Vuh, Hero Twins & Star Temples',
+                aura: 'from-emerald-950/30 to-transparent',
+                lore: 'Chronicled in the Popol Vuh, follow Hunahpu and Xbalanque into Xibalba to outwit the Lords of Death under the watchful gaze of Kukulkan.',
+                figures: ['Kukulkan', 'Hero Twins', 'Chaac', 'Ix Chel'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M10 50H54L48 42H16L10 50Z" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M16 42H48L42 34H22L16 42Z" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M22 34H42L37 26H27L22 34Z" stroke="currentColor" stroke-width="1.7"/>
+                    <rect x="27" y="18" width="10" height="8" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M29 50L31 26M35 50L33 26" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="32" cy="11" r="2.5" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 6,
+                roman: 'VI',
+                title: 'Aztec Mythology',
+                href: 'aztec.html',
+                subtitle: 'The Five Suns & Feathered Serpent',
+                aura: 'from-amber-900/30 to-transparent',
+                lore: 'A cosmos forged through divine sacrifice across five eras, ruled by Quetzalcoatl, Tezcatlipoca, and Huitzilopochtli atop Tenochtitlan.',
+                figures: ['Quetzalcoatl', 'Huitzilopochtli', 'Tezcatlipoca', 'Mictlantecuhtli'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="32" cy="32" r="8" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M32 6L35 14H29L32 6ZM32 58L35 50H29L32 58ZM6 32L14 29V35L6 32ZM58 32L50 29V35L58 32Z" fill="currentColor"/>
+                    <circle cx="32" cy="32" r="3" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 7,
+                roman: 'VII',
+                title: 'Roman Mythology',
+                href: 'roman.html',
+                subtitle: 'Imperial Eagles, Mars & Capitoline Gods',
+                aura: 'from-purple-950/30 to-transparent',
+                lore: 'From Romulus and Remus to Jupiter Optimus Maximus and Janus of the thresholds, myths forged for an eternal empire.',
+                figures: ['Jupiter', 'Mars', 'Minerva', 'Janus'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M20 48C13 41 11 30 16 20C18 16 21 13 24 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M44 48C51 41 53 30 48 20C46 16 43 13 40 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M24 49L32 45L40 49" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M14 28L18 30M13 35L18 36M16 42L20 42M50 28L46 30M51 35L46 36M48 42L44 42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <polygon points="32,16 34.5,23 42,23 36,27.5 38,35 32,30.5 26,35 28,27.5 22,23 29.5,23" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/>
+                </svg>`
+            },
+            {
+                id: 8,
+                roman: 'VIII',
+                title: 'Norse Mythology',
+                href: 'norse.html',
+                subtitle: 'Yggdrasil, Asgard & The Twilight of Ragnarok',
+                aura: 'from-sky-950/35 to-transparent',
+                lore: 'Held within the cosmic ash tree Yggdrasil, Odin’s search for wisdom, Thor’s thunderous Mjolnir, and Loki’s mischief march toward Ragnarok.',
+                figures: ['Odin', 'Thor', 'Loki', 'Freya'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <polygon points="32,12 46,36 18,36" stroke="currentColor" stroke-width="2"/>
+                    <polygon points="24,22 38,46 10,46" stroke="currentColor" stroke-width="2"/>
+                    <polygon points="40,22 54,46 26,46" stroke="currentColor" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 9,
+                roman: 'IX',
+                title: 'Egyptian Mythology',
+                href: 'egypt.html',
+                subtitle: 'Solar Barge of Ra & Scales of Ma’at',
+                aura: 'from-yellow-900/30 to-transparent',
+                lore: 'Along the eternal Nile, Ra sails the Duat each night while Osiris, Isis, and Anubis weigh mortal hearts against the feather of truth.',
+                figures: ['Ra', 'Anubis', 'Isis', 'Osiris'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M12 28C19 20 33 18 46 24C50 26 52 28 52 28C45 35 31 37 18 32C15 31 12 28 12 28Z" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="31" cy="27" r="5" fill="currentColor"/>
+                    <path d="M14 21C22 14 38 13 50 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M31 35V46C31 50 27 52 24 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M31 38L21 45" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 10,
+                roman: 'X',
+                title: 'Indian Mythology',
+                href: 'india.html',
+                subtitle: 'Cosmic Cycles, Trimurti & Great Epics',
+                aura: 'from-orange-900/35 to-transparent',
+                lore: 'Vast cosmic yugas shaped by Brahma, Vishnu, and Shiva, soaring through the Ramayana, Mahabharata, and the fierce grace of Durga.',
+                figures: ['Shiva', 'Vishnu', 'Durga', 'Hanuman'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M32 10V54" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M20 18C20 27 25 31 32 31C39 31 44 27 44 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M32 10L29 15M32 10L35 15M20 18L17.5 22.5M20 18L23 22M44 18L41 22M44 18L46.5 22.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M25 39H39M27 43H37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 11,
+                roman: 'XI',
+                title: 'Greek Mythology',
+                href: 'greek.html',
+                subtitle: 'Mount Olympus, Titans & Odyssey',
+                aura: 'from-blue-950/35 to-transparent',
+                lore: 'From the Titanomachy to Zeus’s lightning, Athena’s wisdom, and the perilous voyages of Odysseus, Perseus, and Heracles.',
+                figures: ['Zeus', 'Athena', 'Poseidon', 'Hades'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M16 18H48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M14 23H50" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M21 23V46M28.5 23V46M35.5 23V46M43 23V46" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 46H49M12 51H52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M16 18L32 10L48 18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>`
+            },
+            {
+                id: 12,
+                roman: 'XII',
+                title: 'Vietnamese Mythology',
+                href: 'vietnam.html',
+                subtitle: 'Dragon Lord, Mountain Fairy & Bronze Drums',
+                aura: 'from-teal-950/30 to-transparent',
+                lore: 'Rooted in the union of Dragon Lord Lac Long Quan and Mountain Fairy Au Co, alongside the Four Immortals and heroic Saint Giong.',
+                figures: ['Lac Long Quan', 'Au Co', 'Son Tinh', 'Thanh Giong'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.6"/>
+                    <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>
+                    <polygon points="32,17 34.5,27.5 45,25 36.5,32 45,39 34.5,36.5 32,47 29.5,36.5 19,39 27.5,32 19,25 29.5,27.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 13,
+                roman: 'XIII',
+                title: 'Thai Mythology',
+                href: 'thailand.html',
+                subtitle: 'Garuda, Phaya Naga & Himavanta Forest',
+                aura: 'from-amber-950/35 to-transparent',
+                lore: 'Where celestial Garuda soars above the Mekong’s mystical Phaya Naga serpents and the legendary Ramakien unfolds.',
+                figures: ['Phaya Naga', 'Garuda', 'Phra Ram', 'Kinnaree'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M32 10C29 18 25 22 25 28C25 32 28 34 32 34C36 34 39 32 39 28C39 22 35 18 32 10Z" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M22 26C16 28 13 33 16 39C18 42 23 41 26 38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M42 26C48 28 51 33 48 39C46 42 41 41 38 38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M18 46H46L42 52H22L18 46Z" stroke="currentColor" stroke-width="1.8"/>
+                </svg>`
+            },
+            {
+                id: 14,
+                roman: 'XIV',
+                title: 'Indonesian Mythology',
+                href: 'indonesia.html',
+                subtitle: 'Archipelago Spirits, Barong & Nyi Roro Kidul',
+                aura: 'from-emerald-950/30 to-transparent',
+                lore: 'Across thousands of volcanic islands, witness the eternal dance of Barong and Rangda, Garuda’s quest for Amrita, and the Queen of the Southern Sea.',
+                figures: ['Barong', 'Nyi Roro Kidul', 'Garuda Wisnu', 'Dewi Sri'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <path d="M32 10L37 22L50 20L41 30L48 42L35 39L32 52L29 39L16 42L23 30L14 20L27 22L32 10Z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity="0.14"/>
+                    <circle cx="32" cy="31" r="6" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="32" cy="31" r="2" fill="currentColor"/>
+                </svg>`
+            },
+            {
+                id: 15,
+                roman: 'XV',
+                title: 'Filipino Mythology',
+                href: 'philippines.html',
+                subtitle: 'Bathala, Bakunawa & Anito Guardians',
+                aura: 'from-indigo-950/35 to-transparent',
+                lore: 'From Bathala’s creation and the moon-devouring sea dragon Bakunawa to Maria Makiling, Mayari, and the fearless warriors of pre-colonial epics.',
+                figures: ['Bathala', 'Bakunawa', 'Mayari', 'Maria Makiling'],
+                svg: `<svg viewBox="0 0 64 64" fill="none" class="w-11 h-11 text-gold-light">
+                    <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.18"/>
+                    <path d="M32 8V17M32 47V56M8 32H17M47 32H56M15 15L21.5 21.5M42.5 42.5L49 49M49 15L42.5 21.5M21.5 42.5L15 49" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        // Render the 15 Mythology Cards in Exact Order
+        const gridEl = document.getElementById('mythology-grid');
+
+        MYTHOLOGIES.forEach((myth) => {
+            const card = document.createElement('article');
+            card.className = 'myth-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group';
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Explore ${myth.title}`);
+
+            card.innerHTML = `
+                <div class="absolute inset-0 rounded-2xl bg-gradient-to-br ${myth.aura} opacity-60 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <!-- Top Row: Roman Numeral & Subtle Route Badge -->
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-xs tracking-[0.28em] text-gold/75 uppercase">
+                            Pantheon ${myth.roman}
+                        </span>
+                        <span class="w-7 h-7 rounded-full border border-gold/25 bg-obsidian/70 flex items-center justify-center text-gold/70 group-hover:text-gold-light group-hover:border-gold-light transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </span>
                     </div>
 
+                    <!-- Sigil Emblem -->
+                    <div class="sigil-wrapper w-16 h-16 rounded-2xl border border-gold/30 bg-obsidian/85 flex items-center justify-center mb-5 shadow-inner">
+                        ${myth.svg}
+                    </div>
 
+                    <!-- Exact Title -->
+                    <h3 class="font-serif font-bold text-xl sm:text-2xl text-gold-pale group-hover:text-white transition-colors mb-2">
+                        ${myth.title}
+                    </h3>
 
-    </section>
+                    <!-- Subtitle -->
+                    <p class="font-editorial italic text-base sm:text-lg text-stone-300/90 leading-snug mb-5">
+                        ${myth.subtitle}
+                    </p>
+                </div>
 
-    <br><br>
+                <!-- Bottom Action Footer -->
+                <div class="relative z-10 pt-4 border-t border-gold/15 flex items-center justify-between">
+                    <span class="font-serif text-[11px] uppercase tracking-[0.22em] text-gold-light/90 group-hover:text-gold-pale">
+                        Consult Oracle
+                    </span>
+                    <a href="${myth.href}" onclick="event.stopPropagation()" class="font-mono text-[11px] text-stone-400 hover:text-gold-light underline decoration-gold/40 underline-offset-4 transition-colors" title="Direct Link: ${myth.href}">
+                        ${myth.href}
+                    </a>
+                </div>
+            `;
 
-<button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+            // Open interactive Oracle Scroll Modal on click or Enter key
+            card.addEventListener('click', () => openOracleModal(myth));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openOracleModal(myth);
+                }
+            });
 
-    <!-- Footer -->
+            gridEl.appendChild(card);
+        });
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG's EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+        // Oracle Modal Logic
+        const modal = document.getElementById('oracle-modal');
+        const modalBackdrop = document.getElementById('oracle-modal-backdrop');
+        const closeModalBtn = document.getElementById('close-modal-btn');
 
+        function openOracleModal(myth) {
+            document.getElementById('modal-sigil').innerHTML = myth.svg;
+            document.getElementById('modal-index').textContent = `Pantheon ${myth.roman}`;
+            document.getElementById('modal-route').textContent = myth.href;
+            document.getElementById('modal-title').textContent = myth.title;
+            document.getElementById('modal-lore').textContent = myth.lore;
+            document.getElementById('modal-original-link').setAttribute('href', myth.href);
 
+            const figuresContainer = document.getElementById('modal-figures');
+            figuresContainer.innerHTML = myth.figures.map(fig => `
+                <span class="px-3 py-1 rounded-lg border border-gold/25 bg-obsidian/80 font-serif text-xs text-gold-pale">
+                    ${fig}
+                </span>
+            `).join('');
 
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
 
+        function closeOracleModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
 
+        closeModalBtn.addEventListener('click', closeOracleModal);
+        modalBackdrop.addEventListener('click', closeOracleModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeOracleModal();
+            }
+        });
 
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
 
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
 
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
 
+        // Copy Email with Custom Toast Notification (No alert)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const toastEl = document.getElementById('toast-notification');
+        const toastMsgEl = document.getElementById('toast-message');
+        let toastTimeout;
 
+        function showToast(message) {
+            toastMsgEl.textContent = message;
+            toastEl.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
 
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'ryan.garcia24@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied: ryan.garcia24@gmail.com');
+            } catch (err) {
+                showToast('ryan.garcia24@gmail.com');
+            }
+            document.body.removeChild(tempInput);
+        });
 
+        // Ambient Celestial Dust & Golden Embers Particle Canvas
+        window.addEventListener('load', () => {
+            const canvas = document.getElementById('celestial-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
 
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
 
+            function initParticles() {
+                const count = Math.min(55, Math.floor((width * height) / 24000));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.22,
+                    vy: -(Math.random() * 0.35 + 0.1),
+                    alpha: Math.random() * 0.55 + 0.15,
+                    pulseSpeed: Math.random() * 0.015 + 0.005,
+                    pulseOffset: Math.random() * Math.PI * 2
+                }));
+            }
 
+            let tick = 0;
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                tick += 1;
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
                     }
-                };
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+                    const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(tick * p.pulseSpeed + p.pulseOffset));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 208, 107, ${currentAlpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+        });
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-

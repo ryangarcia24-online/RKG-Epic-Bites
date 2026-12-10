@@ -1,279 +1,981 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Myths | Chronicles of Chinese Mythology</title>
+	
+	   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Noto Serif & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        imperial: {
+                            crimson: '#7A1212',
+                            deepRed: '#4A0808',
+                            gold: '#D4AF37',
+                            brightGold: '#F3C65F',
+                            jade: '#009E60',
+                            darkJade: '#064E3B',
+                            obsidian: '#0B0B0E',
+                            charcoal: '#141419',
+                            parchment: '#F5EFE0',
+                            ink: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        chinese: ['Noto Serif SC', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'cloud-pattern': "radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(122, 18, 18, 0.15) 0%, transparent 50%)"
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Imperial Scrollbar & Ornate Accents */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7A1212;
+            border-radius: 9999px;
+            border: 1px solid #D4AF37;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
 
+        /* Traditional Chinese Lattice & Fretwork Helpers */
+        .imperial-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: inset 0 0 24px rgba(122, 18, 18, 0.25), 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        .imperial-card {
+            background: linear-gradient(145deg, rgba(22, 20, 26, 0.95) 0%, rgba(13, 12, 16, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        .imperial-card:hover {
+            transform: translateY(-6px);
+            border-color: #D4AF37;
+            box-shadow: 0 18px 40px -10px rgba(212, 175, 55, 0.2), 0 0 20px rgba(122, 18, 18, 0.35);
+        }
 
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #F3C65F 0%, #D4AF37 50%, #AA8219 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
+        .crimson-seal {
+            background: #8B0000;
+            border: 1.5px solid #F3C65F;
+            box-shadow: 0 0 12px rgba(139, 0, 0, 0.7);
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Modal Scroll Parchment Texture */
+        .parchment-modal {
+            background: linear-gradient(180deg, #19161D 0%, #100E13 100%);
+            border: 2px solid #D4AF37;
+        }
+    </style>
 </head>
+<body class="bg-imperial-obsidian text-stone-200 font-sans antialiased selection:bg-imperial-crimson selection:text-imperial-brightGold overflow-x-hidden">
 
+    <!-- Ambient Celestial Embers Canvas -->
+    <canvas id="celestial-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
 
-<body>
+    <!-- Top Navigation Bar (Preserving Multi-Section Showcase Header Structure) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-imperial-obsidian/85 backdrop-blur-md border-b border-imperial-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Emblem & Title -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl crimson-seal flex items-center justify-center transform group-hover:rotate-3 transition-transform">
+                        <span class="font-chinese text-imperial-brightGold text-xl font-bold tracking-tighter">神話</span>
+                    </div>
+                    <div>
+                        <span class="block font-display text-lg sm:text-xl font-bold tracking-wider gold-text-gradient">RKG EPIC BITES</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-[0.25em] text-stone-400">Chinese Pantheon</span>
+                    </div>
+                </a>
 
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm font-medium text-stone-300 hover:text-imperial-brightGold transition-colors tracking-wide">Sanctuary</a>
+                    <a href="#pantheon" class="text-sm font-medium text-stone-300 hover:text-imperial-brightGold transition-colors tracking-wide">Deities & Legends</a>
+                    <a href="#four-symbols" class="text-sm font-medium text-stone-300 hover:text-imperial-brightGold transition-colors tracking-wide">Four Symbols</a>
+                    <a href="#chronicles" class="text-sm font-medium text-stone-300 hover:text-imperial-brightGold transition-colors tracking-wide">Cosmic Timeline</a>
+                    <a href="#realms" class="text-sm font-medium text-stone-300 hover:text-imperial-brightGold transition-colors tracking-wide">Celestial Realms</a>
+                </nav>
 
+                <!-- Action & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <button id="random-myth-btn" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl text-xs font-display font-semibold uppercase tracking-wider bg-imperial-crimson/80 hover:bg-imperial-crimson text-imperial-brightGold border border-imperial-gold/50 transition-all shadow-lg hover:shadow-imperial-gold/20">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        Divine Oracle
+                    </button>
 
-     <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-imperial-charcoal border border-imperial-gold/30 text-imperial-brightGold hover:bg-imperial-crimson/40 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-</nav>
 
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-imperial-charcoal/95 border-b border-imperial-gold/30 px-4 pt-2 pb-5 space-y-2">
+            <a href="#hero" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-200 hover:bg-imperial-crimson/50 hover:text-imperial-brightGold">Sanctuary</a>
+            <a href="#pantheon" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-200 hover:bg-imperial-crimson/50 hover:text-imperial-brightGold">Deities & Legends</a>
+            <a href="#four-symbols" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-200 hover:bg-imperial-crimson/50 hover:text-imperial-brightGold">Four Auspicious Beasts</a>
+            <a href="#chronicles" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-200 hover:bg-imperial-crimson/50 hover:text-imperial-brightGold">Cosmic Timeline</a>
+            <a href="#realms" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-200 hover:bg-imperial-crimson/50 hover:text-imperial-brightGold">Celestial Realms</a>
+        </div>
+    </header>
 
-    <!-- Chinese Mythology-->
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
+        <!-- Decorative Radial Imperial Aura -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(122,18,18,0.35)_0%,_rgba(11,11,14,0.95)_75%)] pointer-events-none"></div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+        <!-- Ornamental Corner Fretwork SVG Frames -->
+        <svg class="hidden lg:block absolute top-24 left-8 w-28 h-28 text-imperial-gold/30 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 95 V5 H95 M15 85 V15 H85 M25 75 V25 H50 V50 H25"/>
+        </svg>
+        <svg class="hidden lg:block absolute top-24 right-8 w-28 h-28 text-imperial-gold/30 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 95 V5 H95 M15 85 V15 H85 M25 75 V25 H50 V50 H25"/>
+        </svg>
 
-        <div class="container">
-            <div class="text-center">
+        <div class="relative max-w-5xl mx-auto text-center">
+            <!-- Imperial Crest Badge -->
+            <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-imperial-crimson/30 border border-imperial-gold/40 mb-8 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-imperial-brightGold animate-ping"></span>
+                <span class="text-xs font-display uppercase tracking-[0.25em] text-imperial-brightGold">華夏上古神話 • Ancient Celestial Chronicles</span>
+            </div>
 
+            <!-- Decorative SVG Celestial Sun & Dragon Emblem -->
+            <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-6 animate-float flex items-center justify-center rounded-full bg-gradient-to-b from-imperial-crimson/60 to-imperial-obsidian border-2 border-imperial-gold shadow-[0_0_40px_rgba(212,175,55,0.35)]">
+                <svg class="w-16 h-16 text-imperial-brightGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="32" cy="32" r="24" stroke-dasharray="4 3"/>
+                    <circle cx="32" cy="32" r="14"/>
+                    <path d="M32 4V12M32 52V60M4 32H12M52 32H60M12.2 12.2L17.8 17.8M46.2 46.2L51.8 51.8M51.8 12.2L46.2 17.8M17.8 46.2L12.2 51.8"/>
+                    <path d="M25 32C25 28.134 28.134 25 32 25C35.866 25 39 28.134 39 32C39 35.866 35.866 39 32 39" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
 
-                <h1 class="display-4 fw-bold">Chinese Mythology</h1>
+            <!-- Main Headline -->
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">
+                <span class="block text-stone-100">Legends of the</span>
+                <span class="block gold-text-gradient mt-1">Celestial Empire</span>
+            </h1>
 
+            <!-- Subtitle -->
+            <p class="font-serif text-xl sm:text-2xl text-stone-300 max-w-3xl mx-auto leading-relaxed mb-10">
+                Journey beyond the Jade Gates into the primordial cosmos of Chinese mythology—where Pangu severed chaos, Nuwa mended the shattered heavens, and immortal guardians command the four winds.
+            </p>
 
-                <p class="lead mt-3">Chinese mythology is a vibrant tapestry of Taoist, Buddhist, and folk traditions that have evolved over thousands of years. From the creation of the cosmos to the antics of a rebellious monkey, these stories remain deeply embedded in modern culture.</p>
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pantheon" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-imperial-crimson via-red-800 to-imperial-crimson hover:from-red-700 hover:to-red-800 text-imperial-brightGold font-display font-bold text-sm uppercase tracking-widest border border-imperial-gold shadow-[0_10px_25px_rgba(122,18,18,0.6)] transition-all transform hover:-translate-y-0.5">
+                    Explore the Pantheon
+                </a>
+                <a href="#four-symbols" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-imperial-charcoal/90 hover:bg-imperial-charcoal text-stone-200 hover:text-imperial-brightGold font-display font-semibold text-sm uppercase tracking-widest border border-imperial-gold/40 transition-all">
+                    Four Auspicious Beasts
+                </a>
+            </div>
 
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dSOKqLzssQE" style="color: cyan; text-decoration: none;">
-                            <img src="images\eight_Immortals.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Eight Immortals</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/wVurM_CRfJ8" style="color: cyan; text-decoration: none;">
-                            <img src="images\dragon_kings.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Dragon Kings</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WHwGK0HGGlE" style="color: cyan; text-decoration: none;">
-                            <img src="images\guanyin.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Guanyin</p>
-                    </div></a>
-
+            <!-- Quick Mythological Stats Banner -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16 pt-8 border-t border-imperial-gold/20">
+                <div class="p-3 rounded-2xl bg-imperial-charcoal/50 border border-imperial-gold/15">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-imperial-brightGold">5,000+</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Years of Lore</div>
                 </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/JOX2_76qBYk" style="color: cyan; text-decoration: none;">
-                            <img src="images\jade_emperor.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Jade Emperor</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=WM4QSyrr20s" style="color: cyan; text-decoration: none;">
-                            <img src="images\lady_meng_jiang.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Lady Meng Jiang</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/evZ7TPQ31uk" style="color: cyan; text-decoration: none;">
-                            <img src="images\butterfly_lovers.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Butterfly Lovers</p>
-                    </div></a>
-
+                <div class="p-3 rounded-2xl bg-imperial-charcoal/50 border border-imperial-gold/15">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-imperial-brightGold">36</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Celestial Heavens</div>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/54kJkNtaWJs" style="color: cyan; text-decoration: none;">
-                            <img src="images\legend_of_the_white_snake.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Legend of the White Snake</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=724pUiEufIc" style="color: cyan; text-decoration: none;">
-                            <img src="images\cowherd_and_weaver_girl.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Cowherd and Weaver Girl</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/jsiDpZEjbzM" style="color: cyan; text-decoration: none;">
-                            <img src="images\nezha_the_lotus_prince.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Nezha the Lotus Prince</p>
-                    </div></a>
-
+                <div class="p-3 rounded-2xl bg-imperial-charcoal/50 border border-imperial-gold/15">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-imperial-jade">4</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Cardinal Guardians</div>
                 </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/s73u1b2di0o" style="color: cyan; text-decoration: none;">
-                            <img src="images\chang’e_and_the_moon.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Chang’e and the Moon</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/nvPMfJ3MnL0" style="color: cyan; text-decoration: none;">
-                            <img src="images\hou_yi_and_the_ten_suns.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hou Yi and the Ten Suns</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/5HUQQ2BONrs" style="color: cyan; text-decoration: none;">
-                            <img src="images\sun_wukong.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Sun Wukong (The Monkey King)</p>
-                    </div></a>
-
+                <div class="p-3 rounded-2xl bg-imperial-charcoal/50 border border-imperial-gold/15">
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-imperial-brightGold">8</div>
+                    <div class="text-xs uppercase tracking-widest text-stone-400 mt-1">Daoist Immortals</div>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/cC-76WV7P0A" style="color: cyan; text-decoration: none;">
-                            <img src="images\legend_of_the_zodiac.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Legend of the Zodiac</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dK5Cnzhv0BM" style="color: cyan; text-decoration: none;">
-                            <img src="images\pangu_and_the_cosmic_egg.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Pangu and the Cosmic Egg</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/FwmKGNzccIg" style="color: cyan; text-decoration: none;">
-                            <img src="images\nüwa_mends_the_heavens.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Nüwa Mends the Heavens</p>
-                    </div></a>
-
-                </div>
-
-
+            </div>
+        </div>
     </section>
 
-  
+    <!-- SECTION 2: FILTERABLE PANTHEON & DEITIES SHOWCASE GRID (Preserving Card Grid Showcase Structure) -->
+    <section id="pantheon" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-imperial-gold/20 bg-cloud-pattern">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="font-chinese text-imperial-gold text-lg tracking-widest block mb-2">諸神殿堂 • IMMORTAL ARCHIVE</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-stone-100 mb-4">Deities, Sages & Mythic Heroes</h2>
+                <p class="font-serif text-lg sm:text-xl text-stone-400">
+                    Discover the supreme sovereigns of Heaven, primordial creators of earth, and rebellious heroes who defied celestial decree.
+                </p>
+            </div>
 
- <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+            <!-- Interactive Filter & Search Controls -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-imperial-charcoal/80 p-4 rounded-2xl border border-imperial-gold/25 backdrop-blur-sm">
+                <!-- Category Filter Buttons -->
+                <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-display font-semibold uppercase tracking-wider bg-imperial-crimson text-imperial-brightGold border border-imperial-gold transition-all">
+                        All Legends
+                    </button>
+                    <button data-filter="primordial" class="filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold uppercase tracking-wider bg-imperial-obsidian/80 text-stone-300 hover:text-imperial-brightGold border border-imperial-gold/25 transition-all">
+                        Primordial Deities
+                    </button>
+                    <button data-filter="celestial" class="filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold uppercase tracking-wider bg-imperial-obsidian/80 text-stone-300 hover:text-imperial-brightGold border border-imperial-gold/25 transition-all">
+                        Celestial Court
+                    </button>
+                    <button data-filter="heroes" class="filter-btn px-4 py-2 rounded-xl text-xs font-display font-semibold uppercase tracking-wider bg-imperial-obsidian/80 text-stone-300 hover:text-imperial-brightGold border border-imperial-gold/25 transition-all">
+                        Mythic Heroes
+                    </button>
+                </div>
 
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="myth-search" placeholder="Search deity, weapon, realm..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/30 text-sm text-stone-200 placeholder-stone-500 focus:outline-none focus:border-imperial-brightGold transition-colors">
+                    <svg class="w-4 h-4 text-imperial-gold absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
 
-    <!-- Footer -->
+            <!-- Pantheon Showcase Cards Grid -->
+            <div id="pantheon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Populated dynamically via JavaScript for rich modal integration -->
+            </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+            <!-- Empty State for Search -->
+            <div id="empty-search" class="hidden text-center py-16 bg-imperial-charcoal/50 rounded-3xl border border-imperial-gold/20">
+                <p class="font-display text-xl text-imperial-brightGold mb-2">No Scrolls Found in the Celestial Archive</p>
+                <p class="text-sm text-stone-400">Try searching for another deity, sacred artifact, or reset your filter.</p>
+            </div>
+        </div>
+    </section>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+    <!-- SECTION 3: THE FOUR AUSPICIOUS BEASTS (Alternating Split Showcase Section) -->
+    <section id="four-symbols" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 bg-gradient-to-b from-imperial-obsidian via-[#13090C] to-imperial-obsidian border-t border-imperial-gold/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-chinese text-imperial-jade text-lg tracking-widest block mb-2">四象神獸 • GUARDIANS OF THE COSMOS</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-stone-100 mb-4">The Four Auspicious Beasts</h2>
+                <p class="font-serif text-lg sm:text-xl text-stone-400">
+                    In ancient Chinese astronomy and Taoist cosmology, four divine creatures stand eternal watch over the cardinal directions, seasons, and five elemental forces.
+                </p>
+            </div>
 
+            <!-- Alternating Split Feature Blocks -->
+            <div class="space-y-12">
+                <!-- 1. Azure Dragon of the East -->
+                <div class="imperial-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-emerald-950 to-imperial-obsidian border-2 border-imperial-jade/60 flex flex-col items-center justify-center p-6 shadow-[0_0_35px_rgba(0,158,96,0.25)] relative">
+                            <span class="absolute top-3 right-3 text-xs font-chinese px-2.5 py-1 rounded-lg bg-emerald-900/70 text-emerald-300 border border-emerald-500/30">東方青龍</span>
+                            <svg class="w-24 h-24 text-emerald-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 44C16 32 26 36 30 24C34 12 46 14 52 22C46 24 44 30 48 36C40 36 36 44 28 46C20 48 16 42 12 44Z" stroke-linejoin="round"/>
+                                <path d="M36 16L42 10M42 18L49 14M22 34L16 28" stroke-linecap="round"/>
+                                <circle cx="44" cy="21" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <span class="mt-3 font-display text-xs uppercase tracking-widest text-emerald-300">Wood • Spring • East</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-display uppercase tracking-wider">
+                            <span>Cardinal Guardian I</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-100">Qinglong — The Azure Dragon of the East</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                            Commanding the vernal rains, thunder, and the vital energy of spring, Qinglong is the supreme emblem of imperial authority, renewal, and cosmic harmony. Spanning seven eastern constellations, its serpentine form weaves through storm clouds to awaken dormant life across the mortal realm.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Element:</strong> Wood (木)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Virtue:</strong> Benevolence</span>
+                            <button onclick="openBeastModal('qinglong')" class="px-4 py-1.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 text-xs font-display uppercase tracking-wider transition-colors">
+                                Inspect Lore &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- 2. Vermilion Bird of the South -->
+                <div class="imperial-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-300 text-xs font-display uppercase tracking-wider">
+                            <span>Cardinal Guardian II</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-100">Zhuque — The Vermilion Bird of the South</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                            Wreathed in eternal celestial flames, Zhuque rules the southern heavens and the zenith of summer. Distinct from the Fenghuang, this radiant phoenix-like sovereign embodies purifying fire, boundless wisdom, and the ascending yang spirit that illuminates truth across the cosmos.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Element:</strong> Fire (火)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Virtue:</strong> Propriety</span>
+                            <button onclick="openBeastModal('zhuque')" class="px-4 py-1.5 rounded-xl bg-red-900/60 hover:bg-red-800 text-red-200 border border-red-500/40 text-xs font-display uppercase tracking-wider transition-colors">
+                                Inspect Lore &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-red-950 to-imperial-obsidian border-2 border-red-500/60 flex flex-col items-center justify-center p-6 shadow-[0_0_35px_rgba(220,38,38,0.25)] relative">
+                            <span class="absolute top-3 right-3 text-xs font-chinese px-2.5 py-1 rounded-lg bg-red-900/70 text-red-200 border border-red-500/30">南方朱雀</span>
+                            <svg class="w-24 h-24 text-red-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M32 12C28 20 14 22 10 32C18 32 24 36 26 44L20 52L32 46L44 52L38 44C40 36 46 32 54 32C50 22 36 20 32 12Z" stroke-linejoin="round"/>
+                                <path d="M32 12L32 6M28 9L32 6L36 9" stroke-linecap="round"/>
+                            </svg>
+                            <span class="mt-3 font-display text-xs uppercase tracking-widest text-red-300">Fire • Summer • South</span>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- 3. White Tiger of the West -->
+                <div class="imperial-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-stone-800 to-imperial-obsidian border-2 border-stone-300/60 flex flex-col items-center justify-center p-6 shadow-[0_0_35px_rgba(214,211,209,0.2)] relative">
+                            <span class="absolute top-3 right-3 text-xs font-chinese px-2.5 py-1 rounded-lg bg-stone-800 text-stone-200 border border-stone-400/30">西方白虎</span>
+                            <svg class="w-24 h-24 text-stone-200" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M16 24L12 16L22 20H42L52 16L48 24L52 38L32 50L12 38L16 24Z" stroke-linejoin="round"/>
+                                <path d="M26 24H38M29 20V28M35 20V28" stroke-linecap="round"/>
+                                <path d="M22 32L26 34M42 32L38 34M28 40L32 43L36 40" stroke-linecap="round"/>
+                            </svg>
+                            <span class="mt-3 font-display text-xs uppercase tracking-widest text-stone-300">Metal • Autumn • West</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-stone-800 border border-stone-400/40 text-stone-200 text-xs font-display uppercase tracking-wider">
+                            <span>Cardinal Guardian III</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-100">Baihu — The White Tiger of the West</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                            Lord of autumn gales, forged steel, and martial righteousness, Baihu only appears when a sovereign rules with unblemished virtue or when universal peace prevails. Bearing the sacred character 王 (King) upon its brow, the White Tiger wards off malevolent spirits and guards the western frontier.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Element:</strong> Metal (金)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Virtue:</strong> Righteousness</span>
+                            <button onclick="openBeastModal('baihu')" class="px-4 py-1.5 rounded-xl bg-stone-700/70 hover:bg-stone-600 text-stone-100 border border-stone-400/40 text-xs font-display uppercase tracking-wider transition-colors">
+                                Inspect Lore &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- 4. Black Tortoise of the North -->
+                <div class="imperial-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 order-2 lg:order-1 space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-500/40 text-sky-300 text-xs font-display uppercase tracking-wider">
+                            <span>Cardinal Guardian IV</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-100">Xuanwu — The Black Tortoise of the North</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                            Depicted as a primordial tortoise entwined with a mystical serpent, Xuanwu governs the deep abyssal waters of the North and the stillness of winter. Revered as the Mysterious Warrior and patron of longevity, Xuanwu bridges yin and yang, anchoring the earthly foundation against cosmic upheaval.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Element:</strong> Water (水)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-imperial-obsidian border border-imperial-gold/25 text-xs text-stone-300"><strong class="text-imperial-brightGold">Virtue:</strong> Wisdom</span>
+                            <button onclick="openBeastModal('xuanwu')" class="px-4 py-1.5 rounded-xl bg-sky-900/60 hover:bg-sky-800 text-sky-200 border border-sky-500/40 text-xs font-display uppercase tracking-wider transition-colors">
+                                Inspect Lore &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-br from-sky-950 to-imperial-obsidian border-2 border-sky-500/60 flex flex-col items-center justify-center p-6 shadow-[0_0_35px_rgba(14,165,233,0.25)] relative">
+                            <span class="absolute top-3 right-3 text-xs font-chinese px-2.5 py-1 rounded-lg bg-sky-900/70 text-sky-200 border border-sky-500/30">北方玄武</span>
+                            <svg class="w-24 h-24 text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <ellipse cx="32" cy="36" rx="18" ry="12"/>
+                                <path d="M22 36H42M32 24V48M25 28L39 44M39 28L25 44" stroke-opacity="0.7"/>
+                                <path d="M32 24C32 16 40 14 44 18C48 22 42 28 36 28" stroke-linecap="round"/>
+                                <circle cx="12" cy="36" r="3"/>
+                            </svg>
+                            <span class="mt-3 font-display text-xs uppercase tracking-widest text-sky-300">Water • Winter • North</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- SECTION 4: COSMIC CREATION & MYTHOLOGICAL TIMELINE -->
+    <section id="chronicles" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 border-t border-imperial-gold/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-chinese text-imperial-gold text-lg tracking-widest block mb-2">上古紀年 • EPOCHS OF LEGEND</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-stone-100 mb-4">Chronicles of Creation & Cataclysm</h2>
+                <p class="font-serif text-lg sm:text-xl text-stone-400">
+                    Trace the mythic ages from the primordial Cosmic Egg to the Great Deluge and the Celestial Pilgrimage.
+                </p>
+            </div>
 
+            <!-- Vertical Imperial Timeline -->
+            <div class="relative border-l-2 border-imperial-gold/40 ml-4 sm:ml-8 space-y-10 pl-8 sm:pl-12">
+                <!-- Era 1 -->
+                <div class="relative imperial-card rounded-2xl p-6 sm:p-8">
+                    <span class="absolute -left-[43px] sm:-left-[59px] top-7 w-6 h-6 rounded-full bg-imperial-crimson border-2 border-imperial-brightGold shadow-[0_0_15px_#D4AF37]"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-display uppercase tracking-widest text-imperial-brightGold">Epoch I • Primordial Chaos (混沌)</span>
+                        <span class="font-chinese text-sm text-stone-400">盤古開天</span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-100 mb-2">Pangu Separates Heaven and Earth</h3>
+                    <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                        For 18,000 years, the cosmos slumbered inside a formless black egg. Awakening within, the giant Pangu swung his divine axe to cleave Yin from Yang. For another 18,000 years he stood as a living pillar pushing Heaven upward until the sky was fixed; upon his passing, his breath became the wind, his eyes the Sun and Moon, and his veins the great rivers.
+                    </p>
+                </div>
 
+                <!-- Era 2 -->
+                <div class="relative imperial-card rounded-2xl p-6 sm:p-8">
+                    <span class="absolute -left-[43px] sm:-left-[59px] top-7 w-6 h-6 rounded-full bg-imperial-crimson border-2 border-imperial-brightGold shadow-[0_0_15px_#D4AF37]"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-display uppercase tracking-widest text-imperial-brightGold">Epoch II • Dawn of Humanity</span>
+                        <span class="font-chinese text-sm text-stone-400">女媧補天</span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-100 mb-2">Nuwa Sculpts Mortals & Mends the Shattered Sky</h3>
+                    <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                        Walking the lonely earth, the serpent-bodied goddess Nuwa molded humanity from Yellow River clay. When the water god Gonggong shattered Mount Buzhou—tearing open the celestial dome and unleashing raging floods—Nuwa smelted five-colored stones to seal the heavens and restored order to the world.
+                    </p>
+                </div>
 
+                <!-- Era 3 -->
+                <div class="relative imperial-card rounded-2xl p-6 sm:p-8">
+                    <span class="absolute -left-[43px] sm:-left-[59px] top-7 w-6 h-6 rounded-full bg-imperial-crimson border-2 border-imperial-brightGold shadow-[0_0_15px_#D4AF37]"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-display uppercase tracking-widest text-imperial-brightGold">Epoch III • The Ten Suns</span>
+                        <span class="font-chinese text-sm text-stone-400">后羿射日</span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-100 mb-2">Hou Yi Strikes Down Nine Scorching Suns</h3>
+                    <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                        When the ten three-legged sun crows of Di Jun rose simultaneously into the sky, the earth withered beneath unbearable heat. Armed with the Crimson Bow, the divine archer Hou Yi climbed Mount Kunlun and shot down nine suns, sparing the tenth to bring warmth and seasons to mankind.
+                    </p>
+                </div>
 
+                <!-- Era 4 -->
+                <div class="relative imperial-card rounded-2xl p-6 sm:p-8">
+                    <span class="absolute -left-[43px] sm:-left-[59px] top-7 w-6 h-6 rounded-full bg-imperial-crimson border-2 border-imperial-brightGold shadow-[0_0_15px_#D4AF37]"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-display uppercase tracking-widest text-imperial-brightGold">Epoch IV • Rebellion & Enlightenment</span>
+                        <span class="font-chinese text-sm text-stone-400">大鬧天宮</span>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-100 mb-2">Havoc in Heaven & The Journey Westward</h3>
+                    <p class="font-serif text-lg text-stone-300 leading-relaxed">
+                        Born from a magic stone atop Flower-Fruit Mountain, Sun Wukong defied the Jade Emperor's celestial armies single-handedly before being imprisoned beneath Five Elements Mountain. Five centuries later, redeemed by Guanyin's compassion, he escorted Tang Sanzang across eighty-one tribulations to retrieve sacred scriptures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- SECTION 5: SACRED REALMS & COSMOLOGY OVERVIEW -->
+    <section id="realms" class="relative py-20 px-4 sm:px-6 lg:px-8 z-10 bg-imperial-charcoal/60 border-t border-imperial-gold/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-chinese text-imperial-gold text-lg tracking-widest block mb-2">三界六道 • MYTHIC GEOGRAPHY</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-stone-100 mb-4">Realms of the Chinese Cosmos</h2>
+                <p class="font-serif text-lg sm:text-xl text-stone-400">
+                    From the cloud-wrapped palaces of the Jade Emperor to the crystalline abyss of the Four Dragon Kings.
+                </p>
+            </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Realm 1 -->
+                <div class="imperial-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-imperial-crimson/50 border border-imperial-gold/40 flex items-center justify-center text-imperial-brightGold font-chinese text-xl font-bold mb-5">天</div>
+                        <h3 class="font-display text-xl font-bold text-stone-100 mb-3">Tianting — The Celestial Court</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed mb-4">
+                            Guarded by the Four Heavenly Kings at the Southern Heavenly Gate, Tianting is the bureaucratic zenith of the cosmos where the Jade Emperor governs stars, seasons, and immortal decrees.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-imperial-gold/15 text-xs uppercase tracking-widest text-imperial-gold">
+                        Sovereign: Yu Huang (Jade Emperor)
+                    </div>
+                </div>
 
+                <!-- Realm 2 -->
+                <div class="imperial-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-950 border border-imperial-jade/50 flex items-center justify-center text-emerald-300 font-chinese text-xl font-bold mb-5">山</div>
+                        <h3 class="font-display text-xl font-bold text-stone-100 mb-3">Mount Kunlun — Axis Mundi</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed mb-4">
+                            The mythical western mountain range serving as the earthly pillar connecting earth to heaven, home to Xiwangmu (Queen Mother of the West) and the Garden of Immortal Peaches.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-imperial-gold/15 text-xs uppercase tracking-widest text-imperial-jade">
+                        Guardian: Xiwangmu
+                    </div>
+                </div>
 
+                <!-- Realm 3 -->
+                <div class="imperial-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-950 border border-sky-500/40 flex items-center justify-center text-sky-300 font-chinese text-xl font-bold mb-5">海</div>
+                        <h3 class="font-display text-xl font-bold text-stone-100 mb-3">Longgong — Crystal Dragon Palaces</h3>
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed mb-4">
+                            Beneath the Four Seas stand luminous palaces of coral and pearl ruled by the four Dragon Kings—Ao Guang, Ao Qin, Ao Run, and Ao Shun—commanders of tides and tempests.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-imperial-gold/15 text-xs uppercase tracking-widest text-sky-300">
+                        Rulers: The Four Dragon Kings
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- FOOTER (Ornate Imperial Lattice Footer) -->
+    <footer class="relative z-10 bg-imperial-obsidian border-t-2 border-imperial-gold/40 pt-14 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-imperial-gold/20">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl crimson-seal flex items-center justify-center">
+                            <span class="font-chinese text-imperial-brightGold text-lg font-bold">神話</span>
+                        </div>
+                        <span class="font-display text-xl font-bold gold-text-gradient">RKG EPIC BITES</span>
+                    </div>
+                    <p class="font-serif text-base text-stone-400 leading-relaxed">
+                        A dedicated digital sanctuary preserving the timeless deities, primordial creation myths, and sacred guardians of ancient Chinese mythology.
+                    </p>
+                </div>
 
+                <div>
+                    <h4 class="font-display text-sm uppercase tracking-widest text-imperial-brightGold mb-4">Celestial Index</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><a href="#hero" class="hover:text-imperial-brightGold transition-colors">Sanctuary Entrance</a></li>
+                        <li><a href="#pantheon" class="hover:text-imperial-brightGold transition-colors">Deities & Immortal Pantheon</a></li>
+                        <li><a href="#four-symbols" class="hover:text-imperial-brightGold transition-colors">The Four Auspicious Beasts</a></li>
+                        <li><a href="#chronicles" class="hover:text-imperial-brightGold transition-colors">Creation & Cosmic Epochs</a></li>
+                    </ul>
+                </div>
 
+                <div>
+                    <h4 class="font-display text-sm uppercase tracking-widest text-imperial-brightGold mb-4">Ancient Proverb</h4>
+                    <blockquote class="p-4 rounded-2xl bg-imperial-charcoal/80 border border-imperial-gold/25">
+                        <p class="font-chinese text-base text-imperial-brightGold mb-1">「天行健，君子以自強不息。」</p>
+                        <p class="font-serif italic text-sm text-stone-300">
+                            "As Heaven maintains vigor through movement, a noble soul strives unceasingly toward harmony."
+                        </p>
+                    </blockquote>
+                </div>
+            </div>
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 RKG Epic Myths — Chronicles of Chinese Mythology. All Celestial Lore Preserved.</p>
+                <p class="font-chinese text-imperial-gold/70">華夏神話傳說典藏館</p>
+            </div>
+        </div>
+    </footer>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+    <!-- INTERACTIVE IMPERIAL SCROLL MODAL (For Deities & Four Beasts) -->
+    <div id="myth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="parchment-modal relative w-full max-w-2xl rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="Close Scroll" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-imperial-crimson/80 hover:bg-imperial-crimson text-imperial-brightGold border border-imperial-gold/50 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+            <!-- Modal Content Container -->
+            <div id="modal-body" class="space-y-5">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Complete Mythological Dataset (Strictly Chinese Mythology)
+         */
+        const MYTH_DATA = [
+            {
+                id: 'pangu',
+                name: 'Pangu (盤古)',
+                title: 'Primordial Creator of the Cosmos',
+                category: 'primordial',
+                categoryLabel: 'Primordial Deity',
+                era: 'Dawn of Creation',
+                artifact: 'Pangu Great Axe (盤古斧)',
+                realm: 'Primordial Chaos & Earth',
+                summary: 'The colossal first living being who cleaved the Cosmic Egg to separate Heaven (Yang) from Earth (Yin).',
+                fullMyth: 'Before time or form existed, the universe was an endless, swirling black egg of Chaos (Hundun). Inside slept Pangu for 18,000 years. Upon waking, Pangu swung his celestial axe, splitting the egg into light, clear Yang—which floated upward to form Heaven—and heavy, turbid Yin—which sank to become Earth. Fearing they might merge again, Pangu stood between them for another 18,000 years, growing ten feet each day until the sky was firmly anchored. When he finally laid down to rest, his breath became the wind and clouds, his voice thunder, his left eye the Sun, his right eye the Moon, and his body the Five Sacred Mountains.',
+                symbolism: 'Self-sacrifice, cosmic order emerging from chaos, and the sacred unity between humanity and nature.'
+            },
+            {
+                id: 'nuwa',
+                name: 'Nuwa (女媧)',
+                title: 'Mother Goddess & Mender of Heaven',
+                category: 'primordial',
+                categoryLabel: 'Primordial Deity',
+                era: 'Age of Three Sovereigns',
+                artifact: 'Five-Colored Stones (五色石)',
+                realm: 'Mount Kunlun & Mortal Realm',
+                summary: 'The benevolent serpent-bodied creator goddess who sculpted humanity from river clay and repaired the broken sky.',
+                fullMyth: 'Gazing upon the quiet rivers and mountains after creation, Nuwa felt a deep solitude. Kneeling beside the Yellow River, she shaped figures from golden clay that sprang to life as the first humans. Later, when the water deity Gonggong shattered Mount Buzhou—tilting the heavens and unleashing catastrophic floods and wildfires—Nuwa gathered stones of five elemental colors, smelted them in divine fire, and patched the torn dome of Heaven while using the legs of the giant cosmic turtle Ao to prop up the four corners of the earth.',
+                symbolism: 'Maternal creation, cosmic restoration, protection, and harmony.'
+            },
+            {
+                id: 'jade-emperor',
+                name: 'Jade Emperor (玉皇大帝)',
+                title: 'Supreme Sovereign of Heaven',
+                category: 'celestial',
+                categoryLabel: 'Celestial Court',
+                era: 'Eternal Celestial Dynasty',
+                artifact: 'Imperial Jade Seal (玉璽)',
+                realm: 'Palace of Golden Arches, Tianting',
+                summary: 'Ruler of the Thirty-Six Heavens, presiding over gods, immortals, and the karmic order of all three realms.',
+                fullMyth: 'Born crown prince of the Kingdom of Pure Felicity, Yu Huang renounced his earthly throne to cultivate Daoist virtue across 3,200 cosmic kalpas. Through boundless compassion and spiritual mastery, he ascended to become the August Personage of Jade. Seated within the Lingxiao Hall of the Celestial Court, he administers the vast heavenly bureaucracy, regulates the cycle of seasons, and maintains balance between Heaven, Earth, and the Underworld.',
+                symbolism: 'Divine justice, celestial order, moral governance, and spiritual cultivation.'
+            },
+            {
+                id: 'sun-wukong',
+                name: 'Sun Wukong (孫悟空)',
+                title: 'Great Sage Equal to Heaven',
+                category: 'heroes',
+                categoryLabel: 'Mythic Hero',
+                era: 'Tang Pilgrimage Era',
+                artifact: 'Ruyi Jingu Bang (如意金箍棒)',
+                realm: 'Mount Huaguo & Western Heaven',
+                summary: 'The immortal Monkey King born from cosmic stone, master of 72 transformations and cloud-somersaults.',
+                fullMyth: 'Hatched from a magic stone nourished by the essence of Heaven and Earth on Flower-Fruit Mountain, Sun Wukong mastered immortality, the 72 Earthly Transformations, and the 108,000-li Cloud Somersault. He claimed the 13,500-jin Ruyi Jingu Bang from the Eastern Dragon King, erased his name from the Ledger of Death, and single-handedly defied the celestial legions of Heaven. Subdued beneath Five Elements Mountain for five centuries, he later redeemed his rebellious spirit by guarding the monk Xuanzang on the perilous Journey to the West, attaining Buddhahood as the Victorious Fighting Buddha.',
+                symbolism: 'Indomitable courage, wit, transformation from rebellion to enlightenment.'
+            },
+            {
+                id: 'nezha',
+                name: 'Nezha (哪吒)',
+                title: 'Third Lotus Prince & Marshal of the Central Altar',
+                category: 'heroes',
+                categoryLabel: 'Mythic Hero',
+                era: 'Shang-Zhou Transition',
+                artifact: 'Wind Fire Wheels & Qiankun Ring',
+                realm: 'Chentang Pass & Celestial Vanguard',
+                summary: 'The fierce lotus-reborn guardian deity who rides upon blazing wheels and slays demonic serpents.',
+                fullMyth: 'Born from a mysterious sphere of flesh after a three-year gestation at Chentang Pass, Nezha possessed divine strength from infancy. Gifted the Universal Ring and Red Armillary Sash by his master Taiyi Zhenren, Nezha defeated Ao Bing, son of the Eastern Dragon King, to protect his people. To spare his family the wrath of the Four Dragon Kings, Nezha sacrificed his mortal flesh and bones, only to be resurrected by Taiyi Zhenren using sacred lotus roots and petals. Reborn with three heads and six arms, he became Heaven’s foremost demon-vanquishing general.',
+                symbolism: 'Filial courage, rebirth through purity (the lotus), and fearless protection of the innocent.'
+            },
+            {
+                id: 'change',
+                name: "Chang'e (嫦娥)",
+                title: 'Goddess of the Moon',
+                category: 'celestial',
+                categoryLabel: 'Celestial Court',
+                era: 'Era of the Ten Suns',
+                artifact: 'Elixir of Immortality & Moon Palace',
+                realm: 'Guanghan Palace (Moon)',
+                summary: 'The radiant lunar goddess residing within the Crystal Moon Palace alongside the Jade Rabbit.',
+                fullMyth: "After the divine archer Hou Yi shot down nine scorching suns, the Queen Mother of the West rewarded him with a single elixir of immortality. When a treacherous apprentice attempted to steal the elixir while Hou Yi was away, Chang'e swallowed it to prevent evil from gaining eternal power. Instantly weightless, she ascended across the starlit sky until she came to rest upon the Moon, choosing the closest celestial body to Earth so she could forever watch over Hou Yi and humanity from the Guanghan Palace.",
+                symbolism: 'Grace, reunion, devotion, and luminous serenity in the night sky.'
+            }
+        ];
+
+        const BEAST_DETAILS = {
+            qinglong: {
+                name: 'Qinglong — Azure Dragon of the East (東方青龍)',
+                title: 'Guardian of Spring & The Wood Element',
+                era: 'Primordial Stellar Constellations',
+                artifact: 'Seven Mansions of the Eastern Sky',
+                realm: 'Eastern Celestial Quadrant',
+                summary: 'Supreme dragon guardian presiding over spring rains, growth, and eastern constellations.',
+                fullMyth: 'In ancient Chinese star lore, the ecliptic sky is divided into Twenty-Eight Mansions grouped into four celestial quadrants. Qinglong spans the seven eastern mansions—Horn, Neck, Root, Room, Heart, Tail, and Winnowing Basket. Unlike Western dragons, Qinglong is a deeply auspicious bringer of life-giving rain, imperial virtue, and seasonal renewal.',
+                symbolism: 'Vitality, spring awakening, imperial majesty, and benevolence.'
+            },
+            zhuque: {
+                name: 'Zhuque — Vermilion Bird of the South (南方朱雀)',
+                title: 'Guardian of Summer & The Fire Element',
+                era: 'Primordial Stellar Constellations',
+                artifact: 'Seven Mansions of the Southern Sky',
+                realm: 'Southern Celestial Quadrant',
+                summary: 'The incandescent phoenix-like sovereign of summer flames, illumination, and the southern sky.',
+                fullMyth: 'Presiding over the southern mansions of Well, Ghost, Willow, Star, Extended Net, Wings, and Chariot, Zhuque represents the peak of Yang energy at midsummer. Its plumage blazes with five-colored sacred fire that dispels darkness and guides souls toward wisdom and ceremonial harmony.',
+                symbolism: 'Illumination, purification, high summer vitality, and propriety.'
+            },
+            baihu: {
+                name: 'Baihu — White Tiger of the West (西方白虎)',
+                title: 'Guardian of Autumn & The Metal Element',
+                era: 'Primordial Stellar Constellations',
+                artifact: 'Seven Mansions of the Western Sky',
+                realm: 'Western Celestial Quadrant',
+                summary: 'The noble white tiger of autumn winds, martial valor, and cosmic justice.',
+                fullMyth: 'Commanding the seven western mansions—Legs, Bond, Stomach, Hairy Head, Net, Turtle Beak, and Three Stars—Baihu embodies the crisp, decisive spirit of autumn harvest and forged metal. Ancient chronicles state that a tiger’s coat turns pure white only after five centuries of righteous existence.',
+                symbolism: 'Courage, righteous protection, autumn clarity, and moral strength.'
+            },
+            xuanwu: {
+                name: 'Xuanwu — Black Tortoise of the North (北方玄武)',
+                title: 'Guardian of Winter & The Water Element',
+                era: 'Primordial Stellar Constellations',
+                artifact: 'Seven Mansions of the Northern Sky',
+                realm: 'Northern Celestial Quadrant',
+                summary: 'The intertwined tortoise and serpent ruling winter stillness, deep oceans, and longevity.',
+                fullMyth: 'Spanning the northern mansions of Dipper, Ox, Girl, Emptiness, Rooftop, Encampment, and Wall, Xuanwu unites the steadfast endurance of the tortoise with the subtle wisdom of the serpent. Later venerated in Daoism as Zhenwu Dadi (Perfected Warrior), Xuanwu subdues demons and safeguards the foundational waters of the world.',
+                symbolism: 'Endurance, deep wisdom, longevity, and the harmony of Yin and Yang.'
+            }
+        };
+
+        /**
+         * Render Pantheon Cards Grid
+         */
+        const pantheonGrid = document.getElementById('pantheon-grid');
+        const emptySearch = document.getElementById('empty-search');
+        let currentFilter = 'all';
+        let currentQuery = '';
+
+        function renderPantheon() {
+            const filtered = MYTH_DATA.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const q = currentQuery.toLowerCase().trim();
+                const matchesQuery = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.artifact.toLowerCase().includes(q) ||
+                    item.realm.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q);
+                return matchesCategory && matchesQuery;
+            });
+
+            pantheonGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptySearch.classList.remove('hidden');
+                return;
+            }
+            emptySearch.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'imperial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-display uppercase tracking-wider bg-imperial-crimson/50 text-imperial-brightGold border border-imperial-gold/35">
+                                ${item.categoryLabel}
+                            </span>
+                            <span class="text-xs text-stone-400 font-serif italic">${item.era}</span>
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-stone-100 group-hover:text-imperial-brightGold transition-colors mb-1">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs uppercase tracking-widest text-imperial-gold/90 mb-4 font-medium">
+                            ${item.title}
+                        </p>
+
+                        <p class="font-serif text-lg text-stone-300 leading-relaxed mb-6">
+                            ${item.summary}
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-imperial-gold/20">
+                        <div class="flex items-center justify-between text-xs text-stone-400">
+                            <span><strong class="text-stone-200">Relic:</strong> ${item.artifact}</span>
+                        </div>
+                        <button onclick="openMythModal('${item.id}')" class="w-full py-3 px-4 rounded-xl bg-imperial-obsidian hover:bg-imperial-crimson text-imperial-brightGold font-display text-xs font-semibold uppercase tracking-widest border border-imperial-gold/40 group-hover:border-imperial-brightGold transition-all flex items-center justify-center space-x-2">
+                            <span>Read Sacred Scroll</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                `;
+                pantheonGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * Modal Logic for Deities & Four Auspicious Beasts
+         */
+        const modal = document.getElementById('myth-modal');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function populateModal(entry, badgeText) {
+            modalBody.innerHTML = `
+                <div class="pr-10">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-display uppercase tracking-widest bg-imperial-crimson text-imperial-brightGold border border-imperial-gold/50 mb-3">
+                        ${badgeText}
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold gold-text-gradient mb-1">${entry.name}</h3>
+                    <p class="text-sm uppercase tracking-widest text-stone-400">${entry.title}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-imperial-obsidian/90 border border-imperial-gold/25 text-xs">
+                    <div>
+                        <span class="text-stone-400 block uppercase tracking-wider">Mythic Epoch</span>
+                        <span class="text-stone-100 font-medium text-sm">${entry.era}</span>
+                    </div>
+                    <div>
+                        <span class="text-stone-400 block uppercase tracking-wider">Sacred Artifact / Domain</span>
+                        <span class="text-imperial-brightGold font-medium text-sm">${entry.artifact}</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-display text-sm uppercase tracking-widest text-imperial-brightGold">The Chronicle</h4>
+                    <p class="font-serif text-lg sm:text-xl text-stone-200 leading-relaxed">
+                        ${entry.fullMyth}
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-imperial-crimson/20 border border-imperial-gold/30">
+                    <h4 class="font-display text-xs uppercase tracking-widest text-imperial-brightGold mb-1">Mythological Symbolism</h4>
+                    <p class="font-serif text-base text-stone-300">${entry.symbolism}</p>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openMythModal(id) {
+            const entry = MYTH_DATA.find(m => m.id === id);
+            if (entry) populateModal(entry, entry.categoryLabel);
+        }
+
+        function openBeastModal(beastKey) {
+            const entry = BEAST_DETAILS[beastKey];
+            if (entry) populateModal(entry, 'Four Auspicious Beasts');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        /**
+         * Filter Buttons & Search Listeners
+         */
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-imperial-crimson', 'text-imperial-brightGold', 'border-imperial-gold');
+                    b.classList.add('bg-imperial-obsidian/80', 'text-stone-300', 'border-imperial-gold/25');
                 });
-            </script>
+                btn.classList.remove('bg-imperial-obsidian/80', 'text-stone-300', 'border-imperial-gold/25');
+                btn.classList.add('bg-imperial-crimson', 'text-imperial-brightGold', 'border-imperial-gold');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderPantheon();
+            });
+        });
+
+        document.getElementById('myth-search').addEventListener('input', (e) => {
+            currentQuery = e.target.value;
+            renderPantheon();
+        });
+
+        // Divine Oracle Random Myth Button
+        document.getElementById('random-myth-btn').addEventListener('click', () => {
+            const randomEntry = MYTH_DATA[Math.floor(Math.random() * MYTH_DATA.length)];
+            openMythModal(randomEntry.id);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /**
+         * Ambient Floating Golden Lantern / Celestial Ember Particle Canvas
+         */
+        function initCelestialCanvas() {
+            const canvas = document.getElementById('celestial-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const count = Math.min(45, Math.floor(window.innerWidth / 28));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.2 + 0.8,
+                    speedY: -(Math.random() * 0.4 + 0.15),
+                    speedX: (Math.random() - 0.5) * 0.25,
+                    alpha: Math.random() * 0.6 + 0.2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 198, 95, ${p.alpha})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#D4AF37';
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.onload = function () {
+            renderPantheon();
+            initCelestialCanvas();
+        };
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-

@@ -1,279 +1,959 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinwa | Chronicles of Japanese Mythology</title>
+  
+     <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel Decorative, Noto Serif JP, and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700;900&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sumi: {
+              950: '#09090d',
+              900: '#10121a',
+              800: '#181c28',
+              700: '#242a3b',
+            },
+            crimson: {
+              500: '#dc2626',
+              600: '#b91c1c',
+              700: '#991b1b',
+              800: '#7f1d1d',
+              900: '#450a0a',
+            },
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            },
+            washi: {
+              100: '#f8f5ee',
+              200: '#ede6d6',
+              300: '#d6ccb8',
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', '"Noto Serif JP"', 'serif'],
+            serifjp: ['"Noto Serif JP"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
+    /* Traditional Seigaiha (Blue Ocean Waves) CSS Motif */
+    .bg-seigaiha {
+      background-color: #0b0d14;
+      background-image:
+        radial-gradient(circle at 100% 150%, #0b0d14 24%, #161b29 25%, #161b29 28%, #0b0d14 29%, #0b0d14 36%, #161b29 36%, #161b29 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, #0b0d14 24%, #161b29 25%, #161b29 28%, #0b0d14 29%, #0b0d14 36%, #161b29 36%, #161b29 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, #161b29 10%, #0b0d14 11%, #0b0d14 23%, #161b29 24%, #161b29 30%, #0b0d14 31%, #0b0d14 43%, #161b29 44%, #161b29 50%, #0b0d14 51%, #0b0d14 63%, #161b29 64%, #161b29 71%, transparent 71%, transparent),
+        radial-gradient(circle at 100% 50%, #161b29 5%, #0b0d14 6%, #0b0d14 15%, #161b29 16%, #161b29 20%, #0b0d14 21%, #0b0d14 30%, #161b29 31%, #161b29 35%, #0b0d14 36%, #0b0d14 45%, #161b29 46%, #161b29 49%, transparent 50%, transparent),
+        radial-gradient(circle at 0 50%, #161b29 5%, #0b0d14 6%, #0b0d14 15%, #161b29 16%, #161b29 20%, #0b0d14 21%, #0b0d14 30%, #161b29 31%, #161b29 35%, #0b0d14 36%, #0b0d14 45%, #161b29 46%, #161b29 49%, transparent 50%, transparent);
+      background-size: 64px 32px;
+    }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+    /* Subtle Asanoha (Hemp Leaf) Geometric Overlay */
+    .bg-asanoha {
+      background-image: linear-gradient(30deg, rgba(217, 119, 6, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(217, 119, 6, 0.05) 87.5%, rgba(217, 119, 6, 0.05)),
+        linear-gradient(150deg, rgba(217, 119, 6, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(217, 119, 6, 0.05) 87.5%, rgba(217, 119, 6, 0.05)),
+        linear-gradient(30deg, rgba(217, 119, 6, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(217, 119, 6, 0.05) 87.5%, rgba(217, 119, 6, 0.05)),
+        linear-gradient(150deg, rgba(217, 119, 6, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(217, 119, 6, 0.05) 87.5%, rgba(217, 119, 6, 0.05)),
+        linear-gradient(60deg, rgba(185, 28, 28, 0.06) 25%, transparent 25.5%, transparent 75%, rgba(185, 28, 28, 0.06) 75%, rgba(185, 28, 28, 0.06)),
+        linear-gradient(60deg, rgba(185, 28, 28, 0.06) 25%, transparent 25.5%, transparent 75%, rgba(185, 28, 28, 0.06) 75%, rgba(185, 28, 28, 0.06));
+      background-size: 48px 84px;
+      background-position: 0 0, 0 0, 24px 42px, 24px 42px, 0 0, 24px 42px;
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    /* Sumi-ink brushstroke vignette */
+    .sumi-vignette {
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+    }
 
+    /* Gold shimmer border on hover */
+    .myth-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .myth-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.85), 0 0 20px rgba(185, 28, 28, 0.25);
+    }
 
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7f1d1d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b91c1c;
+    }
+  </style>
 </head>
+<body class="bg-sumi-950 text-washi-100 font-sans antialiased selection:bg-crimson-700 selection:text-washi-100 overflow-x-hidden">
 
-
-<body>
-
-
-
-     <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION BAR: Multi-Pantheon / Regional Myth Links (Preserved Layout) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-sumi-950/90 backdrop-blur-md border-b border-gold-500/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Torii Emblem -->
+        <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimson-700 to-crimson-900 border border-gold-400/40 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Inline SVG Torii Gate Icon -->
+            <svg class="w-7 h-7 text-gold-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 14C20 17 44 17 56 14L58 19C44 22 20 22 6 19L8 14Z" fill="currentColor"/>
+              <rect x="12" y="25" width="40" height="4" rx="1" fill="currentColor"/>
+              <rect x="17" y="19" width="5" height="37" rx="1" fill="currentColor"/>
+              <rect x="42" y="19" width="5" height="37" rx="1" fill="currentColor"/>
+              <rect x="30" y="19" width="4" height="7" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display text-lg sm:text-xl tracking-wider text-washi-100 font-bold">
+              RKG Epic Bites <span class="text-gold-400 font-serifjp text-base">神話</span>
             </span>
+            <span class="block text-[11px] uppercase tracking-[0.22em] text-washi-300/70">
+              Mythos Chronicles
+            </span>
+          </div>
         </a>
 
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Desktop Multi-Pantheon / Regional Links -->
+        <nav aria-label="Pantheon Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button type="button" data-pantheon="Japanese" class="pantheon-link px-3.5 py-2 rounded-lg text-sm font-semibold bg-crimson-800/70 text-gold-300 border border-gold-400/40 shadow-inner transition">
+            Japanese
+          </button>
+          <button type="button" data-pantheon="Greek" class="pantheon-link px-3.5 py-2 rounded-lg text-sm font-medium text-washi-300 hover:text-gold-300 hover:bg-sumi-800/80 transition">
+            Greek
+          </button>
+          <button type="button" data-pantheon="Norse" class="pantheon-link px-3.5 py-2 rounded-lg text-sm font-medium text-washi-300 hover:text-gold-300 hover:bg-sumi-800/80 transition">
+            Norse
+          </button>
+          <button type="button" data-pantheon="Egyptian" class="pantheon-link px-3.5 py-2 rounded-lg text-sm font-medium text-washi-300 hover:text-gold-300 hover:bg-sumi-800/80 transition">
+            Egyptian
+          </button>
+          <button type="button" data-pantheon="Philippine" class="pantheon-link px-3.5 py-2 rounded-lg text-sm font-medium text-washi-300 hover:text-gold-300 hover:bg-sumi-800/80 transition">
+            Philippine
+          </button>
+        </nav>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+        <!-- Quick Jump CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <a href="#compendium" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-crimson-700 to-crimson-600 hover:from-crimson-600 hover:to-crimson-500 text-washi-100 text-sm font-semibold border border-gold-400/30 shadow-md transition">
+            <span>Explore Lore</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-sumi-800 border border-gold-500/20 text-washi-100 hover:text-gold-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gold-500/15 space-y-1.5">
+        <p class="px-3 py-1 text-xs uppercase tracking-widest text-gold-400/80">Mythological Realms</p>
+        <button type="button" data-pantheon="Japanese" class="pantheon-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-crimson-800/60 text-gold-300 border border-gold-400/30">
+          Japanese Mythology (Active)
+        </button>
+        <button type="button" data-pantheon="Greek" class="pantheon-link w-full text-left px-3 py-2.5 rounded-lg text-sm text-washi-200 hover:bg-sumi-800">
+          Greek Pantheon
+        </button>
+        <button type="button" data-pantheon="Norse" class="pantheon-link w-full text-left px-3 py-2.5 rounded-lg text-sm text-washi-200 hover:bg-sumi-800">
+          Norse Sagas
+        </button>
+        <button type="button" data-pantheon="Egyptian" class="pantheon-link w-full text-left px-3 py-2.5 rounded-lg text-sm text-washi-200 hover:bg-sumi-800">
+          Egyptian Duat & Deities
+        </button>
+        <button type="button" data-pantheon="Philippine" class="pantheon-link w-full text-left px-3 py-2.5 rounded-lg text-sm text-washi-200 hover:bg-sumi-800">
+          Philippine Anito & Bathala
+        </button>
+      </div>
     </div>
-</nav>
-
-
-    <!-- Japanese Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Japanese Mythology</h1>
-
-
-                <p class="lead mt-3">Japanese mythology is a vibrant blend of Shinto traditions and Buddhist influence, populated by powerful deities (kami), mischievous spirits (yokai), and legendary heroes.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/56DwWBr9mxE" style="color: cyan; text-decoration: none;">
-                            <img src="images\izanagi.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Izanagi</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dsljo-TZTaQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\oni.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Oni</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Wmw8pDtUipk" style="color: cyan; text-decoration: none;">
-                            <img src="images\tengu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tengu</p>
-                    </div></a>
-
-                </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=BIshs2PpqGc" style="color: cyan; text-decoration: none;">
-                            <img src="images\kappa.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kappa</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/mBGTR0WlNkw" style="color: cyan; text-decoration: none;">
-                            <img src="images\kitsune.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kitsune</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/-RSRxqXG-vA" style="color: cyan; text-decoration: none;">
-                            <img src="images\kintarō.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kintarō</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=Bi5c3btWgqg" style="color: cyan; text-decoration: none;">
-                            <img src="images\kaguya-hime.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kaguya Hime</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/-G1Mw-myOs0" style="color: cyan; text-decoration: none;">
-                            <img src="images\urashima_tarō.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Urashima Tarō</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=xtJCExV8PHU" style="color: cyan; text-decoration: none;">
-                            <img src="images\momotarō.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Momotarō</p>
-                    </div></a>
-
-                </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/xVBNWtRS7Fg" style="color: cyan; text-decoration: none;">
-                            <img src="images\raijin&fujin.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Raijin & Fujin</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Hi-wmorfW7s" style="color: cyan; text-decoration: none;">
-                            <img src="images\inari_okami.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Inari Okami</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/gEhCMt3977w" style="color: cyan; text-decoration: none;">
-                            <img src="images\izanagiandizanami.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Izanagi and Izanami</p>
-                    </div></a>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/k7V5Qd0PUwQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\tsukuyomi.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tsukuyomi</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/UzObOtFC_30" style="color: cyan; text-decoration: none;">
-                            <img src="images\susanoo.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Susanoo</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/watch?v=hdH_iCD48gI&t=2s" style="color: cyan; text-decoration: none;">
-                            <img src="images\amaterasu.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Amaterasu</p>
-                    </div></a>
-
-                </div>
-
-
-    </section>
-
-    
-
-  <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
-
-
-    <!-- Footer -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
-
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+  </header>
+
+  <!-- Inline Notification Banner for Multi-Pantheon Links (No alert()) -->
+  <div id="pantheon-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-sumi-900 border border-gold-400/50 text-washi-100 px-4 py-3 rounded-2xl shadow-2xl flex items-start gap-3">
+    <span class="text-gold-400 text-lg mt-0.5">⛩️</span>
+    <div class="text-sm">
+      <p id="pantheon-toast-title" class="font-semibold text-gold-300">Archive Notice</p>
+      <p id="pantheon-toast-body" class="text-washi-200/90 mt-0.5 text-xs leading-relaxed"></p>
+    </div>
+    <button id="close-toast-btn" type="button" aria-label="Dismiss" class="text-washi-300 hover:text-white ml-auto text-sm font-bold px-1">✕</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HERO BANNER: Atmospheric Japanese Mythology Showcase                  -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative bg-seigaiha sumi-vignette border-b border-gold-500/20 overflow-hidden">
+    <!-- Decorative Crimson Rising Sun Halo -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-gradient-to-b from-crimson-700/30 via-crimson-900/15 to-transparent blur-2xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Left Column: Title, Synopsis, Primary Controls -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sumi-900/90 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-medium tracking-wider uppercase shadow">
+            <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+            <span>Kojiki & Nihon Shoki Archives</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-washi-100 leading-[1.15]">
+            Legends of the
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-crimson-500 mt-1">
+              Eight Million Kami
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-washi-200/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Journey from the celestial plains of <strong class="text-gold-300 font-semibold">Takamagahara</strong> to the shadowy depths of <strong class="text-crimson-400 font-semibold">Yomi-no-Kuni</strong>. Discover the primordial deities, enigmatic yokai spirits, sacred regalia, and timeless folktales that shaped the spiritual soul of Japan.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#compendium" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-crimson-700 to-crimson-600 hover:from-crimson-600 hover:to-crimson-500 text-washi-100 font-semibold text-sm sm:text-base border border-gold-400/40 shadow-lg shadow-crimson-950/60 transition">
+              Enter the Compendium
+            </a>
+            <a href="#spotlights" class="px-6 py-3.5 rounded-xl bg-sumi-900/90 hover:bg-sumi-800 text-gold-300 font-semibold text-sm sm:text-base border border-gold-500/30 transition">
+              Sacred Lore Spotlights
+            </a>
+          </div>
+
+          <!-- Quick Realm Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold-500/15 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-gold-400">Yaoyorozu</p>
+              <p class="text-xs text-washi-300/80 uppercase tracking-wider mt-0.5">Countless Kami</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-crimson-500">3 Realms</p>
+              <p class="text-xs text-washi-300/80 uppercase tracking-wider mt-0.5">Heaven, Earth, Yomi</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-gold-400">Sanshu</p>
+              <p class="text-xs text-washi-300/80 uppercase tracking-wider mt-0.5">Imperial Regalia</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Illustrated Emaki Scroll / Sacred Crest Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-sumi-800/95 to-sumi-950 border border-gold-400/35 p-6 sm:p-8 shadow-2xl">
+            <!-- Corner Ornament Accents -->
+            <div class="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-gold-400/60 rounded-tl-md"></div>
+            <div class="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-gold-400/60 rounded-tr-md"></div>
+            <div class="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-gold-400/60 rounded-bl-md"></div>
+            <div class="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-gold-400/60 rounded-br-md"></div>
+
+            <!-- Custom SVG Artwork: Sun Goddess Amaterasu & Sacred Mirror Yata no Kagami -->
+            <div class="aspect-square rounded-2xl bg-gradient-to-b from-crimson-950 via-sumi-900 to-sumi-950 border border-gold-500/25 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+              <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-[0_0_25px_rgba(251,191,36,0.35)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sacred Sun and Mirror Emblem">
+                <!-- Radiant Sunburst Rays -->
+                <circle cx="100" cy="100" r="78" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4 6" opacity="0.6"/>
+                <circle cx="100" cy="100" r="62" fill="url(#sunGrad)" opacity="0.22"/>
+                <!-- Eight-Pointed Sacred Mirror (Yata no Kagami) -->
+                <polygon points="100,24 116,54 150,46 142,80 172,100 142,120 150,154 116,146 100,176 84,146 50,154 58,120 28,100 58,80 50,46 84,54" fill="#181c28" stroke="#fbbf24" stroke-width="2.5"/>
+                <circle cx="100" cy="100" r="36" fill="#09090d" stroke="#dc2626" stroke-width="2"/>
+                <!-- Tomoe Swirl Motif -->
+                <circle cx="100" cy="100" r="18" stroke="#fde68a" stroke-width="2" stroke-dasharray="28 12"/>
+                <circle cx="100" cy="100" r="6" fill="#dc2626"/>
+                <defs>
+                  <radialGradient id="sunGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 100) scale(62)">
+                    <stop stop-color="#fbbf24"/>
+                    <stop offset="1" stop-color="#991b1b" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+              <div class="mt-3 text-center">
+                <p class="font-serifjp text-gold-300 text-sm tracking-[0.25em] font-semibold">高天原の伝承</p>
+                <p class="text-xs text-washi-300/80 mt-1">Chronicle of Celestial & Earthly Spirits</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FEATURED MYTHOLOGY COMPENDIUM: Interactive Filtering & Lore Cards     -->
+  <!-- ===================================================================== -->
+  <section id="compendium" class="relative bg-asanoha py-16 sm:py-24 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-gold-400">
+          Sacred Bestiary & Pantheon
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-washi-100 mt-2">
+          Compendium of Mythos
+        </h2>
+        <p class="text-washi-300/90 mt-4 text-sm sm:text-base leading-relaxed">
+          Filter through primordial <span class="text-gold-300 font-medium">Kami</span> deities, supernatural <span class="text-crimson-400 font-medium">Yokai</span> apparitions, classic <span class="text-gold-300 font-medium">Folktales</span>, and mystical <span class="text-crimson-400 font-medium">Sacred Realms</span>. Select any scroll to unveil its full chronicle.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Bar & Search Input -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-sumi-900/90 border border-gold-500/25 p-4 rounded-2xl mb-10 shadow-xl">
+        <!-- Category Filter Buttons -->
+        <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Mythology Categories">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-700 text-washi-100 border border-gold-400/50 shadow transition">
+            All Chronicles
+          </button>
+          <button type="button" data-filter="kami" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-sumi-800 text-washi-200 hover:text-gold-300 border border-gold-500/20 transition">
+            Kami (Deities)
+          </button>
+          <button type="button" data-filter="yokai" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-sumi-800 text-washi-200 hover:text-gold-300 border border-gold-500/20 transition">
+            Yokai (Spirits)
+          </button>
+          <button type="button" data-filter="folktale" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-sumi-800 text-washi-200 hover:text-gold-300 border border-gold-500/20 transition">
+            Folktales
+          </button>
+          <button type="button" data-filter="realm" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-sumi-800 text-washi-200 hover:text-gold-300 border border-gold-500/20 transition">
+            Sacred Realms
+          </button>
+        </div>
+
+        <!-- Live Search Box -->
+        <div class="relative w-full md:w-72">
+          <input id="myth-search" type="search" placeholder="Search deity, spirit, or realm..." aria-label="Search mythology entries"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-sumi-950 border border-gold-500/30 text-sm text-washi-100 placeholder-washi-300/50 focus:outline-none focus:border-gold-400 transition" />
+          <svg class="w-4 h-4 text-gold-400/80 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cards Grid Container (Populated dynamically via JavaScript) -->
+      <div id="myth-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Cards rendered here -->
+      </div>
+
+      <!-- Empty State Message -->
+      <div id="empty-state" class="hidden text-center py-16 bg-sumi-900/70 rounded-2xl border border-gold-500/20">
+        <p class="font-display text-xl text-gold-300">No Scrolls Match Your Inquiry</p>
+        <p class="text-sm text-washi-300/80 mt-2">Try resetting the category filter or searching for another figure in Japanese lore.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-sm font-semibold text-washi-100 border border-gold-400/40">
+          Restore All Chronicles
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LORE SPOTLIGHTS: Creation Myth, Imperial Regalia & Shinto Cosmology   -->
+  <!-- ===================================================================== -->
+  <section id="spotlights" class="py-16 sm:py-24 bg-sumi-950 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-crimson-400">
+          Foundational Pillars
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-washi-100 mt-2">
+          Sacred Lore Spotlights
+        </h2>
+        <p class="text-washi-300/85 mt-3 text-sm sm:text-base">
+          Key mythic cycles and divine artifacts recorded in the ancient chronicles of Japan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Spotlight 1: Kuniumi (Creation of the Archipelago) -->
+        <article class="rounded-2xl bg-gradient-to-b from-sumi-900 to-sumi-950 border border-gold-500/25 p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-crimson-900/70 text-gold-300 border border-gold-400/30">
+                Genesis Cycle
+              </span>
+              <span class="font-serifjp text-gold-400/80 text-lg font-bold">国産み</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-washi-100 mb-3">
+              Kuniumi: Churning of the Primordial Ocean
+            </h3>
+            <p class="text-sm text-washi-300/90 leading-relaxed">
+              Standing upon <strong class="text-gold-300">Ama-no-Ukihashi</strong> (the Floating Bridge of Heaven), the primordial pair Izanagi and Izanami dipped the jeweled spear <strong class="text-gold-300">Amenonuhoko</strong> into the brine below. The droplets that fell from its tip coagulated into Onogoro-shima, the first island of the Japanese archipelago.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 flex items-center justify-between text-xs text-washi-300/75">
+            <span>Source: Kojiki, Book I</span>
+            <span class="text-gold-400 font-semibold">Primordial Era</span>
+          </div>
+        </article>
+
+        <!-- Spotlight 2: Sanshu no Jingi (Three Sacred Treasures) -->
+        <article class="rounded-2xl bg-gradient-to-b from-sumi-900 to-sumi-950 border border-gold-500/25 p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-crimson-900/70 text-gold-300 border border-gold-400/30">
+                Divine Artifacts
+              </span>
+              <span class="font-serifjp text-gold-400/80 text-lg font-bold">三種の神器</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-washi-100 mb-3">
+              Sanshu no Jingi: The Imperial Regalia
+            </h3>
+            <p class="text-sm text-washi-300/90 leading-relaxed">
+              Bestowed by Amaterasu upon her grandson Ninigi-no-Mikoto when he descended to pacify the earthly realm: the sword <strong class="text-gold-300">Kusanagi-no-Tsurugi</strong> (valor), the mirror <strong class="text-gold-300">Yata no Kagami</strong> (wisdom), and the jewel <strong class="text-gold-300">Yasakani no Magatama</strong> (benevolence).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 flex items-center justify-between text-xs text-washi-300/75">
+            <span>Source: Nihon Shoki</span>
+            <span class="text-gold-400 font-semibold">Age of the Gods</span>
+          </div>
+        </article>
+
+        <!-- Spotlight 3: Ama-no-Iwato (The Heavenly Rock Cave) -->
+        <article class="rounded-2xl bg-gradient-to-b from-sumi-900 to-sumi-950 border border-gold-500/25 p-7 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-crimson-900/70 text-gold-300 border border-gold-400/30">
+                Celestial Eclipse
+              </span>
+              <span class="font-serifjp text-gold-400/80 text-lg font-bold">天岩戸</span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-washi-100 mb-3">
+              Ama-no-Iwato: Return of the Sun
+            </h3>
+            <p class="text-sm text-washi-300/90 leading-relaxed">
+              Grieved by Susanoo’s rampage across Takamagahara, the sun goddess <strong class="text-gold-300">Amaterasu</strong> sealed herself inside the Heavenly Rock Cave, plunging the cosmos into eternal night. Only the spirited dance of <strong class="text-gold-300">Ame-no-Uzume</strong> and the laughter of eight million kami coaxed light back into the world.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gold-500/15 flex items-center justify-between text-xs text-washi-300/75">
+            <span>Source: Takamagahara Cycle</span>
+            <span class="text-gold-400 font-semibold">Solar Restoration</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER: Pantheon Navigation & Archive Credits                         -->
+  <!-- ===================================================================== -->
+  <footer class="bg-sumi-950 text-washi-300 pt-14 pb-10 border-t border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold-500/15">
+        <!-- Column 1: Brand Summary -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display text-xl font-bold text-washi-100">RKG Epic Bites <span class="text-gold-400 font-serifjp">神話</span></span>
+          </div>
+          <p class="text-sm text-washi-300/80 leading-relaxed">
+            An interactive mythological archive dedicated to preserving the ancient gods, spirits, sacred landscapes, and oral folktales of Japan.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Section Anchors -->
+        <div>
+          <h4 class="font-display text-sm uppercase tracking-widest text-gold-400 font-bold mb-3">Archive Sections</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#top" class="hover:text-gold-300 transition">Takamagahara Hero</a></li>
+            <li><a href="#compendium" class="hover:text-gold-300 transition">Kami & Yokai Compendium</a></li>
+            <li><a href="#spotlights" class="hover:text-gold-300 transition">Sacred Lore Spotlights</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: World Mythologies -->
+        <div>
+          <h4 class="font-display text-sm uppercase tracking-widest text-gold-400 font-bold mb-3">Mythological Realms</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg text-xs bg-crimson-800/70 text-gold-300 border border-gold-400/40 font-semibold">Japanese</span>
+            <button type="button" data-pantheon="Greek" class="pantheon-link px-3 py-1 rounded-lg text-xs bg-sumi-900 hover:bg-sumi-800 border border-gold-500/20 transition">Greek</button>
+            <button type="button" data-pantheon="Norse" class="pantheon-link px-3 py-1 rounded-lg text-xs bg-sumi-900 hover:bg-sumi-800 border border-gold-500/20 transition">Norse</button>
+            <button type="button" data-pantheon="Egyptian" class="pantheon-link px-3 py-1 rounded-lg text-xs bg-sumi-900 hover:bg-sumi-800 border border-gold-500/20 transition">Egyptian</button>
+            <button type="button" data-pantheon="Philippine" class="pantheon-link px-3 py-1 rounded-lg text-xs bg-sumi-900 hover:bg-sumi-800 border border-gold-500/20 transition">Philippine</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-washi-300/65">
+        <p>© 2026 Shinwa Mythos Chronicles. Dedicated exclusively to Japanese Folklore & Mythology.</p>
+        <p class="font-serifjp text-gold-400/75">八百万の神々 • Yaoyorozu no Kamigami</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL VIEWER: Detailed Mythology Scroll Inspection                    -->
+  <!-- ===================================================================== -->
+  <div id="lore-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-sumi-900 border border-gold-400/45 shadow-2xl p-6 sm:p-8 text-washi-100">
+      <!-- Close Button -->
+      <button id="close-modal-btn" type="button" aria-label="Close Scroll"
+        class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sumi-800 hover:bg-crimson-700 text-washi-100 border border-gold-400/30 flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-crimson-800/80 text-gold-300 border border-gold-400/35">
+          Category
+        </span>
+        <span id="modal-kanji" class="font-serifjp text-gold-400 text-base font-bold tracking-widest">
+          漢字
+        </span>
+      </div>
+
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-washi-100 pr-10">
+        Title
+      </h3>
+      <p id="modal-epithet" class="text-sm text-gold-300/90 italic mt-1">
+        Epithet
+      </p>
+
+      <!-- Modal Visual Banner -->
+      <div id="modal-emblem" class="my-6 p-6 rounded-2xl bg-gradient-to-r from-sumi-950 via-crimson-950/60 to-sumi-950 border border-gold-500/25 flex items-center justify-center">
+        <!-- SVG injected dynamically -->
+      </div>
+
+      <!-- Lore Narrative -->
+      <div class="space-y-4 text-sm sm:text-base text-washi-200/95 leading-relaxed">
+        <p id="modal-description"></p>
+        <div class="p-4 rounded-2xl bg-sumi-950/90 border border-gold-500/20">
+          <h4 class="text-xs uppercase tracking-widest text-gold-400 font-bold mb-1.5">Sacred Attributes & Domain</h4>
+          <p id="modal-domain" class="text-sm text-washi-300"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-sumi-950/90 border border-crimson-700/30">
+          <h4 class="text-xs uppercase tracking-widest text-crimson-400 font-bold mb-1.5">Mythic Chronicle & Legacy</h4>
+          <p id="modal-legend" class="text-sm text-washi-300"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-7 pt-4 border-t border-gold-500/20 flex flex-wrap items-center justify-between gap-3">
+        <button id="copy-lore-btn" type="button" class="px-4 py-2.5 rounded-xl bg-sumi-800 hover:bg-sumi-700 text-gold-300 text-xs sm:text-sm font-semibold border border-gold-400/30 transition">
+          Copy Chronicle Excerpt
+        </button>
+        <button id="modal-done-btn" type="button" class="px-6 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-washi-100 text-xs sm:text-sm font-semibold border border-gold-400/40 transition">
+          Close Scroll
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: Pure Japanese Mythology Dataset, Filtering & Modal Logic  -->
+  <!-- ===================================================================== -->
+  <script>
+    // Authentic Japanese Mythology Compendium Data (Zero food references)
+    const MYTH_DATA = [
+      {
+        id: 'amaterasu',
+        name: 'Amaterasu Omikami',
+        kanji: '天照大御神',
+        category: 'kami',
+        categoryLabel: 'Kami • Solar Deity',
+        epithet: 'The Great Divinity Illuminating Heaven',
+        summary: 'Supreme ruler of the celestial plain Takamagahara and goddess of the sun, born from the left eye of Izanagi during his purification ritual.',
+        domain: 'Sun, Celestial Light, Order, Takamagahara, and Sovereign Lineage.',
+        legend: 'When her brother Susanoo ravaged the heavens, Amaterasu retreated into the cave Ama-no-Iwato, plunging the world into darkness until the kami lured her forth with sacred dance and the Yata no Kagami mirror.',
+        svg: `<svg class="w-20 h-20 text-gold-400" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="14" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5"/><path d="M32 6V12M32 52V58M6 32H12M52 32H58M13.6 13.6L17.8 17.8M46.2 46.2L50.4 50.4M50.4 13.6L46.2 17.8M17.8 46.2L13.6 50.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'susanoo',
+        name: 'Susanoo-no-Mikoto',
+        kanji: '須佐之男命',
+        category: 'kami',
+        categoryLabel: 'Kami • Storm & Sea',
+        epithet: 'Impetuous Male Deity of Tempests and Tides',
+        summary: 'Tempestuous brother of Amaterasu and Tsukuyomi, banished from heaven before redeeming himself as a heroic dragon-slayer in Izumo.',
+        domain: 'Summer Storms, Roaring Seas, Martial Valor, and Wardship against Pestilence.',
+        legend: 'In Izumo Province, Susanoo defeated the eight-headed serpent Yamata no Orochi and discovered the legendary grass-cutting sword Kusanagi-no-Tsurugi within one of its tails.',
+        svg: `<svg class="w-20 h-20 text-crimson-500" viewBox="0 0 64 64" fill="none"><path d="M12 40C18 32 26 32 32 40C38 48 46 48 52 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M34 10L22 30H32L28 48L44 26H33L34 10Z" fill="currentColor" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'tsukuyomi',
+        name: 'Tsukuyomi-no-Mikoto',
+        kanji: '月読命',
+        category: 'kami',
+        categoryLabel: 'Kami • Lunar Deity',
+        epithet: 'God of the Silver Moon and Nocturnal Skies',
+        summary: 'Born from the right eye of Izanagi, Tsukuyomi governs the serene night sky, lunar phases, and the passage of time.',
+        domain: 'Moonlight, Night Sky, Tides, and Cosmic Calendars.',
+        legend: 'After an irreconcilable rift with Amaterasu in Takamagahara, Tsukuyomi parted ways with the sun forever—explaining why day and night never share the sky together.',
+        svg: `<svg class="w-20 h-20 text-gold-300" viewBox="0 0 64 64" fill="none"><path d="M40 12C28 14 20 25 22 38C24 49 34 55 46 53C36 50 30 40 32 29C34 21 37 16 40 12Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="20" r="2" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: 'kitsune',
+        name: 'Kitsune (Nine-Tailed Spirit)',
+        kanji: '九尾の狐',
+        category: 'yokai',
+        categoryLabel: 'Yokai • Mystical Fox',
+        epithet: 'Shapeshifting Messenger of Inari and Master of Kitsunebi',
+        summary: 'Intelligent fox spirits that gain additional tails every century, culminating in nine golden or white tails of immense spiritual wisdom.',
+        domain: 'Illusions, Fox-Fire (Kitsunebi), Shapeshifting, and Shrine Guardianship.',
+        legend: 'Benevolent Zenko foxes serve as faithful messengers of the kami Inari, whereas wild Yako foxes weave intricate illusions to test the hearts of travelers.',
+        svg: `<svg class="w-20 h-20 text-gold-400" viewBox="0 0 64 64" fill="none"><path d="M16 14L24 28L32 24L40 28L48 14L50 36L32 52L14 36L16 14Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="34" r="2" fill="#dc2626"/><circle cx="39" cy="34" r="2" fill="#dc2626"/></svg>`
+      },
+      {
+        id: 'tengu',
+        name: 'Dai-Tengu',
+        kanji: '大天狗',
+        category: 'yokai',
+        categoryLabel: 'Yokai • Mountain Ascetic',
+        epithet: 'Winged Sovereign of Sacred Peaks and Swordsmanship',
+        summary: 'Avian mountain spirits garbed as yamabushi ascetics, wielding feathered fans capable of summoning gale-force winds.',
+        domain: 'Deep Mountains, Martial Arts, Windstorms, and Spiritual Discipline.',
+        legend: 'The Great Tengu of Mount Kurama famously trained the young warrior Minamoto no Yoshitsune in esoteric swordsmanship and battlefield agility.',
+        svg: `<svg class="w-20 h-20 text-crimson-500" viewBox="0 0 64 64" fill="none"><path d="M10 34C18 18 30 16 32 28C34 16 46 18 54 34C44 36 36 42 32 50C28 42 20 36 10 34Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'oni',
+        name: 'Oni',
+        kanji: '鬼',
+        category: 'yokai',
+        categoryLabel: 'Yokai • Horned Ogre',
+        epithet: 'Fierce Guardians of Hell and Warders of Evil',
+        summary: 'Towering, horned spirits wielding iron clubs (kanabo), feared as calamities yet revered on temple roofs as fierce protectors against misfortune.',
+        domain: 'Thunderous Strength, Underworld Gates, and Protective Talismans.',
+        legend: 'During the annual Setsubun ritual, households scatter roasted soybeans while chanting "Oni wa soto, fuku wa uchi" to banish misfortune and invite good fortune.',
+        svg: `<svg class="w-20 h-20 text-crimson-500" viewBox="0 0 64 64" fill="none"><path d="M20 22L16 10L26 18M44 22L48 10L38 18" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="20" width="28" height="30" rx="12" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5"/><path d="M24 40H40" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'kaguya',
+        name: 'Kaguya-hime',
+        kanji: 'かぐや姫',
+        category: 'folktale',
+        categoryLabel: 'Folktale • Lunar Princess',
+        epithet: 'The Shining Princess of the Bamboo Cutter',
+        summary: 'Discovered as a radiant miniature child inside a glowing stalk of bamboo, Kaguya-hime captivated the imperial capital with her otherworldly grace.',
+        domain: 'Celestial Purity, Impossible Trials, and the Capital of the Moon.',
+        legend: 'After five noble suitors failed her impossible quests, a celestial retinue descended upon a full moon to escort Kaguya-hime back to her lunar home.',
+        svg: `<svg class="w-20 h-20 text-gold-300" viewBox="0 0 64 64" fill="none"><path d="M22 10V54M42 10V54M22 24H42M22 40H42" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'urashima',
+        name: 'Urashima Taro',
+        kanji: '浦島太郎',
+        category: 'folktale',
+        categoryLabel: 'Folktale • Dragon Palace',
+        epithet: 'The Fisherman Who Visited Ryugu-jo',
+        summary: 'Rewarded for rescuing a sea turtle, Urashima Taro rode beneath the waves to the jeweled undersea palace of the Dragon King.',
+        domain: 'Ocean Depths, Temporal Mystery, and the Jeweled Box Tamatebako.',
+        legend: 'After spending what felt like three days in Ryugu-jo, he returned ashore to find three centuries had passed; opening the forbidden Tamatebako aged him in an instant.',
+        svg: `<svg class="w-20 h-20 text-gold-400" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="34" rx="16" ry="11" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.5"/><path d="M32 18V23M12 34H16M48 34H52M22 44L18 50M42 44L46 50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'takamagahara',
+        name: 'Takamagahara',
+        kanji: '高天原',
+        category: 'realm',
+        categoryLabel: 'Sacred Realm • High Heaven',
+        epithet: 'The High Plain of Heaven Above the Clouds',
+        summary: 'The luminous celestial abode of the Amatsukami (heavenly deities), linked to the earthly world by the Floating Bridge of Heaven.',
+        domain: 'Celestial Council, Sacred Rivers (Ame-no-Yasukawa), and Divine Decree.',
+        legend: 'Presided over by Amaterasu Omikami, Takamagahara is where eight million kami gathered along the tranquil riverbed to deliberate the fate of the cosmos.',
+        svg: `<svg class="w-20 h-20 text-gold-400" viewBox="0 0 64 64" fill="none"><path d="M12 44H52M18 36H46M24 28H40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="18" r="6" fill="#dc2626" stroke="#fde68a" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'yomi',
+        name: 'Yomi-no-Kuni',
+        kanji: '黄泉の国',
+        category: 'realm',
+        categoryLabel: 'Sacred Realm • Underworld',
+        epithet: 'The Shadowed Land of the Departed',
+        summary: 'The subterranean realm of darkness ruled by Izanami after her passing, sealed from the living world by the colossal boulder Chibiki-no-Iwa.',
+        domain: 'Twilight Shadows, Boundary of Life and Death, and Yomotsu Hirasaka.',
+        legend: 'Izanagi descended into Yomi seeking to retrieve Izanami, escaping through the pass of Yomotsu Hirasaka and performing misogi purification upon his return.',
+        svg: `<svg class="w-20 h-20 text-crimson-500" viewBox="0 0 64 64" fill="none"><path d="M14 50C14 30 22 16 32 16C42 16 50 30 50 50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="38" r="10" fill="currentColor" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'ryugu',
+        name: 'Ryugu-jo',
+        kanji: '竜宮城',
+        category: 'realm',
+        categoryLabel: 'Sacred Realm • Abyssal Palace',
+        epithet: 'Palace of Ryujin, the Dragon King of the Sea',
+        summary: 'Built of red and white coral at the bottom of the ocean, Ryugu-jo is the crystalline court of the sea dragon deity Ryujin.',
+        domain: 'Tidal Jewels (Kanju and Manju), Coral Halls, and Marine Spirits.',
+        legend: 'Guarded by dragons and luminous sea creatures, Ryugu-jo houses the magical tide-controlling jewels that command the rising and ebbing of every ocean.',
+        svg: `<svg class="w-20 h-20 text-gold-300" viewBox="0 0 64 64" fill="none"><path d="M16 28L32 14L48 28H16Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="28" width="24" height="18" stroke="currentColor" stroke-width="2.5"/><path d="M10 52C18 48 26 56 32 52C38 48 46 56 54 52" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'raijin_fujin',
+        name: 'Raijin & Fujin',
+        kanji: '雷神・風神',
+        category: 'kami',
+        categoryLabel: 'Kami • Thunder & Wind',
+        epithet: 'Twin Guardians of Lightning Drums and Gale Bags',
+        summary: 'Iconic elemental deities depicted astride storm clouds: Raijin encircled by thunder drums and Fujin carrying a billowing bag of winds.',
+        domain: 'Thunderbolts, Monsoon Gales, and Guardian Statues at Temple Gates.',
+        legend: 'Though fierce in countenance, Raijin and Fujin are revered across Japan as protectors of sacred precincts and bringers of life-giving rain.',
+        svg: `<svg class="w-20 h-20 text-gold-400" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><path d="M34 16L24 32H33L29 48L42 30H33L34 16Z" fill="#dc2626" stroke="#fde68a" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+      }
+    ];
+
+    // DOM References
+    const mythGrid = document.getElementById('myth-grid');
+    const emptyState = document.getElementById('empty-state');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('myth-search');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+    // Modal DOM References
+    const loreModal = document.getElementById('lore-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalDoneBtn = document.getElementById('modal-done-btn');
+    const copyLoreBtn = document.getElementById('copy-lore-btn');
+
+    // Navigation & Toast DOM References
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const pantheonLinks = document.querySelectorAll('.pantheon-link');
+    const pantheonToast = document.getElementById('pantheon-toast');
+    const pantheonToastTitle = document.getElementById('pantheon-toast-title');
+    const pantheonToastBody = document.getElementById('pantheon-toast-body');
+    const closeToastBtn = document.getElementById('close-toast-btn');
+
+    let currentFilter = 'all';
+    let currentQuery = '';
+    let activeModalItem = null;
+
+    // Render Compendium Cards
+    function renderCards() {
+      const filtered = MYTH_DATA.filter((item) => {
+        const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+        const q = currentQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.kanji.includes(q) ||
+          item.epithet.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+
+      mythGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        mythGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      mythGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className =
+          'myth-card rounded-2xl bg-gradient-to-b from-sumi-900/95 to-sumi-950 border border-gold-500/25 p-6 flex flex-col justify-between shadow-lg';
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Badge & Kanji -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-crimson-900/75 text-gold-300 border border-gold-400/30">
+                ${item.categoryLabel}
+              </span>
+              <span class="font-serifjp text-gold-400/90 text-sm font-bold tracking-widest">
+                ${item.kanji}
+              </span>
+            </div>
+
+            <!-- Emblem Box -->
+            <div class="h-32 rounded-xl bg-sumi-950/90 border border-gold-500/15 flex items-center justify-center mb-5 relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-crimson-950/30 via-transparent to-gold-500/10"></div>
+              <div class="relative z-10">${item.svg}</div>
+            </div>
+
+            <!-- Title & Epithet -->
+            <h3 class="font-display text-xl font-bold text-washi-100 leading-snug">
+              ${item.name}
+            </h3>
+            <p class="text-xs text-gold-300/85 italic mt-1 mb-3">
+              ${item.epithet}
+            </p>
+            <p class="text-sm text-washi-300/90 leading-relaxed line-clamp-3">
+              ${item.summary}
+            </p>
+          </div>
+
+          <!-- Action Button -->
+          <div class="mt-6 pt-4 border-t border-gold-500/15 flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-widest text-washi-300/60">Sacred Scroll</span>
+            <button type="button" data-id="${item.id}" class="open-scroll-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sumi-800 hover:bg-crimson-700 text-gold-300 hover:text-washi-100 text-xs font-semibold border border-gold-400/30 transition">
+              <span>Read Lore</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        `;
+
+        mythGrid.appendChild(card);
+      });
+
+      // Attach Modal Open Listeners
+      document.querySelectorAll('.open-scroll-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = MYTH_DATA.find((entry) => entry.id === btn.dataset.id);
+          if (item) openLoreModal(item);
+        });
+      });
+    }
+
+    // Open Detailed Lore Modal
+    function openLoreModal(item) {
+      activeModalItem = item;
+      document.getElementById('modal-category').textContent = item.categoryLabel;
+      document.getElementById('modal-kanji').textContent = item.kanji;
+      document.getElementById('modal-title').textContent = item.name;
+      document.getElementById('modal-epithet').textContent = item.epithet;
+      document.getElementById('modal-emblem').innerHTML = item.svg;
+      document.getElementById('modal-description').textContent = item.summary;
+      document.getElementById('modal-domain').textContent = item.domain;
+      document.getElementById('modal-legend').textContent = item.legend;
+      copyLoreBtn.textContent = 'Copy Chronicle Excerpt';
+
+      loreModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Close Modal
+    function closeLoreModal() {
+      loreModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      activeModalItem = null;
+    }
+
+    // Category Button Filtering
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-crimson-700', 'text-washi-100', 'border-gold-400/50', 'font-semibold');
+          b.classList.add('bg-sumi-800', 'text-washi-200', 'border-gold-500/20', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-crimson-700', 'text-washi-100', 'border-gold-400/50', 'font-semibold');
+        btn.classList.remove('bg-sumi-800', 'text-washi-200', 'border-gold-500/20', 'font-medium');
+        renderCards();
+      });
+    });
+
+    // Live Search Input
+    searchInput.addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      renderCards();
+    });
+
+    // Reset Filters Button
+    resetFiltersBtn.addEventListener('click', () => {
+      currentFilter = 'all';
+      currentQuery = '';
+      searchInput.value = '';
+      filterButtons.forEach((b) => {
+        const isAll = b.dataset.filter === 'all';
+        b.classList.toggle('active', isAll);
+        b.classList.toggle('bg-crimson-700', isAll);
+        b.classList.toggle('text-washi-100', isAll);
+        b.classList.toggle('border-gold-400/50', isAll);
+        b.classList.toggle('font-semibold', isAll);
+        b.classList.toggle('bg-sumi-800', !isAll);
+        b.classList.toggle('text-washi-200', !isAll);
+        b.classList.toggle('border-gold-500/20', !isAll);
+        b.classList.toggle('font-medium', !isAll);
+      });
+      renderCards();
+    });
+
+    // Modal Listeners
+    closeModalBtn.addEventListener('click', closeLoreModal);
+    modalDoneBtn.addEventListener('click', closeLoreModal);
+    loreModal.addEventListener('click', (e) => {
+      if (e.target === loreModal) closeLoreModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !loreModal.classList.contains('hidden')) {
+        closeLoreModal();
+      }
+    });
+
+    // Copy Excerpt using document.execCommand('copy')
+    copyLoreBtn.addEventListener('click', () => {
+      if (!activeModalItem) return;
+      const textToCopy = `${activeModalItem.name} (${activeModalItem.kanji}) — ${activeModalItem.epithet}\n${activeModalItem.summary}\nLegend: ${activeModalItem.legend}`;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = textToCopy;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        copyLoreBtn.textContent = 'Copied to Scroll Clipboard ✓';
+      } catch (err) {
+        copyLoreBtn.textContent = 'Unable to Copy';
+      }
+      document.body.removeChild(tempTextarea);
+    });
+
+    // Mobile Menu Toggle
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Multi-Pantheon Link Feedback (Keeps user on the Japanese Mythology page while honoring multi-pantheon nav)
+    let toastTimer = null;
+    function showToast(title, message) {
+      pantheonToastTitle.textContent = title;
+      pantheonToastBody.textContent = message;
+      pantheonToast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        pantheonToast.classList.add('hidden');
+      }, 4500);
+    }
+
+    closeToastBtn.addEventListener('click', () => {
+      pantheonToast.classList.add('hidden');
+    });
+
+    pantheonLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const pantheon = link.dataset.pantheon;
+        mobileMenu.classList.add('hidden');
+        if (pantheon === 'Japanese') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('Japanese Mythology Realm', 'You are currently exploring the chronicles of Takamagahara, Kami, and Yokai.');
+        } else {
+          showToast(
+            `${pantheon} Mythology Wing`,
+            `This edition is dedicated exclusively to Japanese Mythology. Scroll down to explore the Kami and Yokai compendium.`
+          );
+        }
+      });
+    });
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
