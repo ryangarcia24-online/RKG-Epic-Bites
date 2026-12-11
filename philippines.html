@@ -1,255 +1,1131 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Bites — Philippine Mythology</title>
+	
+			   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0d12',
+                        basalt: '#121620',
+                        basaltLight: '#1a202e',
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f5d061',
+                            dark: '#997a15',
+                        },
+                        celestial: {
+                            DEFAULT: '#2dd4bf',
+                            dark: '#0f766e',
+                        },
+                        crimson: {
+                            DEFAULT: '#e11d48',
+                            dark: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
+    <style>
+        /* Custom Atmospheric Styling & Pre-colonial Geometric Motifs */
+        body {
+            background-color: #0b0d12;
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
+        h1, h2, h3, h4, .font-myth {
+            font-family: 'Cinzel', serif;
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        /* Subtle Ancient Geometric Pattern Background */
+        .ancestral-pattern {
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                linear-gradient(to bottom, rgba(11, 13, 18, 0.7), rgba(11, 13, 18, 0.98)),
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.03) 0px, rgba(212, 175, 55, 0.03) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.03) 0px, rgba(212, 175, 55, 0.03) 1px, transparent 1px, transparent 24px);
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        /* Gold Shimmer Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f5d061 0%, #d4af37 50%, #b48a1e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
+        /* Custom Card Hover Glow */
+        .myth-card {
+            background: linear-gradient(165deg, rgba(26, 32, 46, 0.85) 0%, rgba(18, 22, 32, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
 
+        .myth-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.4), transparent 50%, rgba(45, 212, 191, 0.25));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .myth-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .myth-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Creature Card Accent */
+        .creature-card:hover {
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85), 0 0 25px rgba(45, 212, 191, 0.15);
+            border-color: rgba(45, 212, 191, 0.45);
+        }
+
+        /* Ornamental Divider */
+        .baybayin-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .baybayin-divider::before,
+        .baybayin-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            max-width: 140px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0d12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283044;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Modal Backdrop Transition */
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            background-color: rgba(7, 9, 13, 0.85);
+        }
+    </style>
 </head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-light">
 
+    <!-- Ambient Starfield & Ember Particle Canvas -->
+    <canvas id="myth-particles" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
 
-<body>
-
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-    <!-- Filipino Mythology-->
-
-    <section id="Guide" class="text-white py-5 mt-5">
-
-        <div class="container">
-            <div class="text-center">
-
-
-                <h1 class="display-4 fw-bold">Filipino Mythology</h1>
-
-
-                <p class="lead mt-3">Philippine mythology is rich and diverse, varying among the different ethnolinguistic groups in the archipelago.</p>
-
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between py-3.5 gap-3">
                 
+                <!-- Brand Logo -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-basaltLight border border-gold/40 flex items-center justify-center shadow-lg group-hover:border-gold transition-colors">
+                        <!-- Sun & Crescent Pre-colonial Emblem SVG -->
+                        <svg class="w-6 h-6 text-gold-light" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M25.2 6.8L22.4 9.6M9.6 22.4L6.8 25.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M21 11.5C19.8 10.5 18 10 16 10C12.7 10 10 12.7 10 16C10 19.3 12.7 22 16 22C18 22 19.8 21.5 21 20.5C18.5 20.2 16.5 18.3 16.5 16C16.5 13.7 18.5 11.8 21 11.5Z" fill="currentColor" opacity="0.35"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-myth text-lg sm:text-xl font-bold tracking-wider text-gold-gradient block leading-none">RKG Epic Bites</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-slate-400 block mt-0.5">Philippine Archipelago Archive</span>
+                    </div>
+                </a>
 
+                <!-- Navigation Links -->
+                <nav class="flex items-center gap-1 sm:gap-2 text-sm font-medium">
+                    <a href="#home" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-light hover:bg-white/5 transition">Home</a>
+                    <a href="#deities" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-light hover:bg-white/5 transition">Deities</a>
+                    <a href="#creatures" class="px-3 py-2 rounded-lg text-slate-300 hover:text-celestial hover:bg-white/5 transition">Creatures</a>
+                    <a href="#cosmology" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-light hover:bg-white/5 transition">Epics & Realms</a>
+                </nav>
 
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/k3kLEruZyl4" style="color: cyan; text-decoration: none;">
-                            <img src="images\monkeyandtheturtle.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Monkey and the Turtle</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Zf599GXj3fU" style="color: cyan; text-decoration: none;">
-                            <img src="images\legendofPiña.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Legend of Piña</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/PjDR15rRtgM" style="color: cyan; text-decoration: none;">
-                            <img src="images\malakasandmaganda.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Legend of Malakas and Maganda</p>
-                    </div></a>
-
+                <!-- Global Search Input -->
+                <div class="relative w-full md:w-64">
+                    <input 
+                        type="text" 
+                        id="global-search" 
+                        placeholder="Search deities, spirits, realms..." 
+                        aria-label="Search Philippine mythology"
+                        class="w-full bg-basalt border border-gold/25 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-gold transition"
+                    >
+                    <svg class="w-4 h-4 text-gold/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
                 </div>
 
+            </div>
+        </div>
+    </header>
 
+    <!-- Hero Section -->
+    <section id="home" class="relative z-10 ancestral-pattern border-b border-gold/15 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Pre-colonial Motif Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-basaltLight/90 border border-gold/30 text-gold-light text-xs font-semibold tracking-widest uppercase mb-6 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                Pre-Colonial Oral Traditions & Sacred Lore
+            </div>
 
-                <div class="row">
+            <!-- Main Hero Heading -->
+            <h1 class="font-myth text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+                PHILIPPINE MYTHOLOGY: <br class="hidden sm:inline">
+                <span class="text-gold-gradient">Gods, Spirits & Ancient Legends</span>
+            </h1>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/UV6NANV0AZE" style="color: cyan; text-decoration: none;">
-                            <img src="images\sunandthemoon.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Sun and the Moon</p>
-                    </div></a>
+            <!-- Hero Subtitle -->
+            <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Journey across the 7,641 islands before the arrival of foreign crowns. Uncover the celestial pantheons of Luzon, the primordial sea deities of the Visayas, and the epic guardians of Mindanao.
+            </p>
 
+            <!-- Hero Call-To-Action Buttons -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#deities" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-bold text-sm tracking-wide uppercase shadow-lg shadow-gold/20 hover:brightness-110 transition">
+                    Explore the Pantheon
+                </a>
+                <a href="#creatures" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-basaltLight/90 border border-celestial/40 text-celestial font-semibold text-sm tracking-wide uppercase hover:bg-celestial/10 transition">
+                    Discover Mythical Creatures
+                </a>
+            </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/U-69fO-E0_g" style="color: cyan; text-decoration: none;">
-                            <img src="images\manananggal.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Manananggal</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/oK7DQ9j3e7g" style="color: cyan; text-decoration: none;">
-                            <img src="images\aswang.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Aswang</p>
-                    </div></a>
-
+            <!-- Quick Realm Stats -->
+            <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <div class="p-5 rounded-2xl bg-basalt/80 border border-gold/20 backdrop-blur-sm">
+                    <div class="text-xs uppercase tracking-widest text-gold-light font-semibold">Upper Skyworld</div>
+                    <div class="font-myth text-xl font-bold text-white mt-1">Kaluwalhatian</div>
+                    <p class="text-xs text-slate-400 mt-1">Celestial domain of Bathala, sun, moon, and astral deities.</p>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/xpBOGSKgunk" style="color: cyan; text-decoration: none;">
-                            <img src="images\kapre.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kapre</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ZqJEMK12eAQ" style="color: cyan; text-decoration: none;">
-                            <img src="images\bakunawa.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Bakunawa</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/DwWYuC6kur4" style="color: cyan; text-decoration: none;">
-                            <img src="images\tikbalang.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Tikbalang</p>
-                    </div></a>
-
+                <div class="p-5 rounded-2xl bg-basalt/80 border border-celestial/25 backdrop-blur-sm">
+                    <div class="text-xs uppercase tracking-widest text-celestial font-semibold">Mortal & Spirit Earth</div>
+                    <div class="font-myth text-xl font-bold text-white mt-1">Lupa & Katangahan</div>
+                    <p class="text-xs text-slate-400 mt-1">Sacred mountains, ancient balete groves, and primordial seas.</p>
                 </div>
+                <div class="p-5 rounded-2xl bg-basalt/80 border border-crimson/30 backdrop-blur-sm">
+                    <div class="text-xs uppercase tracking-widest text-crimson font-semibold">Realm of Departed Souls</div>
+                    <div class="font-myth text-xl font-bold text-white mt-1">Kasanaan & Sulad</div>
+                    <p class="text-xs text-slate-400 mt-1">The underworld crossings guarded by Magwayen and Sitan.</p>
+                </div>
+            </div>
 
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/D4jxDTdUQ04" style="color: cyan; text-decoration: none;">
-                            <img src="images\maria_makiling.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Maria Makiling</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/CkUt91hFhqs" style="color: cyan; text-decoration: none;">
-                            <img src="images\bathala.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Bathala</p>
-                    </div></a>
-
-                     <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ELOGxToTUkk" style="color: cyan; text-decoration: none;">
-                            <img src="images\lam-ang.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Epic of Lam-ang</p>
-                    </div></a>
-
-                 </div>   
-
-
+        </div>
     </section>
 
-   
+    <!-- Section 1: Featured Supreme Deities & Pantheon Grid -->
+    <section id="deities" class="relative z-10 py-20 border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">The Divine Pantheons</span>
+                <h2 class="font-myth text-3xl sm:text-4xl font-bold text-white mt-2">Supreme Deities & Ancient Gods</h2>
+                <div class="baybayin-divider my-4">
+                    <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/>
+                    </svg>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Filter by regional tradition across the archipelago to study the creators, celestial siblings, and elemental sovereigns revered by early Filipinos.
+                </p>
+            </div>
 
- <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+            <!-- Region Filter Buttons -->
+            <div id="deity-filters" class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button data-region="All" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-gold text-obsidian transition">
+                    All Pantheons (10)
+                </button>
+                <button data-region="Tagalog" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-gold/20 hover:border-gold/50 transition">
+                    Tagalog
+                </button>
+                <button data-region="Visayan" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-gold/20 hover:border-gold/50 transition">
+                    Visayan
+                </button>
+                <button data-region="Bicolano" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-gold/20 hover:border-gold/50 transition">
+                    Bicolano
+                </button>
+                <button data-region="Mindanao" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-gold/20 hover:border-gold/50 transition">
+                    Mindanao
+                </button>
+            </div>
 
+            <!-- Deities Cards Grid -->
+            <div id="deities-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State for Deities -->
+            <div id="deities-empty" class="hidden text-center py-12 bg-basalt/60 rounded-2xl border border-gold/15 mt-6">
+                <p class="text-slate-400 text-sm">No deities matched your current filter or search query.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 2: Mythical Creatures & Spirits -->
+    <section id="creatures" class="relative z-10 py-20 bg-basalt/40 border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-celestial">Folklore & Bestiary</span>
+                <h2 class="font-myth text-3xl sm:text-4xl font-bold text-white mt-2">Mythical Creatures & Nature Spirits</h2>
+                <div class="baybayin-divider my-4">
+                    <svg class="w-5 h-5 text-celestial" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="5"/>
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    </svg>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400">
+                    From benevolent elemental Diwata and auspicious Maranao sky-birds to eclipse-devouring sea serpents and nocturnal shapeshifters.
+                </p>
+            </div>
+
+            <!-- Alignment Filter Buttons -->
+            <div id="creature-filters" class="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button data-alignment="All" class="c-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-celestial text-obsidian transition">
+                    All Entities (7)
+                </button>
+                <button data-alignment="Celestial / Auspicious" class="c-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-celestial/25 hover:border-celestial/60 transition">
+                    Celestial & Auspicious
+                </button>
+                <button data-alignment="Nature Guardian" class="c-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-celestial/25 hover:border-celestial/60 transition">
+                    Nature Guardians
+                </button>
+                <button data-alignment="Nocturnal / Trickster" class="c-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-celestial/25 hover:border-celestial/60 transition">
+                    Nocturnal & Tricksters
+                </button>
+            </div>
+
+            <!-- Creatures Cards Grid -->
+            <div id="creatures-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State for Creatures -->
+            <div id="creatures-empty" class="hidden text-center py-12 bg-basalt/60 rounded-2xl border border-celestial/15 mt-6">
+                <p class="text-slate-400 text-sm">No mythical creatures matched your current filter or search query.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Cosmology & Epic Lore Explorer -->
+    <section id="cosmology" class="relative z-10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Sacred Geography & Oral Epics</span>
+                <h2 class="font-myth text-3xl sm:text-4xl font-bold text-white mt-2">Cosmology, Realms & Great Epics</h2>
+                <div class="baybayin-divider my-4">
+                    <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Explore the three-tiered spiritual universe of pre-colonial belief alongside the monumental chanted epics of Luzon, Panay, and Mindanao.
+                </p>
+            </div>
+
+            <!-- Two-Column Interactive Explorer -->
+            <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Three-Tiered Realms Explorer (7 Cols) -->
+                <div class="lg:col-span-7 bg-basalt border border-gold/25 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                        <h3 class="font-myth text-xl font-bold text-gold-light">Three-Tiered Spiritual Cosmos</h3>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider">Select a Realm</span>
+                    </div>
+
+                    <!-- Realm Selector Tabs -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+                        <button onclick="selectRealm('skyworld')" id="tab-skyworld" class="realm-tab p-3 rounded-xl border border-gold bg-gold/15 text-left transition">
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light block">Tier I • Zenith</span>
+                            <span class="font-myth text-sm sm:text-base font-bold text-white">Kaluwalhatian</span>
+                        </button>
+                        <button onclick="selectRealm('middle')" id="tab-middle" class="realm-tab p-3 rounded-xl border border-white/10 bg-basaltLight/60 hover:border-celestial/50 text-left transition">
+                            <span class="text-[10px] uppercase tracking-widest text-celestial block">Tier II • Mortal</span>
+                            <span class="font-myth text-sm sm:text-base font-bold text-white">Lupa & Dagat</span>
+                        </button>
+                        <button onclick="selectRealm('underworld')" id="tab-underworld" class="realm-tab p-3 rounded-xl border border-white/10 bg-basaltLight/60 hover:border-crimson/50 text-left transition">
+                            <span class="text-[10px] uppercase tracking-widest text-crimson block">Tier III • Nadir</span>
+                            <span class="font-myth text-sm sm:text-base font-bold text-white">Kasanaan / Sulad</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Realm Content Display -->
+                    <div id="realm-display" class="bg-obsidian/80 border border-white/10 rounded-xl p-6 min-h-[250px] flex flex-col justify-between">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Iconic Philippine Epics Archive (5 Cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="px-1">
+                        <h3 class="font-myth text-xl font-bold text-white">Chanted Pre-Colonial Epics</h3>
+                        <p class="text-xs text-slate-400 mt-1">Heroic oral narratives preserved by tribal chanters across generations.</p>
+                    </div>
+
+                    <!-- Epic 1: Biag ni Lam-ang -->
+                    <div class="p-5 rounded-2xl bg-basalt border border-gold/20 hover:border-gold/50 transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gold">Ilocos Region • Luzon</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-light border border-gold/30">Heroic Epic</span>
+                        </div>
+                        <h4 class="font-myth text-lg font-bold text-white mt-2">Biag ni Lam-ang</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                            The extraordinary life of Lam-ang, who spoke at birth, avenged his father Don Juan against headhunting tribes, battled the giant sea creature Berkakan, and was resurrected through the magic of his loyal rooster and white dog.
+                        </p>
+                    </div>
+
+                    <!-- Epic 2: Hinilawod -->
+                    <div class="p-5 rounded-2xl bg-basalt border border-celestial/20 hover:border-celestial/50 transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-celestial">Panay Island • Visayas</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-celestial/10 text-celestial border border-celestial/30">29,000+ Verses</span>
+                        </div>
+                        <h4 class="font-myth text-lg font-bold text-white mt-2">Hinilawod</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                            One of the world's longest oral epics, recounting the mythical voyages and celestial battles of the three Sulodnon demigod brothers—Labaw Donggon, Humadapnon, and Dumalapdap—born of the goddess Alunsina.
+                        </p>
+                    </div>
+
+                    <!-- Epic 3: Darangen -->
+                    <div class="p-5 rounded-2xl bg-basalt border border-gold/20 hover:border-gold/50 transition">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gold">Lake Lanao • Mindanao</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/10 text-gold-light border border-gold/30">UNESCO Heritage</span>
+                        </div>
+                        <h4 class="font-myth text-lg font-bold text-white mt-2">Darangen</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                            The ancient Maranao epic song chronicling the ancestral kingdom of Bembaran and the chivalrous exploits of Prince Bantugan, guarded by guardian spirits (tonong) and celebrated for customary law and honor.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
+    <footer class="relative z-10 bg-obsidian border-t border-gold/20 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Brand Col -->
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-basaltLight border border-gold/40 flex items-center justify-center text-gold-light font-myth font-bold text-sm">
+                            ☀
+                        </div>
+                        <span class="font-myth text-lg font-bold tracking-wider text-gold-gradient">RKG Epic Bites</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-4 leading-relaxed">
+                        A dedicated digital archive preserving the sacred cosmology, pre-colonial deities, mythical guardians, and oral epics of the Philippine archipelago.
+                    </p>
+                </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+                <!-- Regions Quick Links -->
+                <div>
+                    <h4 class="font-myth text-sm font-bold uppercase tracking-widest text-white mb-4">Regional Pantheons</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#deities" onclick="filterDeitiesByRegion('Tagalog')" class="hover:text-gold-light transition">Tagalog & Central Luzon Lore</a></li>
+                        <li><a href="#deities" onclick="filterDeitiesByRegion('Visayan')" class="hover:text-gold-light transition">Visayan Sea & Sky Deities</a></li>
+                        <li><a href="#deities" onclick="filterDeitiesByRegion('Bicolano')" class="hover:text-gold-light transition">Bicolano Volcanic & Fire Myths</a></li>
+                        <li><a href="#deities" onclick="filterDeitiesByRegion('Mindanao')" class="hover:text-gold-light transition">Mindanao Lumad & Maranao Legends</a></li>
+                    </ul>
+                </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+                <!-- Archive Sections -->
+                <div>
+                    <h4 class="font-myth text-sm font-bold uppercase tracking-widest text-white mb-4">Archive Sections</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-celestial transition">Archipelago Overview</a></li>
+                        <li><a href="#deities" class="hover:text-celestial transition">Supreme Deities Directory</a></li>
+                        <li><a href="#creatures" class="hover:text-celestial transition">Mythical Creatures & Spirits</a></li>
+                        <li><a href="#cosmology" class="hover:text-celestial transition">Three-Tiered Cosmology & Epics</a></li>
+                    </ul>
+                </div>
 
+            </div>
 
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 RKG Epic Bites — Philippine Mythology Archive. Preserving Pre-Colonial Heritage.</p>
+                <p class="text-gold/70 font-myth tracking-wider">Kaluwalhatian • Lupa • Kasanaan</p>
+            </div>
+        </div>
+    </footer>
 
+    <!-- Interactive Lore Detail Modal -->
+    <div id="lore-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-basalt border border-gold/40 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-fadeIn">
+            
+            <!-- Modal Top Banner -->
+            <div id="modal-header-bg" class="p-6 sm:p-8 border-b border-white/10 bg-gradient-to-r from-basaltLight to-obsidian relative">
+                <button onclick="closeLoreModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian/80 border border-white/15 text-slate-300 hover:text-gold-light hover:border-gold flex items-center justify-center transition">
+                    ✕
+                </button>
 
+                <div class="flex items-center gap-4">
+                    <div id="modal-icon" class="w-14 h-14 rounded-2xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold-light shrink-0">
+                        <!-- Icon injected via JS -->
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30"></span>
+                            <span id="modal-subbadge" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400"></span>
+                        </div>
+                        <h3 id="modal-title" class="font-myth text-2xl sm:text-3xl font-bold text-white mt-1.5"></h3>
+                        <p id="modal-subtitle" class="text-xs sm:text-sm text-gold-light font-medium mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Origin & Sacred Lore</h4>
+                    <p id="modal-lore" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+                </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-gold block mb-1">Sacred Symbols & Attributes</span>
+                        <p id="modal-symbols" class="text-xs sm:text-sm text-slate-300"></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-celestial block mb-1">Associated Myth / Legend</span>
+                        <p id="modal-myth" class="text-xs sm:text-sm text-slate-300"></p>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-obsidian/60 border-t border-white/10 flex justify-end">
+                <button onclick="closeLoreModal()" class="px-5 py-2 rounded-xl bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-obsidian transition">
+                    Close Archive Entry
+                </button>
+            </div>
+        </div>
+    </div>
 
+    <!-- JavaScript Application Logic & Mythology Database -->
+    <script>
+        // ==========================================
+        // 1. SUPREME DEITIES DATASET (10 Deities)
+        // ==========================================
+        const deitiesData = [
+            {
+                id: 'bathala',
+                name: 'Bathala',
+                title: 'Supreme Creator & Ruler of Kaluwalhatian',
+                region: 'Tagalog',
+                domain: 'Creation, Sky & Providence',
+                summary: 'The omnipotent architect of the cosmos in ancient Tagalog belief, dwelling in the highest skyworld of Kaluwalhatian.',
+                lore: 'Known fully as Bathalang Maykapal, he emerged after the primordial clash between sky and sea to shape the earth, mountains, and humanity. Revered without idols in early Tagalog tradition, he governed cosmic order through divine will and celestial messengers.',
+                symbols: 'Golden Sunburst, White Heron (Tigmamanukan), Sacred Balete',
+                myth: 'The Creation of the Archipelago & The Birth of Mayari, Apolaki, and Tala',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-2.9-7.1-2.1 2.1M7 17l-2.1 2.1m0-14.2L7 7m10 10 2.1 2.1"/></svg>`
+            },
+            {
+                id: 'mayari',
+                name: 'Mayari',
+                title: 'Goddess of the Moon, Combat & Revolution',
+                region: 'Tagalog',
+                domain: 'Moonlight, Night & Righteous Struggle',
+                summary: 'The radiant daughter of Bathala who rules the night sky with gentle silver light after losing one eye in battle.',
+                lore: 'Celebrated across Kapampangan and Tagalog lore as the fairest of Bathala’s children, Mayari contested her brother Apolaki for dominion over the earth after their father’s passing. Struck in the eye during their celestial duel, she reconciled with him to rule the night in serene luminescence.',
+                symbols: 'Silver Crescent Moon, Lunar Pearl, Night-Blooming Sampaguita',
+                myth: 'The Celestial Duel of Sun and Moon for Sovereignty of the Earth',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+            },
+            {
+                id: 'apolaki',
+                name: 'Apolaki',
+                title: 'God of the Sun, War & Warriors',
+                region: 'Tagalog',
+                domain: 'Solar Fire, Valor & Martial Strategy',
+                summary: 'Fierce solar deity and patron of ancient warriors, presiding over the day with blazing brilliance.',
+                lore: 'Son of Bathala and brother to Mayari and Tala, Apolaki embodies courage, leadership, and the life-giving yet scorching power of the midday sun. Ancient Tagalog and Pangasinense warriors invoked his name before embarking on sea raids and land defense.',
+                symbols: 'Blazing Solar Disc, Kampilan Blade, Golden Shield',
+                myth: 'The Great Reconciliation of Day and Night with Mayari',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2"/></svg>`
+            },
+            {
+                id: 'tala',
+                name: 'Tala',
+                title: 'Goddess of the Morning & Evening Stars',
+                region: 'Tagalog',
+                domain: 'Stars, Navigation & Dawn',
+                summary: 'Guiding star-goddess who illuminates the twilight paths for seafarers, hunters, and travelers.',
+                lore: 'Sister to Apolaki and Mayari, Tala bridges dusk and dawn. Pre-colonial navigators across Manila Bay and Laguna de Bay relied on her celestial beacons to chart coastal voyages and mark seasonal cycles.',
+                symbols: 'Eight-Pointed Star, Twilight Lantern, Astrolabe of Light',
+                myth: 'The Astral Council of Kaluwalhatian',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>`
+            },
+            {
+                id: 'amansinaya',
+                name: 'Aman Sinaya',
+                title: 'Primordial Goddess of the Ocean & Sea',
+                region: 'Tagalog',
+                domain: 'Oceans, Tides & Fishermen',
+                summary: 'Ancient sovereign of the boundless waters who clashed with the sky to forge the first islands.',
+                lore: 'Existing since the dawn of time alongside the sky god, Aman Sinaya unleashed towering waves and tempests when provoked, prompting the sky to hurl boulders that hardened into the Philippine archipelago. Fishermen offered prayers to her before casting nets into deep waters.',
+                symbols: 'Cresting Tidal Wave, Conch Shell, Mother-of-Pearl',
+                myth: 'The Primordial Tempest Between Sea and Sky',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/></svg>`
+            },
+            {
+                id: 'kanlaon',
+                name: 'Kan-Laon',
+                title: 'Visayan Supreme Deity of Time & Creation',
+                region: 'Visayan',
+                domain: 'Time, Mountains & Cosmic Justice',
+                summary: 'The ancient ruler of time and creation in Negros Island lore, dwelling atop sacred Mount Kanlaon.',
+                lore: 'Revered by early Visayan communities as the supreme elder deity whose wrath shook the earth with volcanic fire and whose mercy blessed the land with rain. Babaylan priestesses ascended the slopes of Mount Kanlaon to commune with his spirit.',
+                symbols: 'Volcanic Peak, Eternal Hourglass of Smoke, Sacred White Hawk',
+                myth: 'The Slaying of the Seven-Headed Dragon of Mount Kanlaon',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18L14 6l-3 5-2-3-6 12z"/></svg>`
+            },
+            {
+                id: 'magwayen',
+                name: 'Magwayen',
+                title: 'Visayan Goddess of the Sea & Ferrywoman of Souls',
+                region: 'Visayan',
+                domain: 'Deep Waters & Afterlife Passage',
+                summary: 'Primordial ocean goddess who guides departed spirits in her spectral boat to the underworld realm of Sulad.',
+                lore: 'In ancient Visayan cosmology, Magwayen ruled the primordial waters and held the solemn duty of ferrying mortal souls across the abyssal sea into Sulad. Her grief over her daughter Lidagat shaped the tides and sorrows of the ocean.',
+                symbols: 'Crescent Spirit-Bangka (Boat), Abyssal Trident, Sea Mist',
+                myth: 'The Crossing of Souls to Sulad & The Lineage of Lidagat',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16c3 2 6 2 9 0s6-2 9 0M5 12h14l-2 4H7l-2-4zM12 4v8"/></svg>`
+            },
+            {
+                id: 'gugurang',
+                name: 'Gugurang',
+                title: 'Bicolano Supreme God of Good & Keeper of Sacred Fire',
+                region: 'Bicolano',
+                domain: 'Sacred Fire, Light & Benevolence',
+                summary: 'Benevolent supreme deity dwelling inside Mount Mayon, guarding the sacred flame that sustains humanity.',
+                lore: 'In the ancient Ibalong mythology of Bicol, Gugurang protected mortals from darkness and catastrophe. Whenever the people grew virtuous, Mount Mayon glowed calmly; when Asuang sought to steal the sacred fire, Gugurang unleashed thunderous eruptions to defend his flame.',
+                symbols: 'Sacred Flame of Mayon, Volcanic Lightning, Crown of Embers',
+                myth: 'The Theft of the Sacred Fire from Mount Mayon',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 3 3-1-2-1-5 0-7z"/></svg>`
+            },
+            {
+                id: 'asuang',
+                name: 'Asuang',
+                title: 'Bicolano God of Evil & Rival of Gugurang',
+                region: 'Bicolano',
+                domain: 'Shadow, Chaos & Volcanic Ash',
+                summary: 'Dark subterranean deity residing in Mount Malinao who eternally plots to extinguish Gugurang’s sacred flame.',
+                lore: 'Commanding legions of shadow spirits (ungho and tambaluslos), Asuang sought to plunge the Bicol peninsula into perpetual night. Though defeated by Gugurang’s thunderbolts, his lingering malice inspired pre-colonial protective rituals.',
+                symbols: 'Obsidian Fang, Eclipse Shadow, Ashen Cloud',
+                myth: 'The War Between Mount Mayon and Mount Malinao',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L4 9v6l8 6 8-6V9l-8-6z"/><path d="M12 8v8M8 12h8"/></svg>`
+            },
+            {
+                id: 'pamulak',
+                name: 'Pamulak Manobo',
+                title: 'Bagobo Supreme Creator of Mindanao',
+                region: 'Mindanao',
+                domain: 'Creation, Rain, Wind & Life',
+                summary: 'The supreme creator deity of the Bagobo people of Mount Apo, who shaped the earth and breathed life into humanity.',
+                lore: 'Dwelling in the highest heaven above Mount Apo, Pamulak Manobo governs rain, wind, and the flourishing of nature. Early Bagobo traditions honored him through sacred songs, ceremonial brass gongs, and communal harmony.',
+                symbols: 'Sacred Mount Apo, Rain Clouds, Golden Gong',
+                myth: 'The Shaping of the First Man and Woman, Tuglay and Tuglibung',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg>`
+            }
+        ];
 
+        // ==========================================
+        // 2. MYTHICAL CREATURES DATASET (7 Entities)
+        // ==========================================
+        const creaturesData = [
+            {
+                id: 'bakunawa',
+                name: 'Bakunawa',
+                title: 'The Great Moon-Eating Sea Serpent',
+                alignment: 'Celestial / Auspicious',
+                habitat: 'Abyssal Oceans & Eclipse Skies',
+                danger: 'Cosmic / Mythic',
+                summary: 'A colossal dragon-serpent with a mouth the size of a lake that rises from the ocean to swallow the seven moons.',
+                lore: 'Captivated by the silver beauty of the seven moons created by Bathala, the Bakunawa rose from the deep sea and devoured six of them. To save the last remaining moon, ancient communities beat brass gongs, drums, and bamboo cannons during lunar eclipses to startle the serpent into releasing it.',
+                symbols: 'Coiled Sea Dragon, Lunar Eclipse Ring, Twin Whiskers',
+                myth: 'The Legend of the Seven Moons & The Eclipse Ritual',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-1.5-.4-2.9-1-4.1"/><path d="M15 6c2 0 4 1.5 4 4s-2 4-4 4-3-1.5-3-3"/></svg>`
+            },
+            {
+                id: 'diwata',
+                name: 'Diwata / Encantada',
+                title: 'Benevolent Nature Spirits & Mountain Guardians',
+                alignment: 'Nature Guardian',
+                habitat: 'Sacred Peaks, Springs & Ancient Forests',
+                danger: 'Benevolent (Wrathful if Disrespected)',
+                summary: 'Luminous elemental deities and forest guardians who protect springs, mountains, and wildlife from mortal exploitation.',
+                lore: 'Guardians such as Maria Makiling of Laguna, Maria Sinukuan of Mount Arayat, and Maria Cacao of Cebu exemplify the Diwata. They bless respectful travelers and punish greed, deforestation, and broken promises.',
+                symbols: 'Luminous Aura, Sacred Spring, Mountain Mist',
+                myth: 'The Guardianship of Maria Makiling & Mount Arayat',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M12 10v6"/></svg>`
+            },
+            {
+                id: 'sarimanok',
+                name: 'Sarimanok',
+                title: 'Legendary Iridescent Bird of Good Fortune',
+                alignment: 'Celestial / Auspicious',
+                habitat: 'Sky Realm & Royal Maranao Courts',
+                danger: 'Auspicious / Protective',
+                summary: 'A majestic, multicolored celestial fowl from Maranao mythology symbolizing royal prestige, fortune, and skyward connection.',
+                lore: 'Depicted with vibrant plumage, a sweeping tail, and a golden fish clutched in its beak or talons, the Sarimanok descends from the heavens in Maranao epic traditions as a totem of blessing and ancestral nobility.',
+                symbols: 'Rainbow Plumage, Golden Tail Crest, Celestial Fish',
+                myth: 'The Sky Maiden Itotoro & The Royal Totem of Lanao',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4c4 0 7 3 7 7 0 5-5 9-7 10-2-1-7-5-7-10 0-4 3-7 7-7z"/><path d="M9 10l3-3 3 3"/></svg>`
+            },
+            {
+                id: 'minokawa',
+                name: 'Minokawa',
+                title: 'Giant Dragon-Bird of Bagobo Cosmology',
+                alignment: 'Celestial / Auspicious',
+                habitat: 'Outer Horizon Beyond the Sky',
+                danger: 'Cosmic / Mythic',
+                summary: 'A gargantuan cosmic bird as large as an island, with feathers of sharp steel and eyes like mirrors, that swallows the sun and moon.',
+                lore: 'In Bagobo folklore of Mindanao, the Minokawa dwells outside the sky’s eastern rim. When it opens its beak of tempered steel to devour the sun or moon, people strike gongs and shout in unison until the great bird drops the celestial orb back into the heavens.',
+                symbols: 'Steel Feathers, Mirror Eyes, Cosmic Wingspan',
+                myth: 'The Bagobo Eclipse Chant Against the Sky-Swallower',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12c4-5 8-5 10 0 2-5 6-5 10 0-4 3-7 3-10 1-3 2-6 2-10-1z"/></svg>`
+            },
+            {
+                id: 'tikbalang',
+                name: 'Tikbalang',
+                title: 'Tall Horse-Headed Forest Trickster Spirit',
+                alignment: 'Nocturnal / Trickster',
+                habitat: 'Dense Bamboo Groves & Mountain Trails',
+                danger: 'Moderate / Mischievous',
+                summary: 'A towering woodland entity with the head and hooves of a horse and long, gangly human limbs that leads travelers astray.',
+                lore: 'Originally revered as benign guardians of elemental kingdoms before colonial demonization, Tikbalangs delight in enchanting forest paths so hikers walk in endless circles. Folklore advises turning one’s shirt inside out to break their spatial illusion.',
+                symbols: 'Equine Silhouette, Bamboo Labyrinth, Golden Mane Hair',
+                myth: 'The Three Golden Hairs of the Tikbalang Sovereign',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 20l3-8 4-6 3 2-2 5 2 7"/><circle cx="15" cy="6" r="2"/></svg>`
+            },
+            {
+                id: 'kapre',
+                name: 'Kapre',
+                title: 'Tree-Dwelling Giant of Ancient Balete Trees',
+                alignment: 'Nature Guardian',
+                habitat: 'Centuries-Old Balete, Acacia & Mango Trees',
+                danger: 'Low to Moderate / Territorial',
+                summary: 'A towering, bearded forest giant resting high in ancient tree canopies, recognizable by the glowing ember of his giant pipe.',
+                lore: 'Unlike malevolent monsters, the Kapre is largely an observer of human affairs who fiercely protects his sacred tree home from axes. Travelers passing ancient trees traditionally utter "Tabi-tabi po" to ask respectful passage.',
+                symbols: 'Ancient Balete Roots, Glowing Amber Pipe, Canopy Mist',
+                myth: 'The Guardian of the Sacred Balete Grove',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V8M12 8c-4 0-7-2-7-5 3 0 5 1 7 5zm0 0c4 0 7-2 7-5-3 0-5 1-7 5z"/><path d="M8 22h8"/></svg>`
+            },
+            {
+                id: 'manananggal',
+                name: 'Manananggal',
+                title: 'Self-Segmenting Nocturnal Winged Entity',
+                alignment: 'Nocturnal / Trickster',
+                habitat: 'Secluded Forest Edges & Night Skies',
+                danger: 'High / Nocturnal',
+                summary: 'A fearsome nocturnal creature of Visayan folklore capable of detaching its upper torso to soar on vast leathery wings.',
+                lore: 'By day indistinguishable from an ordinary villager, at night the Manananggal severs its upper body, leaving its lower half hidden in dense foliage while flying beneath the moon. Folklore tells that sprinkling salt, crushed garlic, or ash onto the standing lower torso prevents it from rejoining before dawn.',
+                symbols: 'Bat-Like Wings, Crescent Night, Sacred Salt & Ash',
+                myth: 'The Legend of the Severed Shadow Before Sunrise',
+                iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 14c-3-4-7-5-10-3 2 4 5 6 10 6s8-2 10-6c-3-2-7-1-10 3z"/></svg>`
+            }
+        ];
 
+        // ==========================================
+        // 3. REALMS / COSMOLOGY DATA
+        // ==========================================
+        const realmsData = {
+            skyworld: {
+                tag: 'Tier I • The Celestial Zenith',
+                title: 'Kaluwalhatian (Skyworld)',
+                accentColor: 'text-gold-light',
+                borderColor: 'border-gold/30',
+                description: 'The luminous upper realm above the clouds where Bathala, Mayari, Apolaki, Tala, and the astral divinities reside. Kaluwalhatian is envisioned as a realm of eternal light, golden mists, and celestial harmony.',
+                guardians: 'Bathala, Mayari, Apolaki, Tala & The Tigmamanukan Omen Birds',
+                significance: 'Souls of the noble, courageous, and righteous ascend here after completing their earthly trials.'
+            },
+            middle: {
+                tag: 'Tier II • The Mortal & Elemental Plane',
+                title: 'Lupa & Katangahan (Middle Earth)',
+                accentColor: 'text-celestial',
+                borderColor: 'border-celestial/30',
+                description: 'The physical archipelago of volcanoes, emerald forests, and boundless seas shared by mortals, ancestral anito spirits, and elemental Diwata. Every river, boulder, and ancient balete tree holds spiritual presence.',
+                guardians: 'Aman Sinaya, Kan-Laon, Diwata Guardians & Ancestral Anito',
+                significance: 'Maintained through balance, respect for nature ("Tabi-tabi po"), and sacred babaylan rituals.'
+            },
+            underworld: {
+                tag: 'Tier III • The Subterranean & Abyssal Afterlife',
+                title: 'Kasanaan & Sulad (Underworld)',
+                accentColor: 'text-crimson',
+                borderColor: 'border-crimson/30',
+                description: 'In Tagalog lore, Kasanaan is the dark lower realm governed by Sitan; in Visayan belief, Sulad is the misty underworld across the primordial ocean to which Magwayen ferries departed souls.',
+                guardians: 'Magwayen, Sitan, Pandaki & The Soul-Ferrymen',
+                significance: 'A realm of judgment, purification, and ancestral passage beneath the roots of the earth and sea.'
+            }
+        };
 
+        // ==========================================
+        // 4. RENDERING & INTERACTIVITY LOGIC
+        // ==========================================
+        let activeRegion = 'All';
+        let activeAlignment = 'All';
+        let searchQuery = '';
 
+        // Render Deities Grid
+        function renderDeities() {
+            const grid = document.getElementById('deities-grid');
+            const emptyState = document.getElementById('deities-empty');
+            grid.innerHTML = '';
 
+            const filtered = deitiesData.filter(d => {
+                const matchesRegion = activeRegion === 'All' || d.region === activeRegion;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q || 
+                    d.name.toLowerCase().includes(q) || 
+                    d.title.toLowerCase().includes(q) || 
+                    d.region.toLowerCase().includes(q) || 
+                    d.domain.toLowerCase().includes(q) ||
+                    d.summary.toLowerCase().includes(q);
+                return matchesRegion && matchesSearch;
+            });
 
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
 
+            filtered.forEach(deity => {
+                const card = document.createElement('article');
+                card.className = 'myth-card rounded-2xl p-6 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-obsidian/90 border border-gold/35 flex items-center justify-center text-gold-light shadow-inner">
+                                ${deity.iconSvg}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold/10 text-gold-light border border-gold/25">
+                                ${deity.region}
+                            </span>
+                        </div>
+                        <h3 class="font-myth text-xl font-bold text-white">${deity.name}</h3>
+                        <p class="text-xs font-semibold text-gold mt-0.5">${deity.title}</p>
+                        <div class="mt-3 inline-block text-[11px] text-slate-400 bg-obsidian/60 px-2.5 py-1 rounded-lg border border-white/5">
+                            Domain: <span class="text-slate-200">${deity.domain}</span>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                            ${deity.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 uppercase tracking-wider">Sacred Lore</span>
+                        <button onclick="openLoreModal('deity', '${deity.id}')" class="px-4 py-2 rounded-xl bg-gold/15 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/35 text-xs font-bold uppercase tracking-wider transition">
+                            Read Lore →
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
 
+        // Render Creatures Grid
+        function renderCreatures() {
+            const grid = document.getElementById('creatures-grid');
+            const emptyState = document.getElementById('creatures-empty');
+            grid.innerHTML = '';
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+            const filtered = creaturesData.filter(c => {
+                const matchesAlignment = activeAlignment === 'All' || c.alignment === activeAlignment;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q || 
+                    c.name.toLowerCase().includes(q) || 
+                    c.title.toLowerCase().includes(q) || 
+                    c.alignment.toLowerCase().includes(q) || 
+                    c.habitat.toLowerCase().includes(q) ||
+                    c.summary.toLowerCase().includes(q);
+                return matchesAlignment && matchesSearch;
+            });
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(creature => {
+                const isNocturnal = creature.alignment.includes('Nocturnal');
+                const badgeClass = isNocturnal 
+                    ? 'bg-crimson/15 text-crimson border-crimson/30' 
+                    : 'bg-celestial/15 text-celestial border-celestial/30';
+
+                const card = document.createElement('article');
+                card.className = 'myth-card creature-card rounded-2xl p-6 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-obsidian/90 border border-celestial/35 flex items-center justify-center text-celestial shadow-inner">
+                                ${creature.iconSvg}
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${badgeClass}">
+                                ${creature.alignment}
+                            </span>
+                        </div>
+                        <h3 class="font-myth text-xl font-bold text-white">${creature.name}</h3>
+                        <p class="text-xs font-semibold text-celestial mt-0.5">${creature.title}</p>
+                        <div class="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-400">
+                            <span class="bg-obsidian/60 px-2.5 py-1 rounded-lg border border-white/5">
+                                Habitat: <strong class="text-slate-200 font-medium">${creature.habitat}</strong>
+                            </span>
+                        </div>
+                        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                            ${creature.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">Nature: <strong class="text-slate-200">${creature.danger}</strong></span>
+                        <button onclick="openLoreModal('creature', '${creature.id}')" class="px-4 py-2 rounded-xl bg-celestial/15 hover:bg-celestial text-celestial hover:text-obsidian border border-celestial/35 text-xs font-bold uppercase tracking-wider transition">
+                            Inspect Lore →
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Region Filter Click Handler
+        function filterDeitiesByRegion(region) {
+            activeRegion = region;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-gold text-obsidian transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-gold/20 hover:border-gold/50 transition';
+                }
+            });
+            renderDeities();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => filterDeitiesByRegion(btn.dataset.region));
+        });
+
+        // Creature Alignment Filter Click Handler
+        document.querySelectorAll('.c-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeAlignment = btn.dataset.alignment;
+                document.querySelectorAll('.c-filter-btn').forEach(b => {
+                    if (b.dataset.alignment === activeAlignment) {
+                        b.className = 'c-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-celestial text-obsidian transition';
                     } else {
-                        scrollTopBtn.style.display = "none";
+                        b.className = 'c-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-basaltLight text-slate-300 border border-celestial/25 hover:border-celestial/60 transition';
                     }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
                 });
-            </script>
+                renderCreatures();
+            });
+        });
+
+        // Global Search Input Listener
+        document.getElementById('global-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderDeities();
+            renderCreatures();
+        });
+
+        // Cosmology Realm Tab Switcher
+        function selectRealm(realmKey) {
+            const realm = realmsData[realmKey];
+            if (!realm) return;
+
+            // Reset tab styles
+            document.querySelectorAll('.realm-tab').forEach(tab => {
+                tab.classList.remove('border-gold', 'bg-gold/15', 'border-celestial', 'bg-celestial/15', 'border-crimson', 'bg-crimson/15');
+                tab.classList.add('border-white/10', 'bg-basaltLight/60');
+            });
+
+            const activeTab = document.getElementById(`tab-${realmKey}`);
+            activeTab.classList.remove('border-white/10', 'bg-basaltLight/60');
+            if (realmKey === 'skyworld') activeTab.classList.add('border-gold', 'bg-gold/15');
+            if (realmKey === 'middle') activeTab.classList.add('border-celestial', 'bg-celestial/15');
+            if (realmKey === 'underworld') activeTab.classList.add('border-crimson', 'bg-crimson/15');
+
+            const display = document.getElementById('realm-display');
+            display.innerHTML = `
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest ${realm.accentColor}">${realm.tag}</span>
+                    <h4 class="font-myth text-2xl font-bold text-white mt-1">${realm.title}</h4>
+                    <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">${realm.description}</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-lg bg-basalt/90 border border-white/5">
+                        <span class="text-slate-400 block uppercase tracking-wider text-[10px]">Sovereigns & Spirits</span>
+                        <span class="text-slate-200 font-semibold mt-0.5 block">${realm.guardians}</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-basalt/90 border border-white/5">
+                        <span class="text-slate-400 block uppercase tracking-wider text-[10px]">Cosmic Role</span>
+                        <span class="text-slate-200 font-semibold mt-0.5 block">${realm.significance}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Modal Open & Close Functions
+        function openLoreModal(type, id) {
+            const item = type === 'deity' 
+                ? deitiesData.find(d => d.id === id) 
+                : creaturesData.find(c => c.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-icon').innerHTML = item.iconSvg;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-subtitle').textContent = item.title;
+            document.getElementById('modal-lore').textContent = item.lore;
+            document.getElementById('modal-symbols').textContent = item.symbols;
+            document.getElementById('modal-myth').textContent = item.myth;
+
+            if (type === 'deity') {
+                document.getElementById('modal-badge').textContent = `${item.region} Pantheon`;
+                document.getElementById('modal-subbadge').textContent = item.domain;
+            } else {
+                document.getElementById('modal-badge').textContent = item.alignment;
+                document.getElementById('modal-subbadge').textContent = item.habitat;
+            }
+
+            const modal = document.getElementById('lore-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoreModal() {
+            const modal = document.getElementById('lore-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click or Escape key
+        document.getElementById('lore-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'lore-modal') closeLoreModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLoreModal();
+        });
+
+        // ==========================================
+        // 5. SUBTLE CELESTIAL STARFIELD & EMBER CANVAS
+        // ==========================================
+        function initParticleCanvas() {
+            const canvas = document.getElementById('myth-particles');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                const count = Math.min(55, Math.floor(width / 25));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.8 + 0.4,
+                    vy: -(Math.random() * 0.25 + 0.08),
+                    vx: (Math.random() - 0.5) * 0.15,
+                    color: Math.random() > 0.35 ? 'rgba(212, 175, 55, ' : 'rgba(45, 212, 191, ',
+                    alpha: Math.random() * 0.5 + 0.15
+                }));
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) p.y = height + 10;
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+
+            resize();
+            createParticles();
+            animate();
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            renderDeities();
+            renderCreatures();
+            selectRealm('skyworld');
+            initParticleCanvas();
+        };
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
