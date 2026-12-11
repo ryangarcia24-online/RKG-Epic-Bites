@@ -1,297 +1,942 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Bites | Sacred Lore &amp; Pantheon of Thailand</title>
+	
+			   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, and Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigoTemple: '#0B0E1A',
+                        indigoDeep: '#060811',
+                        crimsonSacred: '#5C1118',
+                        crimsonBright: '#8B1E28',
+                        goldLeaf: '#D4AF37',
+                        goldLight: '#F3D878',
+                        goldDark: '#997A1D',
+                        jadeEmerald: '#144E43',
+                        jadeGlow: '#217A69',
+                        parchment: '#F4EFE6'
+                    },
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Atmospheric Styling & Ornate Thai Kanok Motifs */
+        body {
+            background-color: #060811;
+            color: #F4EFE6;
+            overflow-x: hidden;
+        }
+        
+        /* Subtle Gold Filigree Pattern Overlay */
+        .thai-lattice-bg {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.05) 1px, #060811 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
 
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3D878 0%, #D4AF37 50%, #997A1D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15), inset 0 0 15px rgba(212, 175, 55, 0.08);
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
+        .card-hover-effect {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 35px -5px rgba(212, 175, 55, 0.25);
+            border-color: rgba(243, 216, 120, 0.65);
+        }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060811;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5C1118;
+            border-radius: 9999px;
+            border: 1px solid #D4AF37;
+        }
 
-
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+    </style>
 </head>
+<body class="thai-lattice-bg font-sans antialiased selection:bg-crimsonSacred selection:text-goldLight">
 
+    <!-- ===================================================================== -->
+    <!-- 1. NAVIGATION BAR (Sticky Temple Header with Kanok Emblem)            -->
+    <!-- ===================================================================== -->
+    <nav class="sticky top-0 z-40 bg-indigoDeep/90 backdrop-blur-md border-b border-goldLeaf/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Emblem -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center space-x-3 group">
+                    <!-- Custom Thai Chedi & Kanok Flame SVG Logo -->
+                    <div class="w-10 h-10 rounded-full bg-crimsonSacred border border-goldLeaf flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-goldLight" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M16 2C16 2 18.5 8 18.5 11.5C18.5 13.5 16 15 16 15C16 15 13.5 13.5 13.5 11.5C13.5 8 16 2 16 2Z" fill="currentColor" fill-opacity="0.3"/>
+                            <path d="M11 18H21L23 23H9L11 18Z"/>
+                            <path d="M7 23H25L27 28H5L7 23Z"/>
+                            <path d="M16 15V18"/>
+                            <circle cx="16" cy="11" r="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-wider gold-gradient-text block leading-none">RKG Epic Bites</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-goldLeaf/75 block mt-1">Chronicles of Himmapan</span>
+                    </div>
+                </a>
 
-<body>
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#featured-deities" class="text-parchment/85 hover:text-goldLight transition-colors py-2">Sacred Deities</a>
+                    <a href="#pantheon-explorer" class="text-parchment/85 hover:text-goldLight transition-colors py-2">Pantheon Codex</a>
+                    <a href="#sacred-realms" class="text-parchment/85 hover:text-goldLight transition-colors py-2">Cosmology &amp; Realms</a>
+                    <a href="#ramakien-chronicle" class="text-parchment/85 hover:text-goldLight transition-colors py-2">The Ramakien</a>
+                </div>
 
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                <!-- Action Button & Mobile Menu Trigger -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openRandomCodex()" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-crimsonSacred to-crimsonBright border border-goldLeaf/60 text-goldLight text-xs font-semibold uppercase tracking-widest hover:border-goldLight transition-all shadow-md">
+                        <span>Consult Oracle</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-indigoTemple border border-goldLeaf/30 text-goldLight hover:bg-crimsonSacred/40">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-</nav>
 
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-indigoTemple border-b border-goldLeaf/30 px-4 pt-3 pb-5 space-y-2">
+            <a href="#featured-deities" class="block px-4 py-3 rounded-xl text-parchment hover:bg-crimsonSacred/40 hover:text-goldLight transition">Sacred Deities</a>
+            <a href="#pantheon-explorer" class="block px-4 py-3 rounded-xl text-parchment hover:bg-crimsonSacred/40 hover:text-goldLight transition">Pantheon Codex</a>
+            <a href="#sacred-realms" class="block px-4 py-3 rounded-xl text-parchment hover:bg-crimsonSacred/40 hover:text-goldLight transition">Cosmology &amp; Realms</a>
+            <a href="#ramakien-chronicle" class="block px-4 py-3 rounded-xl text-parchment hover:bg-crimsonSacred/40 hover:text-goldLight transition">The Ramakien</a>
+            <button onclick="openRandomCodex()" class="w-full mt-2 py-3 rounded-xl bg-crimsonSacred border border-goldLeaf text-goldLight text-xs font-bold uppercase tracking-widest">
+                Consult Mythic Oracle
+            </button>
+        </div>
+    </nav>
 
-    <!-- Thai Mythology-->
+    <!-- ===================================================================== -->
+    <!-- 2. HERO BANNER (Atmospheric Thai Temple & Celestial Cosmology)        -->
+    <!-- ===================================================================== -->
+    <header id="hero" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-goldLeaf/25">
+        <!-- Radial Temple Glows -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[420px] bg-crimsonSacred/35 blur-[130px] rounded-full"></div>
+            <div class="absolute bottom-0 right-10 w-[400px] h-[320px] bg-jadeEmerald/25 blur-[110px] rounded-full"></div>
+        </div>
 
-    <section id="Guide" class="text-white py-5 mt-5">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Narrative -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-indigoTemple/90 border border-goldLeaf/40 text-goldLight text-xs uppercase tracking-[0.22em]">
+                        <span>✦</span>
+                        <span>Ancient Lore of Suvarnabhumi</span>
+                        <span>✦</span>
+                    </div>
 
-        <div class="container">
-            <div class="text-center">
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-wide">
+                        <span class="text-parchment block">Mystic Realms of</span>
+                        <span class="gold-gradient-text block mt-1">Thai Mythology</span>
+                    </h1>
 
+                    <p class="font-serif text-xl sm:text-2xl text-parchment/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Journey beyond the mortal veil into the enchanted canopy of the <span class="text-goldLight italic">Himmapan Forest</span>, where sovereign <span class="text-goldLight">Garudas</span> soar above Mount Meru, immortal <span class="text-goldLight">Nagas</span> guard subterranean rivers, and the epic verses of the <span class="text-goldLight">Ramakien</span> echo through gilded temple spires.
+                    </p>
 
-                <h1 class="display-4 fw-bold">Thai Mythology</h1>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pantheon-explorer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-goldDark via-goldLeaf to-goldLight text-indigoDeep font-bold text-sm uppercase tracking-widest shadow-xl hover:brightness-110 transition text-center">
+                            Explore the Pantheon
+                        </a>
+                        <a href="#sacred-realms" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigoTemple/80 border border-goldLeaf/50 text-goldLight font-semibold text-sm uppercase tracking-widest hover:bg-crimsonSacred/40 transition text-center">
+                            Traverse Sacred Realms
+                        </a>
+                    </div>
 
-
-                <p class="lead mt-3">Thai mythology is a rich tapestry woven from indigenous animist beliefs, and influences from Hinduism and Buddhism.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/bLgmTU8n3bU" style="color: cyan; text-decoration: none;">
-                            <img src="images\nang_ta-khian.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Nang Ta-khian</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ITt7VZ39skA" style="color: cyan; text-decoration: none;">
-                            <img src="images\nang_tani.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Nang Tani</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WrwXn3s2SoA" style="color: cyan; text-decoration: none;">
-                            <img src="images\phi_pop.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Phi Pop</p>
-                    </div></a>
-
+                    <!-- Mythological Quick Stats / Pillars -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-goldLeaf/20 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">33</p>
+                            <p class="text-xs uppercase tracking-wider text-parchment/65 mt-0.5">Devas of Tavatimsa</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">3</p>
+                            <p class="text-xs uppercase tracking-wider text-parchment/65 mt-0.5">Cosmic Traiphum Worlds</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-goldLight">108</p>
+                            <p class="text-xs uppercase tracking-wider text-parchment/65 mt-0.5">Himmapan Beings</p>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Right Hero Artwork: Ornate Custom Thai Mandala & Garuda Crest SVG -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-b from-indigoTemple via-crimsonSacred/40 to-indigoDeep border border-goldLeaf/40 p-6 flex items-center justify-center gold-border-glow animate-float">
+                        <!-- Corner Kanok Flourishes -->
+                        <svg class="absolute top-3 left-3 w-10 h-10 text-goldLeaf/60" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 38V12C2 6.477 6.477 2 12 2H38"/>
+                            <path d="M8 30V14C8 10.686 10.686 8 14 8H30"/>
+                        </svg>
+                        <svg class="absolute top-3 right-3 w-10 h-10 text-goldLeaf/60 rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 38V12C2 6.477 6.477 2 12 2H38"/>
+                            <path d="M8 30V14C8 10.686 10.686 8 14 8H30"/>
+                        </svg>
+                        <svg class="absolute bottom-3 left-3 w-10 h-10 text-goldLeaf/60 -rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 38V12C2 6.477 6.477 2 12 2H38"/>
+                            <path d="M8 30V14C8 10.686 10.686 8 14 8H30"/>
+                        </svg>
+                        <svg class="absolute bottom-3 right-3 w-10 h-10 text-goldLeaf/60 rotate-180" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 38V12C2 6.477 6.477 2 12 2H38"/>
+                            <path d="M8 30V14C8 10.686 10.686 8 14 8H30"/>
+                        </svg>
 
+                        <!-- Central Sacred Emblem: Phra Krut (Garuda) & Celestial Sun Halo -->
+                        <svg class="w-full h-full max-w-[300px]" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer Celestial Halo Rings -->
+                            <circle cx="150" cy="150" r="128" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                            <circle cx="150" cy="150" r="112" stroke="#D4AF37" stroke-width="1.5" opacity="0.8"/>
+                            <circle cx="150" cy="150" r="95" fill="url(#crimsonAura)" opacity="0.7"/>
+                            
+                            <!-- Stylized Thai Kanok Flame Crown -->
+                            <path d="M150 32L159 62L150 56L141 62L150 32Z" fill="#F3D878"/>
+                            <path d="M132 48L144 68L135 67L132 48Z" fill="#D4AF37"/>
+                            <path d="M168 48L156 68L165 67L168 48Z" fill="#D4AF37"/>
 
-                <div class="row">
+                            <!-- Majestic Wings of Garuda -->
+                            <path d="M150 135C115 110 70 95 36 105C52 122 72 130 92 135C68 138 50 148 42 162C66 160 88 156 108 154C88 166 74 180 68 195C94 186 118 175 136 165" stroke="#F3D878" stroke-width="2.2" fill="url(#goldWing)" fill-opacity="0.35" stroke-linejoin="round"/>
+                            <path d="M150 135C185 110 230 95 264 105C248 122 228 130 208 135C232 138 250 148 258 162C234 160 212 156 192 154C212 166 226 180 232 195C206 186 182 175 164 165" stroke="#F3D878" stroke-width="2.2" fill="url(#goldWing)" fill-opacity="0.35" stroke-linejoin="round"/>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/NchOBt8rVYc" style="color: cyan; text-decoration: none;">
-                            <img src="images\krahang.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Krahang</p>
-                    </div></a>
+                            <!-- Garuda Torso & Chada Crown Silhouette -->
+                            <path d="M150 72L161 95H139L150 72Z" fill="#F3D878"/>
+                            <circle cx="150" cy="108" r="14" fill="#144E43" stroke="#F3D878" stroke-width="2"/>
+                            <!-- Beak & Fierce Eyes -->
+                            <path d="M145 108L150 116L155 108H145Z" fill="#F3D878"/>
+                            <circle cx="145" cy="104" r="1.8" fill="#F3D878"/>
+                            <circle cx="155" cy="104" r="1.8" fill="#F3D878"/>
 
+                            <!-- Chest Armor & Sacred Lotus Pedestal -->
+                            <path d="M132 126H168L162 175H138L132 126Z" fill="#8B1E28" stroke="#D4AF37" stroke-width="2"/>
+                            <path d="M150 132L158 148L150 164L142 148L150 132Z" fill="#F3D878"/>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/vr2IsgJgQhs" style="color: cyan; text-decoration: none;">
-                            <img src="images\krasue.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Krasue</p>
-                    </div></a>
+                            <!-- Twin Naga Serpents Held Beneath -->
+                            <path d="M95 215C115 200 135 225 150 210C165 225 185 200 205 215" stroke="#217A69" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M110 232C130 222 170 222 190 232" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/qv2uPU1jjyc" style="color: cyan; text-decoration: none;">
-                            <img src="images\mae_nak.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Mae Nak Phra Khanong</p>
-                    </div></a>
+                            <!-- Caption Ribbon Inside Seal -->
+                            <text x="150" y="262" text-anchor="middle" fill="#F3D878" font-family="Cinzel Decorative, serif" font-size="11" letter-spacing="3">PHRA KRUT • SOVEREIGN</text>
 
+                            <defs>
+                                <radialGradient id="crimsonAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 150) scale(95)">
+                                    <stop stop-color="#8B1E28"/>
+                                    <stop offset="1" stop-color="#0B0E1A" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="goldWing" x1="36" y1="105" x2="264" y2="195" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#F3D878"/>
+                                    <stop offset="0.5" stop-color="#D4AF37"/>
+                                    <stop offset="1" stop-color="#997A1D"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </header>
 
-                <div class="row">
+    <!-- ===================================================================== -->
+    <!-- 3. FEATURED MYTHOLOGY DEITIES & GUARDIANS GRID (4 Core Archetypes)    -->
+    <!-- ===================================================================== -->
+    <section id="featured-deities" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.28em] text-goldLeaf">Guardians of Temple &amp; Sky</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Sovereign Figures of Siam Lore</h2>
+            <p class="font-serif text-lg sm:text-xl text-parchment/80">
+                From the towering Yaksha sentinels guarding the gates of Wat Phra Kaew to the earth goddess who drowned Mara’s legions, these divine figures embody cosmic balance.
+            </p>
+        </div>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/POJZ1MLvzfo" style="color: cyan; text-decoration: none;">
-                            <img src="images\khochasi.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Khochasi</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ojjyhE1buwU" style="color: cyan; text-decoration: none;">
-                            <img src="images\erawan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Erawan</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/-OBUCUNgQxg" style="color: cyan; text-decoration: none;">
-                            <img src="images\singha.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Singha</p>
-                    </div></a>
-
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Phra Mae Thorani -->
+            <article onclick="openCodexById('thorani')" class="cursor-pointer group rounded-2xl bg-indigoTemple/90 border border-goldLeaf/30 p-6 card-hover-effect flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-jadeEmerald/40 border border-jadeGlow flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 2C9 6 6 9.5 6 13.5C6 16.8 8.7 19.5 12 19.5C15.3 19.5 18 16.8 18 13.5C18 9.5 15 6 12 2Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M4 21C7 19.5 10 21 12 21C14 21 17 19.5 20 21"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-jadeGlow font-semibold">Earth &amp; Primordial Waters</span>
+                    <h3 class="font-display text-xl font-bold text-goldLight mt-1 mb-2">Phra Mae Thorani</h3>
+                    <p class="text-sm text-parchment/75 leading-relaxed">
+                        The Earth Goddess who wrung oceans of accumulated merit from her sacred tresses to sweep away the demon army of Mara.
+                    </p>
                 </div>
+                <div class="mt-6 pt-4 border-t border-goldLeaf/15 flex items-center justify-between text-xs font-semibold text-goldLeaf group-hover:text-goldLight">
+                    <span>Read Sacred Scroll</span>
+                    <span>→</span>
+                </div>
+            </article>
 
-                 <div class="row">
+            <!-- Card 2: Garuda (Phra Krut) -->
+            <article onclick="openCodexById('garuda')" class="cursor-pointer group rounded-2xl bg-indigoTemple/90 border border-goldLeaf/30 p-6 card-hover-effect flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-crimsonSacred/60 border border-goldLeaf/50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 4L15 9L21 7L17 14L20 19L12 16L4 19L7 14L3 7L9 9L12 4Z" fill="currentColor" fill-opacity="0.25"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-goldLeaf font-semibold">Celestial Solar Sovereign</span>
+                    <h3 class="font-display text-xl font-bold text-goldLight mt-1 mb-2">Phra Krut (Garuda)</h3>
+                    <p class="text-sm text-parchment/75 leading-relaxed">
+                        Lord of the heavens and divine mount of Phra Narai (Vishnu), blazing with solar radiance and eternal vigilance over dharma.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-goldLeaf/15 flex items-center justify-between text-xs font-semibold text-goldLeaf group-hover:text-goldLight">
+                    <span>Read Sacred Scroll</span>
+                    <span>→</span>
+                </div>
+            </article>
 
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/xtXGauQS1BY" style="color: cyan; text-decoration: none;">
-                            <img src="images\kinaree.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Kinaree (Kinnaree)</p>
-                    </div></a>
+            <!-- Card 3: Phaya Naga -->
+            <article onclick="openCodexById('naga')" class="cursor-pointer group rounded-2xl bg-indigoTemple/90 border border-goldLeaf/30 p-6 card-hover-effect flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-jadeEmerald/40 border border-jadeGlow flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M5 17C5 12 9 12 9 8C9 5 12 3 15 5C18 7 15 11 15 14C15 17 19 17 19 20"/>
+                            <circle cx="14" cy="6" r="1" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-jadeGlow font-semibold">Subterranean River Deities</span>
+                    <h3 class="font-display text-xl font-bold text-goldLight mt-1 mb-2">Phaya Naga</h3>
+                    <p class="text-sm text-parchment/75 leading-relaxed">
+                        Multi-headed serpent lords of the Mekong and aquatic underworlds, bringers of monsoon rains and guardians of temple stairways.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-goldLeaf/15 flex items-center justify-between text-xs font-semibold text-goldLeaf group-hover:text-goldLight">
+                    <span>Read Sacred Scroll</span>
+                    <span>→</span>
+                </div>
+            </article>
 
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/5YY8Iq2g-tI" style="color: cyan; text-decoration: none;">
-                            <img src="images\himapaan.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Himapaan (or Himavanta)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ZE8iLhccIW0" style="color: cyan; text-decoration: none;">
-                            <img src="images\phosop.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Phosop</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/3mS8dg3lFao" style="color: cyan; text-decoration: none;">
-                            <img src="images\nang_kwak.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Nang Kwak</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/SDyuKXDJtqc" style="color: cyan; text-decoration: none;">
-                            <img src="images\phra_mae_thorani.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Phra Mae Thorani</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/X3DKLgo9HpI" style="color: cyan; text-decoration: none;">
-                            <img src="images\hanuman.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hanuman</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/eAxKGh7BaHw" style="color: cyan; text-decoration: none;">
-                            <img src="images\naga.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Naga (Phaya Nak)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/kKjsBiJFEYo" style="color: cyan; text-decoration: none;">
-                            <img src="images\garuda2.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Garuda (Krut)</p>
-                    </div></a>
-
-
-                 </div>   
-
-
+            <!-- Card 4: Thotsakan (Yaksha King) -->
+            <article onclick="openCodexById('thotsakan')" class="cursor-pointer group rounded-2xl bg-indigoTemple/90 border border-goldLeaf/30 p-6 card-hover-effect flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-crimsonSacred/60 border border-goldLeaf/50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 2L14.5 6H9.5L12 2Z" fill="currentColor"/>
+                            <rect x="6" y="7" width="12" height="12" rx="3"/>
+                            <path d="M8 15L9.5 13L11 15M13 15L14.5 13L16 15"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] uppercase tracking-widest text-crimsonBright font-semibold">Sovereign of Longka</span>
+                    <h3 class="font-display text-xl font-bold text-goldLight mt-1 mb-2">Thotsakan &amp; Yakshas</h3>
+                    <p class="text-sm text-parchment/75 leading-relaxed">
+                        The ten-faced, twenty-armed demon king of the Ramakien whose towering Yaksha kin stand watch over sacred royal sanctuaries.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-goldLeaf/15 flex items-center justify-between text-xs font-semibold text-goldLeaf group-hover:text-goldLight">
+                    <span>Read Sacred Scroll</span>
+                    <span>→</span>
+                </div>
+            </article>
+        </div>
     </section>
 
-   
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE PANTHEON & HIMMAPAN CODEX EXPLORER (Filter + Search)   -->
+    <!-- ===================================================================== -->
+    <section id="pantheon-explorer" class="py-20 bg-indigoTemple/50 border-y border-goldLeaf/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold uppercase tracking-[0.28em] text-goldLeaf">Interactive Compendium</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">The Himmapan &amp; Deva Codex</h2>
+                    <p class="font-serif text-lg text-parchment/80 max-w-2xl">
+                        Filter the mythical beings of ancient Siam by celestial lineage, forest realm, or epic chronicle. Select any entry to inspect its full codex entry.
+                    </p>
+                </div>
 
-<button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <input type="text" id="lore-search" placeholder="Search deity, creature, or domain..."
+                           class="w-full pl-11 pr-4 py-3 rounded-2xl bg-indigoDeep border border-goldLeaf/40 text-sm text-parchment placeholder-parchment/45 focus:outline-none focus:border-goldLight transition">
+                    <svg class="w-5 h-5 text-goldLeaf/70 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
 
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2.5 mb-10" id="filter-tabs">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-goldLeaf text-indigoDeep border border-goldLight transition">
+                    All Mythic Lore
+                </button>
+                <button data-filter="himmapan" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigoDeep/90 text-parchment/80 border border-goldLeaf/30 hover:border-goldLeaf transition">
+                    Himmapan Creatures
+                </button>
+                <button data-filter="deities" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigoDeep/90 text-parchment/80 border border-goldLeaf/30 hover:border-goldLeaf transition">
+                    Celestial Deities
+                </button>
+                <button data-filter="ramakien" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigoDeep/90 text-parchment/80 border border-goldLeaf/30 hover:border-goldLeaf transition">
+                    Ramakien Epics
+                </button>
+                <button data-filter="guardians" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigoDeep/90 text-parchment/80 border border-goldLeaf/30 hover:border-goldLeaf transition">
+                    Sacred Guardians
+                </button>
+            </div>
 
-    <!-- Footer -->
+            <!-- Dynamic Codex Cards Grid -->
+            <div id="codex-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically via JS -->
+            </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-14 rounded-3xl bg-indigoDeep/70 border border-goldLeaf/25">
+                <p class="font-display text-xl text-goldLight">No Scrolls Match Your Inquiry</p>
+                <p class="text-sm text-parchment/70 mt-2">Adjust your filter or search term to uncover other legends of Siam.</p>
+                <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-crimsonSacred border border-goldLeaf text-xs font-bold uppercase tracking-widest text-goldLight">
+                    Reset Codex Filters
+                </button>
+            </div>
+        </div>
+    </section>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+    <!-- ===================================================================== -->
+    <!-- 5. SACRED REGIONS & COSMOLOGY (Traiphum Phra Ruang Realms)            -->
+    <!-- ===================================================================== -->
+    <section id="sacred-realms" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <span class="text-xs font-semibold uppercase tracking-[0.28em] text-goldLeaf">Cosmography of the Traiphum</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">Sacred Realms of Thai Cosmology</h2>
+            <p class="font-serif text-lg sm:text-xl text-parchment/80">
+                Rooted in the ancient cosmological treatise <span class="italic text-goldLight">Traiphum Phra Ruang</span>, the universe revolves around the golden axis of Mount Meru.
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Realm 1: Tavatimsa Heaven -->
+            <div class="rounded-3xl bg-gradient-to-b from-indigoTemple to-indigoDeep border border-goldLeaf/35 p-8 relative overflow-hidden card-hover-effect">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-goldLeaf/10 rounded-bl-full pointer-events-none"></div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3.5 py-1 rounded-full bg-goldLeaf/15 border border-goldLeaf/40 text-goldLight text-xs font-semibold uppercase tracking-widest">Summit of Mount Meru</span>
+                    <span class="font-display text-2xl text-goldLeaf/50">I</span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-goldLight mb-3">Tavatimsa Heaven</h3>
+                <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                    Perched atop the cosmic pillar of Mount Meru, Tavatimsa is the celestial realm of the Thirty-Three Devas ruled by <strong class="text-goldLight">Phra In (Indra)</strong> from the Vejayanta Palace, flanked by the emerald Parijat tree and the 33-headed war elephant <strong class="text-goldLight">Erawan</strong>.
+                </p>
+                <div class="pt-4 border-t border-goldLeaf/20 flex items-center justify-between text-xs text-parchment/65">
+                    <span>Sovereign: Phra In (Indra)</span>
+                    <span class="text-goldLight">Celestial Plane</span>
+                </div>
+            </div>
 
+            <!-- Realm 2: The Himmapan Forest -->
+            <div class="rounded-3xl bg-gradient-to-b from-jadeEmerald/35 via-indigoTemple to-indigoDeep border border-jadeGlow/60 p-8 relative overflow-hidden card-hover-effect">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-jadeGlow/15 rounded-bl-full pointer-events-none"></div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3.5 py-1 rounded-full bg-jadeEmerald/50 border border-jadeGlow text-goldLight text-xs font-semibold uppercase tracking-widest">Foothills of Kailash</span>
+                    <span class="font-display text-2xl text-goldLeaf/50">II</span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-goldLight mb-3">The Himmapan Forest</h3>
+                <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                    An enchanted borderland separating mortal earth from heaven. Encompassing the crystal waters of <strong class="text-goldLight">Lake Anodard</strong>, it is home to hybrid Chimera creatures—graceful <strong class="text-goldLight">Kinnari</strong>, lion-elephants (<strong class="text-goldLight">Gajasiha</strong>), and luminous Nariphon trees.
+                </p>
+                <div class="pt-4 border-t border-goldLeaf/20 flex items-center justify-between text-xs text-parchment/65">
+                    <span>Heart: Lake Anodard</span>
+                    <span class="text-jadeGlow font-semibold">Mythic Sanctuary</span>
+                </div>
+            </div>
 
+            <!-- Realm 3: Badan (Naga Underworld) -->
+            <div class="rounded-3xl bg-gradient-to-b from-crimsonSacred/45 via-indigoTemple to-indigoDeep border border-goldLeaf/35 p-8 relative overflow-hidden card-hover-effect">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-crimsonBright/20 rounded-bl-full pointer-events-none"></div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-3.5 py-1 rounded-full bg-crimsonSacred/70 border border-goldLeaf/40 text-goldLight text-xs font-semibold uppercase tracking-widest">Abyssal Waters</span>
+                    <span class="font-display text-2xl text-goldLeaf/50">III</span>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-goldLight mb-3">Mueang Badan</h3>
+                <p class="text-sm text-parchment/80 leading-relaxed mb-6">
+                    Beneath the great rivers and cosmic oceans lies Badan, the jeweled subterranean kingdom of the <strong class="text-goldLight">Phaya Naga</strong>. Illuminated by self-luminous Naga gems, these shape-shifting serpent monarchs safeguard sacred relics and bestow fertility upon the land.
+                </p>
+                <div class="pt-4 border-t border-goldLeaf/20 flex items-center justify-between text-xs text-parchment/65">
+                    <span>Sovereign: Phaya Si Suttho</span>
+                    <span class="text-goldLight">Subterranean Realm</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ===================================================================== -->
+    <!-- 6. THE RAMAKIEN EPIC BANNER SECTION (Interactive Epic Highlights)     -->
+    <!-- ===================================================================== -->
+    <section id="ramakien-chronicle" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-crimsonSacred via-indigoTemple to-indigoDeep border border-goldLeaf/45 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-goldLeaf/20 border border-goldLeaf/50 text-goldLight text-xs uppercase tracking-[0.22em]">
+                        National Epic of Thailand
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-parchment">
+                        The <span class="text-goldLight">Ramakien</span>: Dance of Dharma &amp; Shadow
+                    </h2>
+                    <p class="font-serif text-lg sm:text-xl text-parchment/85 leading-relaxed">
+                        Immortalized on the cloister murals of Wat Phra Kaew and performed through classical <span class="text-goldLight italic">Khon</span> masked drama, the Ramakien chronicles the cosmic struggle between <strong class="text-goldLight">Phra Ram</strong> (incarnation of Vishnu), his loyal white monkey general <strong class="text-goldLight">Hanuman</strong>, and the ten-crowned demon emperor <strong class="text-goldLight">Thotsakan</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="openCodexById('hanuman')" class="px-5 py-2.5 rounded-xl bg-goldLeaf text-indigoDeep font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition">
+                            Inspect Hanuman Lore
+                        </button>
+                        <button onclick="openCodexById('thotsakan')" class="px-5 py-2.5 rounded-xl bg-indigoDeep/90 border border-goldLeaf/50 text-goldLight font-semibold text-xs uppercase tracking-wider hover:bg-crimsonSacred transition">
+                            Inspect Thotsakan Lore
+                        </button>
+                    </div>
+                </div>
 
+                <div class="lg:col-span-4 flex justify-center">
+                    <div class="p-6 rounded-2xl bg-indigoDeep/80 border border-goldLeaf/30 text-center space-y-2 w-full">
+                        <p class="font-display text-sm uppercase tracking-widest text-goldLeaf">Sacred Khon Masks</p>
+                        <p class="font-serif italic text-2xl text-parchment">“Where righteousness wavers, the celestial bow is drawn.”</p>
+                        <p class="text-xs text-parchment/60 pt-2">Mural Gallery I • Grand Palace Chronicles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER (Temple Colophon & Sacred Navigation)                       -->
+    <!-- ===================================================================== -->
+    <footer class="bg-indigoDeep border-t border-goldLeaf/30 pt-14 pb-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-goldLeaf/20">
+                <div class="space-y-3">
+                    <span class="font-display text-xl font-bold gold-gradient-text tracking-wider">RKG Epic Bites</span>
+                    <p class="text-sm text-parchment/70 leading-relaxed">
+                        A dedicated digital archive celebrating the classical mythology, Himmapan bestiary, and temple cosmology of Thailand.
+                    </p>
+                </div>
 
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-goldLight mb-4">Sacred Chapters</h4>
+                    <ul class="space-y-2 text-sm text-parchment/75">
+                        <li><a href="#featured-deities" class="hover:text-goldLight transition">Sovereign Deities &amp; Guardians</a></li>
+                        <li><a href="#pantheon-explorer" class="hover:text-goldLight transition">Himmapan &amp; Deva Codex</a></li>
+                        <li><a href="#sacred-realms" class="hover:text-goldLight transition">Traiphum Sacred Realms</a></li>
+                        <li><a href="#ramakien-chronicle" class="hover:text-goldLight transition">The Ramakien Chronicle</a></li>
+                    </ul>
+                </div>
 
+                <div>
+                    <h4 class="font-display text-sm font-bold uppercase tracking-widest text-goldLight mb-4">Mythic Domains</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-indigoTemple border border-goldLeaf/25 text-xs text-parchment/75">Mount Meru</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigoTemple border border-goldLeaf/25 text-xs text-parchment/75">Himmapan Forest</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigoTemple border border-goldLeaf/25 text-xs text-parchment/75">Lake Anodard</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigoTemple border border-goldLeaf/25 text-xs text-parchment/75">Mueang Badan</span>
+                        <span class="px-3 py-1 rounded-lg bg-indigoTemple border border-goldLeaf/25 text-xs text-parchment/75">Tavatimsa</span>
+                    </div>
+                </div>
+            </div>
 
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-parchment/55 gap-4">
+                <p>© 2026 RKG Epic Bites • Sacred Lore &amp; Pantheon Archive of Thailand.</p>
+                <p class="font-serif italic text-sm text-goldLeaf/80">Crafted in Gold Leaf, Temple Crimson &amp; Jade</p>
+            </div>
+        </div>
+    </footer>
 
+    <!-- ===================================================================== -->
+    <!-- 8. INTERACTIVE MYTHOLOGICAL CODEX MODAL                               -->
+    <!-- ===================================================================== -->
+    <div id="codex-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-indigoTemple border-2 border-goldLeaf/60 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <!-- Top Ornate Header Bar -->
+            <div class="bg-gradient-to-r from-crimsonSacred via-indigoTemple to-jadeEmerald/60 px-6 py-5 border-b border-goldLeaf/40 flex items-center justify-between">
+                <div>
+                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-[0.25em] text-goldLight block">Category</span>
+                    <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-parchment mt-0.5">Deity Name</h3>
+                </div>
+                <button onclick="closeCodexModal()" aria-label="Close Modal" class="w-10 h-10 rounded-full bg-indigoDeep/80 border border-goldLeaf/40 text-goldLight hover:bg-crimsonBright hover:text-white flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
 
+            <!-- Scrollable Codex Content -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- Metadata Badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="p-3 rounded-xl bg-indigoDeep/90 border border-goldLeaf/25">
+                        <span class="text-[10px] uppercase tracking-wider text-parchment/55 block">Sacred Realm</span>
+                        <span id="modal-realm" class="text-xs font-semibold text-goldLight mt-0.5 block">Realm</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-indigoDeep/90 border border-goldLeaf/25">
+                        <span class="text-[10px] uppercase tracking-wider text-parchment/55 block">Divine Attribute</span>
+                        <span id="modal-attribute" class="text-xs font-semibold text-goldLight mt-0.5 block">Attribute</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-indigoDeep/90 border border-goldLeaf/25 col-span-2 sm:col-span-1">
+                        <span class="text-[10px] uppercase tracking-wider text-parchment/55 block">Sacred Emblem</span>
+                        <span id="modal-symbol" class="text-xs font-semibold text-goldLight mt-0.5 block">Emblem</span>
+                    </div>
+                </div>
 
+                <!-- Mythological Narrative -->
+                <div class="space-y-3">
+                    <h4 class="font-display text-sm uppercase tracking-widest text-goldLeaf">Chronicle &amp; Mythology</h4>
+                    <p id="modal-lore" class="font-serif text-lg sm:text-xl text-parchment/90 leading-relaxed">
+                        Detailed mythology text.
+                    </p>
+                </div>
 
+                <!-- Cultural & Temple Presence -->
+                <div class="p-4 rounded-2xl bg-indigoDeep/80 border border-goldLeaf/30 space-y-1.5">
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-goldLight">Temple Iconography &amp; Legacy</h5>
+                    <p id="modal-legacy" class="text-sm text-parchment/80 leading-relaxed">
+                        Temple legacy description.
+                    </p>
+                </div>
+            </div>
 
+            <!-- Modal Footer Actions -->
+            <div class="px-6 py-4 bg-indigoDeep border-t border-goldLeaf/30 flex items-center justify-between">
+                <button onclick="openRandomCodex()" class="text-xs font-semibold uppercase tracking-widest text-goldLeaf hover:text-goldLight transition">
+                    ✦ Summon Another Legend
+                </button>
+                <button onclick="closeCodexModal()" class="px-6 py-2.5 rounded-xl bg-goldLeaf text-indigoDeep font-bold text-xs uppercase tracking-widest hover:bg-goldLight transition">
+                    Close Scroll
+                </button>
+            </div>
+        </div>
+    </div>
 
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: Mythological Data, Filtering, Search & Codex Modal Logic  -->
+    <!-- ===================================================================== -->
+    <script>
+        // Complete Thai Mythology Codex Dataset (Zero Food/Culinary References)
+        const MYTHOLOGY_CODEX = [
+            {
+                id: 'garuda',
+                name: 'Phra Krut (Garuda)',
+                thaiTitle: 'พญาครุฑ',
+                category: 'deities',
+                categoryLabel: 'Celestial Deity',
+                realm: 'Tavatimsa & Celestial Skies',
+                attribute: 'Solar Radiance & Unconquerable Valor',
+                symbol: 'Outspread Golden Wings',
+                summary: 'The divine eagle-humanoid sovereign of the skies and immortal steed of Phra Narai (Vishnu), sworn eternal adversary of the Naga.',
+                lore: 'Born with brilliance so intense that the gods mistook him for Agni, the fire deity, Phra Krut won immortality after retrieving the sacred Amrita elixir from Indra’s heaven. Impressed by his devotion and might, Phra Narai granted him immortality and chose him as his celestial mount.',
+                legacy: 'Revered across Thailand as the royal emblem of sovereign authority, adorning temple gables and royal decrees.'
+            },
+            {
+                id: 'naga',
+                name: 'Phaya Naga',
+                thaiTitle: 'พญานาค',
+                category: 'guardians',
+                categoryLabel: 'Sacred Guardian',
+                realm: 'Mueang Badan & Mekong Rivers',
+                attribute: 'Mastery of Rain, Rivers & Gems',
+                symbol: 'Seven-Hooded Serpent Crest',
+                summary: 'Colossal, multi-headed subterranean dragon-serpents governing sacred waterways, rainfall, and the thresholds of Buddhist sanctuaries.',
+                lore: 'In Thai Buddhist legend, the Naga King Mucalinda sheltered the meditating Buddha from a seven-day tempest by coiling beneath him and spreading his seven hoods like a canopy. In Isan folklore, Phaya Naga launches glowing fireballs from the Mekong river at the end of Buddhist Lent.',
+                legacy: 'Sculpted along temple balustrades (Naga staircases) symbolizing the rainbow bridge connecting mortal earth to heaven.'
+            },
+            {
+                id: 'kinnari',
+                name: 'Kinnari & Kinnara',
+                thaiTitle: 'กินรี / กินนร',
+                category: 'himmapan',
+                categoryLabel: 'Himmapan Creature',
+                realm: 'Himmapan Forest & Mount Kailash',
+                attribute: 'Celestial Grace, Song & Dance',
+                symbol: 'Swan Wings & Golden Chada Crown',
+                summary: 'Ethereal half-human, half-swan beings of the Himmapan Forest celebrated for unearthly beauty, music, and the famed Manohara legend.',
+                lore: 'Dwelling near the crystal shores of Lake Anodard, Kinnaris shed their feathered wings to bathe in lotus pools. The timeless tale of Princess Manohara—captured by a hunter and wed to Prince Sudhana—celebrates their devotion, poetic grace, and celestial flight.',
+                legacy: 'Gilded bronze Kinnari statues stand sentinel around the royal terrace of Wat Phra Kaew in Bangkok.'
+            },
+            {
+                id: 'thorani',
+                name: 'Phra Mae Thorani',
+                thaiTitle: 'พระแม่ธรณี',
+                category: 'deities',
+                categoryLabel: 'Celestial Deity',
+                realm: 'Primordial Earth',
+                attribute: 'Witness of Virtue & Flood of Merit',
+                symbol: 'Flowing Hair of Sacred Waters',
+                summary: 'The personification of Mother Earth who summoned a cataclysmic torrent from her hair to defeat Mara’s demonic host.',
+                lore: 'When the demon lord Mara challenged the Buddha’s right to enlightenment beneath the Bodhi tree, the Buddha touched the earth to call Phra Mae Thorani as his witness. Rising from the soil, she twisted her long black hair, unleashing oceans of accumulated merit that washed Mara’s armies away.',
+                legacy: 'Enshrined in sanctuaries across Siam as a protective deity of righteousness and stability.'
+            },
+            {
+                id: 'hanuman',
+                name: 'Hanuman',
+                thaiTitle: 'หนุมาน',
+                category: 'ramakien',
+                categoryLabel: 'Ramakien Epic',
+                realm: 'Khitkhin & Battlefields of Longka',
+                attribute: 'Wind-Born Agility & Diamond Fur',
+                symbol: 'Trident & Yawning Stars/Moons',
+                summary: 'The white-furred, diamond-fanged monkey general of Phra Ram whose devotion and shape-shifting valor turned the tide of the Ramakien.',
+                lore: 'Son of Phra Phai (the Wind God), Hanuman was born with diamond fur and crystal fangs, capable of expanding to the size of a mountain or shrinking to a grain of sand. Whenever the wind blows over him, he is resurrected even from mortal wounds.',
+                legacy: 'One of the most beloved heroes of Khon masked dance theater, renowned for his acrobatic grace and unwavering loyalty.'
+            },
+            {
+                id: 'thotsakan',
+                name: 'Thotsakan',
+                thaiTitle: 'ทศกัณฐ์',
+                category: 'ramakien',
+                categoryLabel: 'Ramakien Epic',
+                realm: 'Kingdom of Longka',
+                attribute: 'Ten Faces, Twenty Arms & Hidden Soul',
+                symbol: 'Tiered Emerald & Gold Demon Crown',
+                summary: 'The mighty ten-faced Yaksha emperor of Longka whose abduction of Nang Sida sparked the grand war of the Ramakien.',
+                lore: 'Formerly the celestial gatekeeper Nonthok, Thotsakan was reborn as an invincible demon king who removed his soul and entrusted it to his preceptor, the hermit Goputra, making him impervious to weapons until Hanuman recovered the hidden soul box.',
+                legacy: 'Represented by towering 5-meter Yaksha guardians at Wat Phra Kaew and Suvarnabhumi.'
+            },
+            {
+                id: 'erawan',
+                name: 'Erawan (Airavata)',
+                thaiTitle: 'ช้างเอราวัณ',
+                category: 'deities',
+                categoryLabel: 'Celestial Deity',
+                realm: 'Tavatimsa Heaven',
+                attribute: 'Thirty-Three Heads & Monsoon Clouds',
+                symbol: 'White Elephant with Seven Tusks',
+                summary: 'The colossal white celestial elephant and divine mount of Phra In (Indra), manifestation of thunderclouds and royal sovereignty.',
+                lore: 'When manifested in full heavenly splendor, Erawan towers like a mountain with thirty-three heads, each bearing seven tusks, seven lotus ponds, and celestial nymphs dancing upon every petal. He draws water from the underworld to pour life-giving rains across the earth.',
+                legacy: 'Honored throughout Bangkok and immortalized in the colossal three-headed bronze Erawan monument.'
+            },
+            {
+                id: 'gajasiha',
+                name: 'Gajasiha (Kochasi)',
+                thaiTitle: 'คชสีห์',
+                category: 'himmapan',
+                categoryLabel: 'Himmapan Creature',
+                realm: 'Deep Himmapan Wilderness',
+                attribute: 'Combined Might of Lion & Elephant',
+                symbol: 'Lion Body with Elephant Trunk & Tusks',
+                summary: 'A majestic chimeric beast of the Himmapan forest uniting the sovereign courage of a royal lion with the unstoppable strength of a tusked elephant.',
+                lore: 'Roaming the rocky crags beneath Mount Kailash, the Gajasiha commands awe from all woodland creatures. In Thai heraldry, it serves as the eternal emblem of martial defense and the Ministry of Defense.',
+                legacy: 'Carved in stone and gilded wood beside royal ordination halls to ward off malevolent spirits.'
+            },
+            {
+                id: 'macha-nu',
+                name: 'Matchanu',
+                thaiTitle: 'มัจฉานุ',
+                category: 'ramakien',
+                categoryLabel: 'Ramakien Epic',
+                realm: 'Subterranean Lotus Pond of Badan',
+                attribute: 'Amphibious Warrior of Sea & Sky',
+                symbol: 'White Monkey Torso with Golden Fish Tail',
+                summary: 'The valiant son of Hanuman and the mermaid princess Suphannamatcha, combining monkey agility with aquatic mastery.',
+                lore: 'Raised by the demon ruler Maiyarap as guardian of the subterranean lotus pond leading to Badan, Matchanu dueled his own father Hanuman to a standstill before recognizing their shared wind-god lineage through the celestial yawn of stars and moons.',
+                legacy: 'An iconic figure in Thai decorative art and classical shadow puppetry (Nang Yai).'
+            }
+        ];
 
+        const codexGrid = document.getElementById('codex-grid');
+        const emptyState = document.getElementById('empty-state');
+        const searchInput = document.getElementById('lore-search');
+        const filterButtons = document.querySelectorAll('.filter-btn');
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+        let currentFilter = 'all';
+        let currentSearch = '';
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+        // Render Codex Cards
+        function renderCodex() {
+            const filtered = MYTHOLOGY_CODEX.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const query = currentSearch.toLowerCase().trim();
+                const matchesSearch = !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.thaiTitle.includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.realm.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
+            codexGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                codexGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            codexGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(entry => {
+                const card = document.createElement('article');
+                card.className = 'rounded-2xl bg-indigoDeep/90 border border-goldLeaf/30 p-6 flex flex-col justify-between card-hover-effect cursor-pointer group';
+                card.onclick = () => openCodexById(entry.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-crimsonSacred/55 border border-goldLeaf/35 text-[11px] font-semibold uppercase tracking-wider text-goldLight">
+                                ${entry.categoryLabel}
+                            </span>
+                            <span class="font-serif text-base text-goldLeaf/80">${entry.thaiTitle}</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-parchment group-hover:text-goldLight transition-colors mb-2">
+                            ${entry.name}
+                        </h3>
+                        <p class="text-xs uppercase tracking-wider text-jadeGlow font-semibold mb-3">
+                            Realm: ${entry.realm}
+                        </p>
+                        <p class="text-sm text-parchment/75 leading-relaxed">
+                            ${entry.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-goldLeaf/15 flex items-center justify-between text-xs font-semibold text-goldLeaf group-hover:text-goldLight">
+                        <span>Open Mythic Codex</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                `;
+                codexGrid.appendChild(card);
+            });
+        }
+
+        // Filter Button Click Handling
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-goldLeaf', 'text-indigoDeep', 'font-bold', 'border-goldLight');
+                    b.classList.add('bg-indigoDeep/90', 'text-parchment/80', 'font-semibold', 'border-goldLeaf/30');
                 });
-            </script>
+                btn.classList.remove('bg-indigoDeep/90', 'text-parchment/80', 'font-semibold', 'border-goldLeaf/30');
+                btn.classList.add('bg-goldLeaf', 'text-indigoDeep', 'font-bold', 'border-goldLight');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderCodex();
+            });
+        });
+
+        // Search Input Handling
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderCodex();
+        });
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentSearch = '';
+            searchInput.value = '';
+            filterButtons.forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('bg-goldLeaf', 'text-indigoDeep', 'font-bold', 'border-goldLight');
+                    b.classList.remove('bg-indigoDeep/90', 'text-parchment/80', 'font-semibold', 'border-goldLeaf/30');
+                } else {
+                    b.classList.remove('bg-goldLeaf', 'text-indigoDeep', 'font-bold', 'border-goldLight');
+                    b.classList.add('bg-indigoDeep/90', 'text-parchment/80', 'font-semibold', 'border-goldLeaf/30');
+                }
+            });
+            renderCodex();
+        }
+
+        // Modal Functions
+        const codexModal = document.getElementById('codex-modal');
+
+        function openCodexById(id) {
+            const entry = MYTHOLOGY_CODEX.find(item => item.id === id);
+            if (!entry) return;
+
+            document.getElementById('modal-category').textContent = `${entry.categoryLabel} • ${entry.thaiTitle}`;
+            document.getElementById('modal-title').textContent = entry.name;
+            document.getElementById('modal-realm').textContent = entry.realm;
+            document.getElementById('modal-attribute').textContent = entry.attribute;
+            document.getElementById('modal-symbol').textContent = entry.symbol;
+            document.getElementById('modal-lore').textContent = entry.lore;
+            document.getElementById('modal-legacy').textContent = entry.legacy;
+
+            codexModal.classList.remove('hidden');
+            codexModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCodexModal() {
+            codexModal.classList.add('hidden');
+            codexModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openRandomCodex() {
+            const randomIndex = Math.floor(Math.random() * MYTHOLOGY_CODEX.length);
+            openCodexById(MYTHOLOGY_CODEX[randomIndex].id);
+        }
+
+        // Close modal on backdrop click or Escape key
+        codexModal.addEventListener('click', (e) => {
+            if (e.target === codexModal) closeCodexModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !codexModal.classList.contains('hidden')) {
+                closeCodexModal();
+            }
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Initialize Codex Grid on Page Load
+        window.addEventListener('DOMContentLoaded', renderCodex);
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
