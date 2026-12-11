@@ -1,453 +1,906 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-
-
-
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
-
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKG Epic Bites: Pantheon of Olympus — Classical Greek Mythology Archive</title>
+	
+	 		   <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
+	
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, and Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Classical Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D12',
+                        slateDark: '#131722',
+                        marble: '#F7F5F0',
+                        marbleMuted: '#E6E1D6',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#997A15'
+                        },
+                        bronze: '#A67C52',
+                        aegean: '#1B365D'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        cormorant: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-obsidian text-marble font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
 
+    <!-- Top Classical Meander Decorative Border -->
+    <div class="w-full h-1.5 bg-gradient-to-r from-obsidian via-gold to-obsidian"></div>
 
-<body>
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Emblem -->
+                <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-gold/60 bg-slateDark flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors duration-300">
+                        <i class="fa-solid fa-landmark text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-marble block leading-none">RKG Epic Bites</span>
+                        <span class="font-cormorant italic text-xs sm:text-sm text-gold tracking-wider">Chronicles of Hellas</span>
+                    </div>
+                </a>
 
-
-
-      <nav class="navbar navbar-expand-sm navbar-dark fixed-top myth-nav">
-    <div class="container"> <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-            <img src="images/logo.jpg"
-                 alt="Logo"
-                 width="35"
-                 height="35"
-                 class="rounded-circle border border-warning" 
-                 style="box-shadow: 0 0 10px #d4af37;" />
-            <span>
-                RKG Epic Bites
-            </span>
-        </a>
-
-        <button class="navbar-toggler"
-                style="border-color: #d4af37;"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        <i class="bi bi-house-door"></i> Pantheon
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#pantheon" class="text-sm font-cinzel tracking-wider text-marble/80 hover:text-gold transition-colors py-2">The Pantheon</a>
+                    <a href="#myths" class="text-sm font-cinzel tracking-wider text-marble/80 hover:text-gold transition-colors py-2">Myths & Heroes</a>
+                    <a href="#relics" class="text-sm font-cinzel tracking-wider text-marble/80 hover:text-gold transition-colors py-2">Sacred Relics</a>
+                    <a href="#oracle" class="px-4 py-2 rounded-lg border border-gold/50 text-gold font-cinzel text-xs tracking-widest uppercase hover:bg-gold hover:text-obsidian transition-all duration-300">
+                        Consult Oracle
                     </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html#Guide">
-                        <i class="bi bi-book"></i> The Oracle
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">
-                        <i class="bi bi-lightning"></i> Summon Us
-                    </a>
-                </li>
-            </ul>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-gold/30 text-gold hover:bg-slateDark focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
-    </div>
-</nav>
 
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slateDark border-b border-gold/20 px-4 pt-3 pb-6 space-y-3">
+            <a href="#pantheon" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-cinzel text-sm tracking-wider text-marble hover:bg-obsidian hover:text-gold">The Pantheon</a>
+            <a href="#myths" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-cinzel text-sm tracking-wider text-marble hover:bg-obsidian hover:text-gold">Myths & Heroes</a>
+            <a href="#relics" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-cinzel text-sm tracking-wider text-marble hover:bg-obsidian hover:text-gold">Sacred Relics</a>
+            <a href="#oracle" class="mobile-nav-link block px-3 py-2.5 rounded-lg font-cinzel text-sm tracking-wider text-gold border border-gold/40 text-center">Consult the Oracle</a>
+        </div>
+    </header>
 
-    <!-- Greek Mythology-->
+    <!-- Hero Banner Section -->
+    <section id="top" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-gold/20">
+        <!-- Atmospheric Background Layers -->
+        <div class="absolute inset-0 bg-gradient-to-b from-aegean/30 via-obsidian/85 to-obsidian z-10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.16),_transparent_65%)] z-10"></div>
+        <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1920&q=80" 
+             onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0B0D12/D4AF37?text=Acropolis+of+Athens';"
+             alt="Ancient Greek Temple Columns" 
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-35 scale-105">
 
-    <section id="Guide" class="text-white py-5 mt-5">
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/70 backdrop-blur-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase">Mythologia Graeca • Antiquity Archive</span>
+            </div>
 
-        <div class="container">
-            <div class="text-center">
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-bold text-marble tracking-tight leading-tight mb-6">
+                Where Immortals Walk <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-bronze">Above the Mortal Realm</span>
+            </h1>
 
+            <p class="font-cormorant text-xl sm:text-2xl text-marble/85 max-w-3xl mx-auto leading-relaxed mb-10">
+                Explore the timeless cosmogony of Ancient Greece—from the snow-crowned thrones of Mount Olympus and the abyssal halls of Hades to the epic odysseys of demigods and legendary heroes.
+            </p>
 
-                <h1 class="display-4 fw-bold">Greek Mythology</h1>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pantheon" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold to-bronze text-obsidian font-cinzel font-bold text-sm tracking-widest uppercase shadow-lg shadow-gold/20 hover:brightness-110 transition-all">
+                    Enter the Pantheon
+                </a>
+                <a href="#myths" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-gold/50 bg-slateDark/70 backdrop-blur-sm text-marble font-cinzel font-semibold text-sm tracking-widest uppercase hover:border-gold hover:text-gold transition-all">
+                    Read Epic Legends
+                </a>
+            </div>
 
-
-                <p class="lead mt-3">Greek mythology is rich with well-known deities, heroes, monsters, and stories.</p>
-
-                
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/LZlbR_YHL0Y" style="color: cyan; text-decoration: none;">
-                            <img src="images\titans.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Titans (e.g., Cronus, Atlas)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/fFdiiFcjLo4" style="color: cyan; text-decoration: none;">
-                            <img src="images\sirens.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Sirens</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/WzwWNiQZwdo" style="color: cyan; text-decoration: none;">
-                            <img src="images\polyphemus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Cyclops (Polyphemus)</p>
-                    </div></a>
-
+            <!-- Classical Cosmology Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-10 border-t border-gold/20">
+                <div class="p-3">
+                    <div class="font-cinzel text-2xl sm:text-3xl font-bold text-gold">XII</div>
+                    <div class="font-cormorant text-base text-marble/70 uppercase tracking-wider">High Olympians</div>
                 </div>
-
-
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/yRXzgE6LxM4" style="color: cyan; text-decoration: none;">
-                            <img src="images\cerberus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Cerberus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/b1fZ82u8U54" style="color: cyan; text-decoration: none;">
-                            <img src="images\minotaur.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Minotaur</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/ANUF7pT4VA4" style="color: cyan; text-decoration: none;">
-                            <img src="images\medusa.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Medusa</p>
-                    </div></a>
-
+                <div class="p-3">
+                    <div class="font-cinzel text-2xl sm:text-3xl font-bold text-gold">III</div>
+                    <div class="font-cormorant text-base text-marble/70 uppercase tracking-wider">Realms of Cosmos</div>
                 </div>
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/isZyRAMvzxY" style="color: cyan; text-decoration: none;">
-                            <img src="images\prometheusandthetheftoffire.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Prometheus and the Theft of Fire</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Tt7h2EjhfnY" style="color: cyan; text-decoration: none;">
-                            <img src="images\pandora's_box.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Pandora's Box (or Jar)</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/xOSYYS3dRCI" style="color: cyan; text-decoration: none;">
-                            <img src="images\icarus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Icarus</p>
-                    </div></a>
-
+                <div class="p-3">
+                    <div class="font-cinzel text-2xl sm:text-3xl font-bold text-gold">XII</div>
+                    <div class="font-cormorant text-base text-marble/70 uppercase tracking-wider">Labors of Heracles</div>
                 </div>
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/zJZz80O1Bqs" style="color: cyan; text-decoration: none;">
-                            <img src="images\persephoneandhades.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Persephone and Hades (Origin of the Seasons)</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/M5s9RUIzpH8" style="color: cyan; text-decoration: none;">
-                            <img src="images\theseusandtheminotaur.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Theseus and the Minotaur</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/t4XIUHzdarU" style="color: cyan; text-decoration: none;">
-                            <img src="images\odyssey.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Odyssey</p>
-                    </div></a>
-
-                 </div>   
-
-                 
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/o2YePu9GJnA" style="color: cyan; text-decoration: none;">
-                            <img src="images\twelvelaboursofheracles.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Twelve Labours of Heracles</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/u4xBEEzKtM4" style="color: cyan; text-decoration: none;">
-                            <img src="images\trojan_war.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">The Trojan War</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/YSdgVywOqHE" style="color: cyan; text-decoration: none;">
-                            <img src="images\orpheus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Orpheus</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/W24BSqnRZQo" style="color: cyan; text-decoration: none;">
-                            <img src="images\jason.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Jason</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/xmVqXayWrnE" style="color: cyan; text-decoration: none;">
-                            <img src="images\theseus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Theseus</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/DuowW87m0Kg" style="color: cyan; text-decoration: none;">
-                            <img src="images\perseus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Perseus</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/PKgK517RYCs" style="color: cyan; text-decoration: none;">
-                            <img src="images\odysseus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Odysseus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/VZmh6M-ysAg" style="color: cyan; text-decoration: none;">
-                            <img src="images\achilles.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Achilles</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/yjBftVeklw0" style="color: cyan; text-decoration: none;">
-                            <img src="images\heracles.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Heracles (Hercules)</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/jWkp7I9PBV0" style="color: cyan; text-decoration: none;">
-                            <img src="images\eros.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Eros</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/wXq7hktOYyc" style="color: cyan; text-decoration: none;">
-                            <img src="images\persephone.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Persephone</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/BrXbLcSvs9A" style="color: cyan; text-decoration: none;">
-                            <img src="images\hades.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hades</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/O8FP7Y7-OlU" style="color: cyan; text-decoration: none;">
-                            <img src="images\hestia.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hestia</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/omXtfgI3qQ0" style="color: cyan; text-decoration: none;">
-                            <img src="images\dionysus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Dionysus</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/Nc7U_ToZk1o" style="color: cyan; text-decoration: none;">
-                            <img src="images\hermes.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hermes</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/jtbYBWQqtCM" style="color: cyan; text-decoration: none;">
-                            <img src="images\hephaestus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hephaestus</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/KZ2f4GTc51I" style="color: cyan; text-decoration: none;">
-                            <img src="images\aphrodite.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Aphrodite</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/vIwlhqxXkRE" style="color: cyan; text-decoration: none;">
-                            <img src="images\ares.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Ares</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/B-5JNgttjl0" style="color: cyan; text-decoration: none;">
-                            <img src="images\artemis.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Artemis</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/67fVOsoywto" style="color: cyan; text-decoration: none;">
-                            <img src="images\apollo.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Apollo</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/esd1RyNYnNg" style="color: cyan; text-decoration: none;">
-                            <img src="images\athena.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Athena</p>
-                    </div></a>
-
-                 </div>   
-
-                  <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/fP4bX-qWcu4" style="color: cyan; text-decoration: none;">
-                            <img src="images\demeter.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Demeter</p>
-                    </div></a>
-
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/2cVdjLnNb7E" style="color: cyan; text-decoration: none;">
-                            <img src="images\poseidon.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Poseidon</p>
-                    </div></a>
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/h9Q9kw7EM9w" style="color: cyan; text-decoration: none;">
-                            <img src="images\hera.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Hera</p>
-                    </div></a>
-
-                 </div>   
-
-                 <div class="row">
-
-                    <div class="col-md-4 text-center mt-5">
-                        <a href="https://www.youtube.com/shorts/dRXnJM64iJo" style="color: cyan; text-decoration: none;">
-                            <img src="images\zeus.jpg" class="img-fluid" width="400" style="border: 8px solid white; border-radius: 300px; box-shadow: 0px 4px 10px rgb(255, 0, 220);" class="img-fluid" />
-                            <p class="lead mt-3">Zeus</p>
-                    </div></a>
-
-
-                 </div>   
-
-
+                <div class="p-3">
+                    <div class="font-cinzel text-2xl sm:text-3xl font-bold text-gold">IX</div>
+                    <div class="font-cormorant text-base text-marble/70 uppercase tracking-wider">Muses of Pieria</div>
+                </div>
+            </div>
+        </div>
     </section>
 
-   
+    <!-- Major Olympian Deities & Figures Grid Section -->
+    <section id="pantheon" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase block mb-2">Divine Genealogy</span>
+            <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-marble mb-4">The Pantheon of Hellas</h2>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+            <p class="font-cormorant text-lg sm:text-xl text-marble/80">
+                Filter across the celestial thrones of Olympus, the shadowy dominion of the Underworld, the primordial Titans, and celebrated mortal heroes. Select any figure to inspect their sacred lore.
+            </p>
+        </div>
 
-   <button id="scrollTopBtn" title="Ascend to Olympus"><span>&#129419;</span></button>
+        <!-- Domain Filter Tabs & Search -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-slateDark/70 p-4 rounded-2xl border border-gold/20">
+            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl font-cinzel text-xs tracking-wider uppercase bg-gold text-obsidian font-bold transition-all">
+                    All Figures
+                </button>
+                <button data-filter="olympians" class="filter-btn px-4 py-2.5 rounded-xl font-cinzel text-xs tracking-wider uppercase bg-obsidian/80 text-marble/80 border border-gold/20 hover:border-gold/60 transition-all">
+                    Olympians
+                </button>
+                <button data-filter="underworld" class="filter-btn px-4 py-2.5 rounded-xl font-cinzel text-xs tracking-wider uppercase bg-obsidian/80 text-marble/80 border border-gold/20 hover:border-gold/60 transition-all">
+                    Underworld
+                </button>
+                <button data-filter="titans" class="filter-btn px-4 py-2.5 rounded-xl font-cinzel text-xs tracking-wider uppercase bg-obsidian/80 text-marble/80 border border-gold/20 hover:border-gold/60 transition-all">
+                    Titans
+                </button>
+                <button data-filter="heroes" class="filter-btn px-4 py-2.5 rounded-xl font-cinzel text-xs tracking-wider uppercase bg-obsidian/80 text-marble/80 border border-gold/20 hover:border-gold/60 transition-all">
+                    Heroes
+                </button>
+            </div>
 
+            <!-- Search Input -->
+            <div class="relative w-full md:w-72">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold/70 text-sm"></i>
+                <input id="deity-search" type="text" placeholder="Search deity, domain, symbol..." 
+                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border border-gold/25 text-sm text-marble placeholder-marble/40 focus:outline-none focus:border-gold">
+            </div>
+        </div>
+
+        <!-- Deities Card Grid -->
+        <div id="deities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Populated dynamically via JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-slateDark/40 rounded-2xl border border-gold/15">
+            <i class="fa-solid fa-scroll text-4xl text-gold/50 mb-3"></i>
+            <p class="font-cinzel text-lg text-marble">No mythological records match your inquiry.</p>
+            <button id="reset-filters-btn" class="mt-4 px-5 py-2 rounded-xl border border-gold/50 text-gold font-cinzel text-xs uppercase tracking-wider hover:bg-gold hover:text-obsidian transition-colors">
+                Reset Scroll Filters
+            </button>
+        </div>
+    </section>
+
+    <!-- Legendary Myths & Heroes Chronicle Section -->
+    <section id="myths" class="py-20 sm:py-28 bg-slateDark/60 border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase block mb-2">Epic Cycles</span>
+                <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-marble mb-4">Legendary Myths & Heroic Trials</h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+                <p class="font-cormorant text-lg sm:text-xl text-marble/80">
+                    The foundational sagas sung by rhapsodes across the Aegean—tales of cosmic rebellion, hubris, fate, and mortal valor against monstrous odds.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Myth Card 1 -->
+                <article class="group bg-obsidian rounded-2xl border border-gold/20 overflow-hidden hover:border-gold/60 transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-2/5 relative overflow-hidden min-h-[220px]">
+                        <img src="images/titanomachy.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/131722/D4AF37?text=Titanomachy';"
+                             alt="The Titanomachy" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-obsidian via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 sm:p-7 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-cinzel text-gold tracking-widest uppercase mb-2">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Age of Cosmogony</span>
+                            </div>
+                            <h3 class="font-cinzel text-2xl font-bold text-marble mb-3 group-hover:text-gold transition-colors">The Titanomachy</h3>
+                            <p class="font-cormorant text-lg text-marble/80 leading-relaxed mb-4">
+                                For ten cataclysmic years, Zeus and his Olympian siblings waged war from Mount Olympus against Cronus and the elder Titans enthroned on Mount Othrys. Armed with Cyclopean thunderbolts, the Trident, and the Helm of Darkness, the Olympians shattered the old order and cast the defeated Titans into Tartarus.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-bronze">
+                            <span>Key Figures: Zeus, Cronus, Cyclopes</span>
+                            <span>10-Year War</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Myth Card 2 -->
+                <article class="group bg-obsidian rounded-2xl border border-gold/20 overflow-hidden hover:border-gold/60 transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-2/5 relative overflow-hidden min-h-[220px]">
+                        <img src="images/twelvelaboursofheracles.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/131722/D4AF37?text=Twelve+Labors';"
+                             alt="Twelve Labors of Heracles" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-obsidian via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 sm:p-7 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-cinzel text-gold tracking-widest uppercase mb-2">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Heroic Penance</span>
+                            </div>
+                            <h3 class="font-cinzel text-2xl font-bold text-marble mb-3 group-hover:text-gold transition-colors">The Twelve Labors of Heracles</h3>
+                            <p class="font-cormorant text-lg text-marble/80 leading-relaxed mb-4">
+                                Bound by the Oracle of Delphi to serve King Eurystheus of Tiryns, Heracles accomplished twelve impossible feats—from slaying the Nemean Lion and the nine-headed Lernaean Hydra to capturing Cerberus, the three-headed hound guarding the gates of the Underworld.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-bronze">
+                            <span>Key Figures: Heracles, Athena, Cerberus</span>
+                            <span>Apotheosis Achieved</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Myth Card 3 -->
+                <article class="group bg-obsidian rounded-2xl border border-gold/20 overflow-hidden hover:border-gold/60 transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-2/5 relative overflow-hidden min-h-[220px]">
+                        <img src="images/nostos.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/131722/D4AF37?text=The+Odyssey';"
+                             alt="The Odyssey of Ithaca" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-obsidian via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 sm:p-7 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-cinzel text-gold tracking-widest uppercase mb-2">
+                                <i class="fa-solid fa-compass"></i>
+                                <span>Homeric Epic</span>
+                            </div>
+                            <h3 class="font-cinzel text-2xl font-bold text-marble mb-3 group-hover:text-gold transition-colors">The Nostos of Odysseus</h3>
+                            <p class="font-cormorant text-lg text-marble/80 leading-relaxed mb-4">
+                                Following the fall of Troy, King Odysseus of Ithaca endured a decade of perilous wandering across the wine-dark sea. Tested by Poseidon's wrath, the Cyclops Polyphemus, the Sirens, and Scylla, he reclaimed his throne through unmatched cunning and Athena's patronage.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-bronze">
+                            <span>Key Figures: Odysseus, Penelope, Athena</span>
+                            <span>10-Year Voyage</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Myth Card 4 -->
+                <article class="group bg-obsidian rounded-2xl border border-gold/20 overflow-hidden hover:border-gold/60 transition-all duration-300 flex flex-col sm:flex-row">
+                    <div class="sm:w-2/5 relative overflow-hidden min-h-[220px]">
+                        <img src="images/prometheusandthetheftoffire.jpg" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x800/131722/D4AF37?text=Fire+of+Prometheus';"
+                             alt="Prometheus and the Sacred Fire" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-obsidian via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 sm:p-7 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-cinzel text-gold tracking-widest uppercase mb-2">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                <span>Foresight & Defiance</span>
+                            </div>
+                            <h3 class="font-cinzel text-2xl font-bold text-marble mb-3 group-hover:text-gold transition-colors">Prometheus & The Celestial Flame</h3>
+                            <p class="font-cormorant text-lg text-marble/80 leading-relaxed mb-4">
+                                Champion of humankind, the Titan Prometheus stole celestial fire from Hephaestus's forge inside a hollow fennel stalk, gifting mortals craft, knowledge, and civilization. Chained to Mount Caucasus by Zeus's decree, he endured eternal torment until liberated by Heracles.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-cinzel text-bronze">
+                            <span>Key Figures: Prometheus, Zeus, Hephaestus</span>
+                            <span>Gift of Techne</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sacred Relics & Divine Domains Showcase -->
+    <section id="relics" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="font-cinzel text-xs tracking-[0.3em] text-gold uppercase block mb-2">Forged in Lemnos & Tartarus</span>
+            <h2 class="font-cinzel text-3xl sm:text-5xl font-bold text-marble mb-4">Sacred Relics & Divine Regalia</h2>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
+            <p class="font-cormorant text-lg sm:text-xl text-marble/80">
+                Artifacts of immeasurable cosmic authority wrought by the Elder Cyclopes and Hephaestus, Master Smith of the Immortals.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Relic 1 -->
+            <div class="p-6 rounded-2xl bg-slateDark/80 border border-gold/20 hover:border-gold transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                </div>
+                <span class="text-xs font-cinzel text-bronze uppercase tracking-widest">Wielder: Zeus</span>
+                <h3 class="font-cinzel text-xl font-bold text-marble mt-1 mb-3">The Astrape (Thunderbolt)</h3>
+                <p class="font-cormorant text-base text-marble/75 leading-relaxed">
+                    Forged by Brontes, Steropes, and Arges beneath Mount Etna—a triple-pronged shaft of blinding celestial plasma capable of shaking Olympus and splitting mountains.
+                </p>
+            </div>
+
+            <!-- Relic 2 -->
+            <div class="p-6 rounded-2xl bg-slateDark/80 border border-gold/20 hover:border-gold transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-water text-xl"></i>
+                </div>
+                <span class="text-xs font-cinzel text-bronze uppercase tracking-widest">Wielder: Poseidon</span>
+                <h3 class="font-cinzel text-xl font-bold text-marble mt-1 mb-3">The Triaina (Trident)</h3>
+                <p class="font-cormorant text-base text-marble/75 leading-relaxed">
+                    Three-tined scepter of oceanic sovereignty. With a single strike upon the earth or sea, Poseidon summons earthquakes, tempests, and fresh-water springs.
+                </p>
+            </div>
+
+            <!-- Relic 3 -->
+            <div class="p-6 rounded-2xl bg-slateDark/80 border border-gold/20 hover:border-gold transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-eye-slash text-xl"></i>
+                </div>
+                <span class="text-xs font-cinzel text-bronze uppercase tracking-widest">Wielder: Hades</span>
+                <h3 class="font-cinzel text-xl font-bold text-marble mt-1 mb-3">The Kynee (Helm of Darkness)</h3>
+                <p class="font-cormorant text-base text-marble/75 leading-relaxed">
+                    A terrifying cap of invisibility crafted by the Cyclopes that renders its bearer unseen even to the piercing eyes of fellow immortals.
+                </p>
+            </div>
+
+            <!-- Relic 4 -->
+            <div class="p-6 rounded-2xl bg-slateDark/80 border border-gold/20 hover:border-gold transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center text-gold mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-shield text-xl"></i>
+                </div>
+                <span class="text-xs font-cinzel text-bronze uppercase tracking-widest">Wielder: Athena</span>
+                <h3 class="font-cinzel text-xl font-bold text-marble mt-1 mb-3">The Aegis of Gorgoneion</h3>
+                <p class="font-cormorant text-base text-marble/75 leading-relaxed">
+                    Impenetrable divine shield fringed with golden serpents and bearing the petrifying visage of Medusa at its center, striking terror into armies.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Oracle of Delphi Prophetic Drawer/Banner -->
+    <section id="oracle" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="relative rounded-3xl bg-gradient-to-br from-slateDark via-obsidian to-aegean/30 border border-gold/40 p-8 sm:p-12 text-center overflow-hidden shadow-2xl">
+            <div class="relative z-10">
+                <i class="fa-solid fa-sun text-3xl text-gold mb-4"></i>
+                <h2 class="font-cinzel text-2xl sm:text-4xl font-bold text-marble mb-3">The Pythia of Delphi</h2>
+                <p class="font-cormorant text-lg sm:text-xl text-marble/80 max-w-2xl mx-auto mb-6">
+                    "Know Thyself." Seek a classical Delphic maxim or prophetic counsel inscribed upon the temple of Apollo at Parnassus.
+                </p>
+                <div id="oracle-prophecy" class="min-h-[72px] flex items-center justify-center px-6 py-4 rounded-2xl bg-obsidian/80 border border-gold/25 max-w-2xl mx-auto mb-6">
+                    <p class="font-cormorant italic text-xl sm:text-2xl text-gold-light">
+                        "Even the gods cannot alter the woven thread of the Moirai, yet wisdom illuminates the path."
+                    </p>
+                </div>
+                <button id="consult-oracle-btn" class="px-7 py-3.5 rounded-xl bg-gold text-obsidian font-cinzel font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-colors shadow-lg shadow-gold/15">
+                    Draw Delphic Maxim
+                </button>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
+    <footer class="bg-slateDark border-t border-gold/25 pt-14 pb-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold/15">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full border border-gold/60 bg-obsidian flex items-center justify-center text-gold">
+                            <i class="fa-solid fa-landmark text-sm"></i>
+                        </div>
+                        <span class="font-cinzel text-lg font-bold tracking-widest text-marble">RKG Epic Bites ARCHIVE</span>
+                    </div>
+                    <p class="font-cormorant text-lg text-marble/70 leading-relaxed">
+                        A classical compendium dedicated purely to the deities, cosmology, sacred relics, and heroic epics of Ancient Greece.
+                    </p>
+                </div>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+                <div>
+                    <h4 class="font-cinzel text-sm font-bold text-gold uppercase tracking-widest mb-4">Realms of Antiquity</h4>
+                    <ul class="space-y-2 font-cormorant text-lg text-marble/75">
+                        <li><a href="#pantheon" class="hover:text-gold transition-colors">Mount Olympus — Celestial Court</a></li>
+                        <li><a href="#pantheon" class="hover:text-gold transition-colors">Erebus & Tartarus — The Underworld</a></li>
+                        <li><a href="#myths" class="hover:text-gold transition-colors">The Homeric & Hesiodic Cycles</a></li>
+                        <li><a href="#relics" class="hover:text-gold transition-colors">Forges of Hephaestus</a></li>
+                    </ul>
+                </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark" style="font-family: 'Cinzel', serif; letter-spacing: 2px; background-color: rgba(0, 0, 0, 0.7);">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG EPIC BITES. All rights reserved.
-         </span>
-     </div>
-</nav>
+                <div>
+                    <h4 class="font-cinzel text-sm font-bold text-gold uppercase tracking-widest mb-4">Classical Sources</h4>
+                    <p class="font-cormorant text-lg text-marble/70 leading-relaxed">
+                        Curated in reverence to Hesiod's <em class="text-marble">Theogony</em>, Homer's <em class="text-marble">Iliad</em> & <em class="text-marble">Odyssey</em>, and Apollodorus's <em class="text-marble">Bibliotheca</em>.
+                    </p>
+                </div>
+            </div>
 
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-cinzel tracking-wider text-marble/50">
+                <p>&copy; 2026 RKG Epic Bites — Classical Greek Mythology Compendium.</p>
+                <p class="text-gold/70">ΓΝΩΘΙ ΣΑΥΤΟΝ • KNOW THYSELF</p>
+            </div>
+        </div>
+    </footer>
 
+    <!-- Interactive Deity Lore Modal -->
+    <div id="lore-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl bg-slateDark border border-gold/50 rounded-3xl shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <!-- Top Decorative Gold Bar -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-bronze via-gold to-bronze"></div>
+            
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="Close Lore Modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 border border-gold/40 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
 
+            <div id="modal-body" class="max-h-[85vh] overflow-y-auto">
+                <!-- Populated dynamically when a deity card is clicked -->
+            </div>
+        </div>
+    </div>
 
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Comprehensive Classical Greek Mythology Database (Strictly Mythology)
+        const MYTHOLOGY_DATA = [
+            {
+                id: 'zeus',
+                name: 'Zeus',
+                greekName: 'Ζεύς',
+                title: 'King of the Gods & Lord of the Sky',
+                category: 'olympians',
+                realm: 'Mount Olympus & The Heavens',
+                symbols: ['Thunderbolt', 'Eagle', 'Aegis', 'Oak Tree'],
+                parentage: 'Cronus and Rhea',
+                summary: 'Supreme ruler of Mount Olympus, sovereign of sky, thunder, lightning, law, order, and cosmic justice.',
+                lore: 'Saved from his father Cronus by his mother Rhea in the caves of Mount Dikte on Crete, Zeus grew to overthrow the Titans in the ten-year Titanomachy. Drawing lots with his brothers Poseidon and Hades, Zeus claimed dominion over the heavens and upper air, establishing divine law (Themis) and hospitality (Xenia) across mortals and immortals alike.',
+                image: 'images/zeus.jpg',
+                icon: 'fa-bolt'
+            },
+            {
+                id: 'hera',
+                name: 'Hera',
+                greekName: 'Ἥρα',
+                title: 'Queen of Olympus & Goddess of Sovereignty',
+                category: 'olympians',
+                realm: 'Mount Olympus & Argos',
+                symbols: ['Peacock', 'Diadem', 'Royal Scepter', 'Pomegranate'],
+                parentage: 'Cronus and Rhea',
+                summary: 'Majestic Queen of the Heavens, guardian of sacred marriage, dynasties, and the sanctity of legitimate kinship.',
+                lore: 'As consort of Zeus and Queen of the Olympian court, Hera commands immense reverence and authority throughout Hellas, particularly in her ancient cult centers of Argos and Samos. Fiercely protective of royal order and oath-bound unions, her wrath against challenges to her throne shaped many heroic epics.',
+                image: 'images/hera.jpg',
+                icon: 'fa-crown'
+            },
+            {
+                id: 'poseidon',
+                name: 'Poseidon',
+                greekName: 'Ποσειδῶν',
+                title: 'Earth-Shaker & Sovereign of the Seas',
+                category: 'olympians',
+                realm: 'The Aegean & All Oceans',
+                symbols: ['Trident', 'White Steed', 'Dolphin', 'Bull'],
+                parentage: 'Cronus and Rhea',
+                summary: 'Lord of the oceans, tempests, earthquakes, and horses, dwelling in a gleaming palace beneath the waves.',
+                lore: 'Wielding the three-pronged Trident forged by the Cyclopes, Poseidon commands every tide and subterranean tremor. Revered by mariners across the Mediterranean and famed as the creator of the horse, he famously contested Athena for the patronage of Athens by striking the Acropolis rock to bring forth a salt-water spring.',
+                image: 'images/poseidon.jpg',
+                icon: 'fa-water'
+            },
+            {
+                id: 'athena',
+                name: 'Athena',
+                greekName: 'Ἀθηνᾶ',
+                title: 'Pallas Athena, Goddess of Wisdom & Strategy',
+                category: 'olympians',
+                realm: 'Athens & Mount Olympus',
+                symbols: ['Owl', 'Olive Tree', 'Aegis', 'Spear & Helm'],
+                parentage: 'Zeus and Metis',
+                summary: 'Virgin goddess of tactical warfare, rational wisdom, civic law, and heroic craftsmanship.',
+                lore: 'Born fully armed and armored from the forehead of Zeus after he swallowed Metis, Athena embodies disciplined strategy rather than bloodlust. Patron deity of Athens—which chose her gift of the eternal olive tree over Poseidon’s salt spring—she guided Perseus, Heracles, and Odysseus to triumph.',
+                image: 'images/athena.jpg',
+                icon: 'fa-chess-knight'
+            },
+            {
+                id: 'apollo',
+                name: 'Apollo',
+                greekName: 'Ἀπόλλων',
+                title: 'Phoebus Apollo, Lord of Prophecy & Light',
+                category: 'olympians',
+                realm: 'Delphi, Delos & Olympus',
+                symbols: ['Golden Lyre', 'Silver Bow', 'Laurel Wreath', 'Sun Chariot'],
+                parentage: 'Zeus and Leto',
+                summary: 'God of prophecy, music, poetry, healing, archery, and the illuminating truth of the Oracle at Delphi.',
+                lore: 'Born upon the floating island of Delos alongside his twin sister Artemis, Apollo slew the serpent Python at Mount Parnassus to establish the sacred Oracle of Delphi. Leader of the nine Muses, his golden lyre brings harmony to Olympus while his silver arrows dispense swift judgment.',
+                image: 'images/apollo.jpg',
+                icon: 'fa-sun'
+            },
+            {
+                id: 'artemis',
+                name: 'Artemis',
+                greekName: 'Ἄρτεμις',
+                title: 'Lady of the Wild & Huntress of the Moon',
+                category: 'olympians',
+                realm: 'Arcadian Forests & Mountains',
+                symbols: ['Crescent Moon', 'Silver Bow', 'Stag', 'Cypress'],
+                parentage: 'Zeus and Leto',
+                summary: 'Fierce protector of untamed wilderness, woodland creatures, maidens, and the nocturnal hunt.',
+                lore: 'Roaving the mountains of Arcadia accompanied by a retinue of nymphs and hunting hounds, Artemis guards the sanctity of wild nature and fiercely punishes trespassers such as Actaeon and Orion. She is honored across Greece as both tender guardian of youth and unyielding archer.',
+                image: 'images/artemis.jpg',
+                icon: 'fa-moon'
+            },
+            {
+                id: 'hades',
+                name: 'Hades',
+                greekName: 'Ἅιδης',
+                title: 'Aidoneus, Sovereign of the Underworld',
+                category: 'underworld',
+                realm: 'Erebus & The House of Hades',
+                symbols: ['Helm of Darkness', 'Bident', 'Cerberus', 'Narcissus'],
+                parentage: 'Cronus and Rhea',
+                summary: 'Stern, impartial ruler of the departed souls and subterranean wealth beneath the earth.',
+                lore: 'When the cosmos was divided after the Titanomachy, Hades received the shadowy realm beneath the earth—encompassing the Asphodel Meadows, Elysium, and Tartarus. Neither cruel nor capricious, he enforces the immutable boundary between the living and the dead alongside Queen Persephone.',
+                image: 'images/hades.jpg',
+                icon: 'fa-skull'
+            },
+            {
+                id: 'persephone',
+                name: 'Persephone',
+                greekName: 'Περσεφόνη',
+                title: 'Kore & Dread Queen of the Underworld',
+                category: 'underworld',
+                realm: 'The Underworld & Springtime Earth',
+                symbols: ['Asphodel', 'Torch', 'Spring Blossoms', 'Crown of Shadows'],
+                parentage: 'Zeus and Demeter',
+                summary: 'Dual deity embodying the renewal of vernal life above and majestic queenship over the dead below.',
+                lore: 'Carried into the subterranean realm by Hades, Persephone’s seasonal ascent to reunite with her mother Demeter marks the rebirth of spring across the mortal world, while her return to the throne of Erebus brings winter’s stillness—a sacred mystery celebrated at Eleusis.',
+                image: 'images/persephone.jpg',
+                icon: 'fa-seedling'
+            },
+            {
+                id: 'cronus',
+                name: 'Cronus',
+                greekName: 'Κρόνος',
+                title: 'Lord of the Titans & Ruler of the Golden Age',
+                category: 'titans',
+                realm: 'Mount Othrys & Tartarus',
+                symbols: ['Adamantine Sickle', 'Hourglass', 'Serpent'],
+                parentage: 'Uranus and Gaia',
+                summary: 'Youngest of the first-generation Titans who overthrew Uranus before falling to his son Zeus.',
+                lore: 'Wielding the jagged flint sickle forged by Gaia, Cronus ended the tyranny of Uranus and inaugurated the primeval Golden Age. Yet fearing a prophecy that his own offspring would supplant him, he swallowed his children until Zeus liberated them and cast the Titans into Tartarus.',
+                image: 'images/cronus.jpg',
+                icon: 'fa-hourglass-half'
+            },
+            {
+                id: 'prometheus',
+                name: 'Prometheus',
+                greekName: 'Προμηθεύς',
+                title: 'Titan of Forethought & Benefactor of Mortals',
+                category: 'titans',
+                realm: 'Mount Caucasus',
+                symbols: ['Fennel Stalk Flame', 'Chains of Hephaestus', 'Eagle'],
+                parentage: 'Iapetus and Clymene',
+                summary: 'Wise Titan who defied Zeus to bestow celestial fire, arts, and reason upon humanity.',
+                lore: 'Siding with the Olympians during the Titanomachy due to his prophetic foresight, Prometheus nonetheless defied Zeus’s decree keeping fire from mortals. Bound to a crag in the Caucasus where an eagle tormented him daily, he refused to yield his secret until freed by Heracles.',
+                image: 'images/prometheus.jpg',
+                icon: 'fa-fire'
+            },
+            {
+                id: 'heracles',
+                name: 'Heracles',
+                greekName: 'Ἡρακλῆς',
+                title: 'Greatest of Greek Heroes & Immortal of Olympus',
+                category: 'heroes',
+                realm: 'Tiryns, Thebes & Olympus',
+                symbols: ['Nemean Lion Pelt', 'Olive-Wood Club', 'Hydra Arrows'],
+                parentage: 'Zeus and Alcmene',
+                summary: 'Paragon of mortal strength and endurance who conquered the Twelve Labors to achieve apotheosis.',
+                lore: 'Persecuted from birth by Hera, Heracles redeemed himself through twelve legendary labors across the known world and into the Underworld itself. Following his mortal trials upon Mount Oeta, his divine essence ascended to Mount Olympus, where he wed Hebe, goddess of youth.',
+                image: 'images/heracles.jpg',
+                icon: 'fa-shield-halved'
+            },
+            {
+                id: 'achilles',
+                name: 'Achilles',
+                greekName: 'Ἀχιλλεύς',
+                title: 'Swift-Footed Champion of the Myrmidons',
+                category: 'heroes',
+                realm: 'Phthia & The Plains of Troy',
+                symbols: ['Armor of Hephaestus', 'Pelias Ash Spear', 'Lyre'],
+                parentage: 'Peleus and Thetis',
+                summary: 'Central warrior of Homer’s Iliad who chose brief, immortal glory over a long, forgotten life.',
+                lore: 'Dipped in the River Styx by his sea-nymph mother Thetis and tutored by the centaur Chiron, Achilles proved unmatched on the Trojan battlefield. His wrath against Agamemnon and grief for Patroclus drove the climax of the Trojan War before Paris’s arrow struck his vulnerable heel.',
+                image: 'images/achilles.jpg',
+                icon: 'fa-khanda'
+            }
+        ];
 
+        // Delphic Maxims inscribed at the Temple of Apollo at Delphi
+        const DELPHIC_MAXIMS = [
+            "Γνῶθι σαυτόν — Know thyself, and thou shalt know the universe and the gods.",
+            "Μηδὲν ἄγαν — Nothing in excess; harmony dwells in measured restraint.",
+            "Ἐγγύα πάρα δ' ἄτα — Give a pledge, and ruin is nigh; weigh every oath before the Styx.",
+            "Χρόνου φείδου — Spare time, for the Moirai spin each mortal thread but once.",
+            "Σοφίαν ζήλου — Seek wisdom above bronze and gold, for Athena favors the prepared mind.",
+            "Εὐσέβειαν φύλαττε — Guard reverence toward the Immortals and honor the stranger at thy gate."
+        ];
 
+        // DOM Elements
+        const deitiesGrid = document.getElementById('deities-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('deity-search');
+        const emptyState = document.getElementById('empty-state');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const loreModal = document.getElementById('lore-modal');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const oracleBtn = document.getElementById('consult-oracle-btn');
+        const oracleDisplay = document.getElementById('oracle-prophecy');
 
+        let activeFilter = 'all';
+        let searchQuery = '';
 
+        // Render Deity Cards
+        function renderDeities() {
+            const filtered = MYTHOLOGY_DATA.filter(item => {
+                const matchesCategory = activeFilter === 'all' || item.category === activeFilter;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    item.name.toLowerCase().includes(q) ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.realm.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q) ||
+                    item.symbols.some(s => s.toLowerCase().includes(q));
+                return matchesCategory && matchesSearch;
+            });
 
+            deitiesGrid.innerHTML = '';
 
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
 
+            filtered.forEach(deity => {
+                const card = document.createElement('div');
+                card.className = 'group bg-slateDark/85 rounded-2xl border border-gold/20 overflow-hidden hover:border-gold hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-lg cursor-pointer';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Inspect lore for ${deity.name}`);
 
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-obsidian">
+                            <img src="${deity.image}" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/131722/D4AF37?text=${encodeURIComponent(deity.name)}';"
+                                 alt="${deity.name}" 
+                                 class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-95 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slateDark via-slateDark/30 to-transparent"></div>
+                            
+                            <!-- Domain Badge -->
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-gold/40 font-cinzel text-[10px] tracking-widest uppercase text-gold">
+                                ${deity.category}
+                            </span>
 
+                            <!-- Greek Script Name -->
+                            <span class="absolute top-3.5 right-3.5 font-cormorant italic text-lg text-marble/90 bg-obsidian/70 px-2.5 py-0.5 rounded-lg border border-gold/20">
+                                ${deity.greekName}
+                            </span>
 
+                            <!-- Icon Emblem -->
+                            <div class="absolute bottom-3 right-4 w-10 h-10 rounded-xl bg-obsidian/90 border border-gold/50 flex items-center justify-center text-gold shadow-md">
+                                <i class="fa-solid ${deity.icon}"></i>
+                            </div>
+                        </div>
 
+                        <div class="p-6">
+                            <h3 class="font-cinzel text-2xl font-bold text-marble group-hover:text-gold transition-colors">${deity.name}</h3>
+                            <p class="font-cormorant italic text-base text-gold mb-3">${deity.title}</p>
+                            <p class="font-cormorant text-lg text-marble/80 leading-relaxed line-clamp-3">
+                                ${deity.summary}
+                            </p>
+                        </div>
+                    </div>
 
+                    <div class="px-6 pb-6 pt-3 border-t border-gold/15 flex items-center justify-between">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${deity.symbols.slice(0, 2).map(sym => `
+                                <span class="px-2.5 py-0.5 rounded-md bg-obsidian text-marble/75 border border-gold/15 text-xs font-cormorant">
+                                    ${sym}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <span class="font-cinzel text-xs text-gold uppercase tracking-wider group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                            Lore <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </div>
+                `;
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
+                const openHandler = () => openLoreModal(deity);
+                card.addEventListener('click', openHandler);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openHandler();
                     }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
                 });
-            </script>
+
+                deitiesGrid.appendChild(card);
+            });
+        }
+
+        // Open Lore Modal
+        function openLoreModal(deity) {
+            modalBody.innerHTML = `
+                <div class="relative h-56 sm:h-64 bg-obsidian">
+                    <img src="${deity.image}" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x400/0B0D12/D4AF37?text=${encodeURIComponent(deity.name)}';"
+                         alt="${deity.name}" 
+                         class="w-full h-full object-cover opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slateDark via-slateDark/50 to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold text-obsidian font-cinzel font-bold text-[10px] tracking-widest uppercase mb-2">
+                            ${deity.category} • ${deity.greekName}
+                        </span>
+                        <h3 id="modal-title" class="font-cinzel text-3xl sm:text-4xl font-bold text-marble">${deity.name}</h3>
+                        <p class="font-cormorant italic text-lg sm:text-xl text-gold">${deity.title}</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-obsidian/80 border border-gold/20">
+                        <div>
+                            <span class="block font-cinzel text-[11px] uppercase tracking-widest text-bronze">Sacred Domain</span>
+                            <span class="font-cormorant text-lg text-marble">${deity.realm}</span>
+                        </div>
+                        <div>
+                            <span class="block font-cinzel text-[11px] uppercase tracking-widest text-bronze">Divine Lineage</span>
+                            <span class="font-cormorant text-lg text-marble">${deity.parentage}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-cinzel text-xs uppercase tracking-widest text-gold mb-2">Mythological Chronicle</h4>
+                        <p class="font-cormorant text-lg sm:text-xl text-marble/90 leading-relaxed">
+                            ${deity.lore}
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-cinzel text-xs uppercase tracking-widest text-gold mb-3">Sacred Attributes & Symbols</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${deity.symbols.map(sym => `
+                                <span class="px-3.5 py-1.5 rounded-xl bg-obsidian border border-gold/30 text-gold-light font-cormorant text-base">
+                                    <i class="fa-solid fa-star-of-life text-[10px] text-gold mr-1.5"></i>${sym}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            loreModal.classList.remove('hidden');
+            loreModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Lore Modal
+        function closeLoreModal() {
+            loreModal.classList.add('hidden');
+            loreModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Filter Tab Click Listeners
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-gold', 'text-obsidian', 'font-bold');
+                    b.classList.add('bg-obsidian/80', 'text-marble/80');
+                });
+                btn.classList.add('active', 'bg-gold', 'text-obsidian', 'font-bold');
+                btn.classList.remove('bg-obsidian/80', 'text-marble/80');
+
+                activeFilter = btn.dataset.filter;
+                renderDeities();
+            });
+        });
+
+        // Search Input Listener
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderDeities();
+        });
+
+        // Reset Filters
+        resetFiltersBtn.addEventListener('click', () => {
+            activeFilter = 'all';
+            searchQuery = '';
+            searchInput.value = '';
+            filterBtns.forEach(b => {
+                b.classList.remove('active', 'bg-gold', 'text-obsidian', 'font-bold');
+                b.classList.add('bg-obsidian/80', 'text-marble/80');
+                if (b.dataset.filter === 'all') {
+                    b.classList.add('active', 'bg-gold', 'text-obsidian', 'font-bold');
+                    b.classList.remove('bg-obsidian/80', 'text-marble/80');
+                }
+            });
+            renderDeities();
+        });
+
+        // Modal Close Handlers
+        closeModalBtn.addEventListener('click', closeLoreModal);
+        loreModal.addEventListener('click', (e) => {
+            if (e.target === loreModal) closeLoreModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !loreModal.classList.contains('hidden')) {
+                closeLoreModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Oracle of Delphi Maxim Generator
+        let lastOracleIdx = 0;
+        oracleBtn.addEventListener('click', () => {
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * DELPHIC_MAXIMS.length);
+            } while (nextIdx === lastOracleIdx && DELPHIC_MAXIMS.length > 1);
+            lastOracleIdx = nextIdx;
+
+            oracleDisplay.innerHTML = `
+                <p class="font-cormorant italic text-xl sm:text-2xl text-gold-light animate-[fadeIn_0.3s_ease-in]">
+                    "${DELPHIC_MAXIMS[nextIdx]}"
+                </p>
+            `;
+        });
+
+        // Initialize Pantheon Grid
+        renderDeities();
+    </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
